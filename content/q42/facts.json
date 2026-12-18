@@ -1,0 +1,248 @@
+{
+ "q": 42,
+ "facts": [
+  {
+   "id": "q42-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Серверный рендеринг (SSR, MVC + шаблонизатор): контроллер формирует модель, шаблонизатор (Thymeleaf/JSP) генерирует HTML на сервере, браузер получает готовую страницу."
+  },
+  {
+   "id": "q42-f02",
+   "type": "definition",
+   "key": true,
+   "text": "Stateless REST API + SPA/мобильный клиент: backend отдаёт JSON, клиент (React/Vue/Angular, mobile) рендерит UI; каждый запрос содержит токен (JWT/OAuth2), сервер не хранит сессию."
+  },
+  {
+   "id": "q42-f03",
+   "type": "definition",
+   "key": true,
+   "text": "Выбор между SSR и REST зависит от продукта, команды и нагрузки; возможен гибрид."
+  },
+  {
+   "id": "q42-f04",
+   "type": "list",
+   "text": "SSR оправдан: контентные сайты, блоги, новости, каталоги — важны SEO и быстрый first paint."
+  },
+  {
+   "id": "q42-f05",
+   "type": "list",
+   "text": "SSR оправдан: админ-панели, внутренние корпоративные системы."
+  },
+  {
+   "id": "q42-f06",
+   "type": "list",
+   "text": "SSR оправдан: небольшая команда без отдельного frontend."
+  },
+  {
+   "id": "q42-f07",
+   "type": "list",
+   "text": "SSR оправдан: простые формы, минимум интерактивности."
+  },
+  {
+   "id": "q42-f08",
+   "type": "list",
+   "text": "SSR оправдан: нужна серверная сессия и простая авторизация."
+  },
+  {
+   "id": "q42-f09",
+   "type": "list",
+   "text": "SSR оправдан: ограниченный бюджет/сроки."
+  },
+  {
+   "id": "q42-f10",
+   "type": "list",
+   "text": "Плюс SSR: SEO."
+  },
+  {
+   "id": "q42-f11",
+   "type": "list",
+   "text": "Плюс SSR: быстрый первый экран."
+  },
+  {
+   "id": "q42-f12",
+   "type": "list",
+   "text": "Плюс SSR: меньше JS."
+  },
+  {
+   "id": "q42-f13",
+   "type": "list",
+   "text": "Плюс SSR: проще безопасность (сессия/CSRF)."
+  },
+  {
+   "id": "q42-f14",
+   "type": "list",
+   "text": "Плюс SSR: единый деплой."
+  },
+  {
+   "id": "q42-f15",
+   "type": "list",
+   "text": "Плюс SSR: меньше клиентской сложности."
+  },
+  {
+   "id": "q42-f16",
+   "type": "list",
+   "text": "Минус SSR: состояние на сервере (сессии)."
+  },
+  {
+   "id": "q42-f17",
+   "type": "list",
+   "text": "Минус SSR: нагрузка на сервер."
+  },
+  {
+   "id": "q42-f18",
+   "type": "list",
+   "text": "Минус SSR: меньше гибкости для мобильных/сторонних клиентов."
+  },
+  {
+   "id": "q42-f19",
+   "type": "list",
+   "text": "Минус SSR: связность frontend/backend."
+  },
+  {
+   "id": "q42-f20",
+   "type": "list",
+   "text": "Минус SSR: сложнее масштабировать stateless."
+  },
+  {
+   "id": "q42-f21",
+   "type": "list",
+   "text": "REST API оправдан: несколько клиентов (web, iOS, Android, партнёры)."
+  },
+  {
+   "id": "q42-f22",
+   "type": "list",
+   "text": "REST API оправдан: высокая нагрузка, горизонтальное масштабирование."
+  },
+  {
+   "id": "q42-f23",
+   "type": "list",
+   "text": "REST API оправдан: микросервисы, отдельные команды frontend/backend."
+  },
+  {
+   "id": "q42-f24",
+   "type": "list",
+   "text": "REST API оправдан: интерактивные приложения (real-time, сложный UI)."
+  },
+  {
+   "id": "q42-f25",
+   "type": "list",
+   "text": "REST API оправдан: нужна независимая разработка и деплой."
+  },
+  {
+   "id": "q42-f26",
+   "type": "list",
+   "text": "Плюс REST: stateless → масштабируемость."
+  },
+  {
+   "id": "q42-f27",
+   "type": "list",
+   "text": "Плюс REST: независимость клиентов."
+  },
+  {
+   "id": "q42-f28",
+   "type": "list",
+   "text": "Плюс REST: кэширование."
+  },
+  {
+   "id": "q42-f29",
+   "type": "list",
+   "text": "Плюс REST: слабая связанность."
+  },
+  {
+   "id": "q42-f30",
+   "type": "list",
+   "text": "Плюс REST: возможность CDN."
+  },
+  {
+   "id": "q42-f31",
+   "type": "list",
+   "text": "Плюс REST: API переиспользуется."
+  },
+  {
+   "id": "q42-f32",
+   "type": "list",
+   "text": "Минус REST: SEO требует SSR/пререндера."
+  },
+  {
+   "id": "q42-f33",
+   "type": "list",
+   "text": "Минус REST: сложнее аутентификация (токены, refresh, отзыв)."
+  },
+  {
+   "id": "q42-f34",
+   "type": "list",
+   "text": "Минус REST: CORS."
+  },
+  {
+   "id": "q42-f35",
+   "type": "list",
+   "text": "Минус REST: дублирование валидации."
+  },
+  {
+   "id": "q42-f36",
+   "type": "list",
+   "text": "Минус REST: больше инфраструктуры."
+  },
+  {
+   "id": "q42-f37",
+   "type": "list",
+   "text": "Минус REST: initial load SPA."
+  },
+  {
+   "id": "q42-f38",
+   "type": "comparison",
+   "text": "Сравнение HTML: SSR — генерируется на сервере; REST + SPA — генерируется на клиенте."
+  },
+  {
+   "id": "q42-f39",
+   "type": "comparison",
+   "text": "Сравнение SEO: SSR — хорошо; REST + SPA — нужен SSR/Next.js."
+  },
+  {
+   "id": "q42-f40",
+   "type": "comparison",
+   "text": "Сравнение состояния: SSR — сессия на сервере; REST + SPA — stateless, токен."
+  },
+  {
+   "id": "q42-f41",
+   "type": "comparison",
+   "text": "Сравнение масштабирования: SSR — сложнее; REST + SPA — проще."
+  },
+  {
+   "id": "q42-f42",
+   "type": "comparison",
+   "text": "Сравнение клиентов: SSR — браузер; REST + SPA — любые."
+  },
+  {
+   "id": "q42-f43",
+   "type": "comparison",
+   "text": "Сравнение скорости first paint: SSR — выше; REST + SPA — ниже (JS bundle)."
+  },
+  {
+   "id": "q42-f44",
+   "type": "comparison",
+   "text": "Сравнение сложности: SSR — ниже; REST + SPA — выше."
+  },
+  {
+   "id": "q42-f45",
+   "type": "comparison",
+   "text": "Сравнение применимости: SSR — контент, админки, MVP; REST + SPA — API, multi-client, микросервисы."
+  },
+  {
+   "id": "q42-f46",
+   "type": "list",
+   "text": "Гибрид: SSR для публичных страниц + REST для интерактивных виджетов."
+  },
+  {
+   "id": "q42-f47",
+   "type": "list",
+   "text": "Гибрид: BFF (Backend for Frontend)."
+  },
+  {
+   "id": "q42-f48",
+   "type": "list",
+   "text": "Гибрид: SSR-фреймворк (Next.js/Nuxt) поверх API."
+  }
+ ]
+}

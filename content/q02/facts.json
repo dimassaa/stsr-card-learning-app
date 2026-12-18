@@ -1,0 +1,213 @@
+{
+  "q": 2,
+  "facts": [
+    {
+      "id": "q02-f01",
+      "type": "definition",
+      "key": true,
+      "text": "`pom.xml` — корневой манифест проекта: координаты, зависимости, плагины, свойства, профили."
+    },
+    {
+      "id": "q02-f02",
+      "type": "definition",
+      "key": true,
+      "text": "Maven выполняет фазы жизненного цикла, а плагины привязывают к фазам конкретные цели (`compile`, `test`, `jar`, `deploy`)."
+    },
+    {
+      "id": "q02-f03",
+      "type": "definition",
+      "text": "Архетип — шаблон структуры нового проекта."
+    },
+    {
+      "id": "q02-f04",
+      "type": "code",
+      "key": true,
+      "text": "Пример структуры pom.xml:\n```xml\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <groupId>by.bsuir</groupId>\n  <artifactId>demo-app</artifactId>\n  <version>1.0.0-SNAPSHOT</version>\n  <packaging>jar</packaging> <!-- jar, war, ear, pom -->\n\n  <properties>\n    <java.version>17</java.version>\n    <maven.compiler.source>${java.version}</maven.compiler.source>\n    <maven.compiler.target>${java.version}</maven.compiler.target>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>org.hibernate.orm</groupId>\n      <artifactId>hibernate-core</artifactId>\n      <version>6.5.2.Final</version>\n      <scope>compile</scope>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <version>3.13.0</version>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n```"
+    },
+    {
+      "id": "q02-f05",
+      "type": "definition",
+      "text": "`parent` — ключевой элемент pom.xml для наследования настроек."
+    },
+    {
+      "id": "q02-f06",
+      "type": "definition",
+      "text": "`dependencyManagement` — ключевой элемент pom.xml для указания версий без подключения."
+    },
+    {
+      "id": "q02-f07",
+      "type": "definition",
+      "text": "`modules` — ключевой элемент pom.xml для multi-module."
+    },
+    {
+      "id": "q02-f08",
+      "type": "list",
+      "text": "`repositories` входит в ключевые элементы pom.xml."
+    },
+    {
+      "id": "q02-f09",
+      "type": "list",
+      "text": "`profiles` входит в ключевые элементы pom.xml."
+    },
+    {
+      "id": "q02-f10",
+      "type": "list",
+      "text": "`distributionManagement` входит в ключевые элементы pom.xml."
+    },
+    {
+      "id": "q02-f11",
+      "type": "definition",
+      "text": "Scope зависимости `compile` — значение по умолчанию."
+    },
+    {
+      "id": "q02-f12",
+      "type": "definition",
+      "text": "Scope зависимости `provided` — зависимость есть у контейнера."
+    },
+    {
+      "id": "q02-f13",
+      "type": "definition",
+      "text": "Scope зависимости `runtime` — зависимость нужна при запуске."
+    },
+    {
+      "id": "q02-f14",
+      "type": "definition",
+      "text": "Scope зависимости `test` — зависимость для тестов."
+    },
+    {
+      "id": "q02-f15",
+      "type": "definition",
+      "text": "Scope зависимости `system` — устаревший, его следует избегать."
+    },
+    {
+      "id": "q02-f16",
+      "type": "list",
+      "text": "`mvn clean` — удаляет `target/`."
+    },
+    {
+      "id": "q02-f17",
+      "type": "list",
+      "text": "`mvn validate` — проверяет корректность проекта."
+    },
+    {
+      "id": "q02-f18",
+      "type": "list",
+      "text": "`mvn compile` — компилирует `src/main/java`."
+    },
+    {
+      "id": "q02-f19",
+      "type": "list",
+      "text": "`mvn test` — запускает тесты."
+    },
+    {
+      "id": "q02-f20",
+      "type": "list",
+      "text": "`mvn package` — собирает jar/war в `target/`."
+    },
+    {
+      "id": "q02-f21",
+      "type": "list",
+      "text": "`mvn verify` — выполняет проверки после упаковки."
+    },
+    {
+      "id": "q02-f22",
+      "type": "list",
+      "text": "`mvn install` — кладёт артефакт в локальный репозиторий."
+    },
+    {
+      "id": "q02-f23",
+      "type": "list",
+      "text": "`mvn deploy` — публикует в удалённый репозиторий."
+    },
+    {
+      "id": "q02-f24",
+      "type": "list",
+      "text": "`mvn site` — генерирует документацию."
+    },
+    {
+      "id": "q02-f25",
+      "type": "list",
+      "text": "`mvn dependency:tree` — дерево зависимостей."
+    },
+    {
+      "id": "q02-f26",
+      "type": "list",
+      "text": "`mvn archetype:generate` — создаёт проект из архетипа."
+    },
+    {
+      "id": "q02-f27",
+      "type": "list",
+      "text": "`mvn help:effective-pom` — итоговый POM с учётом наследования."
+    },
+    {
+      "id": "q02-f28",
+      "type": "list",
+      "text": "`mvn -DskipTests package` — собрать без тестов."
+    },
+    {
+      "id": "q02-f29",
+      "type": "sequence",
+      "text": "В лекции перечисляют 9 фаз: `clean → validate → compile → test → package → verify → install → site → deploy`."
+    },
+    {
+      "id": "q02-f30",
+      "type": "classification",
+      "text": "Строго по спецификации Maven существует три независимых жизненных цикла: clean, default, site."
+    },
+    {
+      "id": "q02-f31",
+      "type": "list",
+      "text": "Жизненный цикл clean включает фазы `pre-clean`, `clean`, `post-clean`."
+    },
+    {
+      "id": "q02-f32",
+      "type": "list",
+      "text": "Жизненный цикл default включает фазы `validate`, `initialize`, `generate-sources`, `process-sources`, `generate-resources`, `process-resources`, `compile`, `process-classes`, `generate-test-sources`, `process-test-sources`, `generate-test-resources`, `process-test-resources`, `test-compile`, `process-test-classes`, `test`, `prepare-package`, `package`, `pre-integration-test`, `integration-test`, `post-integration-test`, `verify`, `install`, `deploy`."
+    },
+    {
+      "id": "q02-f33",
+      "type": "list",
+      "text": "Жизненный цикл site включает фазы `pre-site`, `site`, `post-site`, `site-deploy`."
+    },
+    {
+      "id": "q02-f34",
+      "type": "sequence",
+      "text": "Фазы выполняются последовательно: запуск `mvn package` автоматически выполняет `validate`, `compile`, `test` и т.д."
+    },
+    {
+      "id": "q02-f35",
+      "type": "definition",
+      "text": "У фазы есть цели (goals): стандартные и добавляемые плагинами."
+    },
+    {
+      "id": "q02-f36",
+      "type": "definition",
+      "text": "Архетип — стандартный шаблон структуры проекта (web, Swing, multi-module, Spring Boot); Maven создаёт каталоги и базовые файлы."
+    },
+    {
+      "id": "q02-f37",
+      "type": "code",
+      "text": "Пример создания проекта из архетипа:\n```bash\nmvn archetype:generate -DgroupId=by.bsuir -DartifactId=demo \\\n  -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false\n```"
+    },
+    {
+      "id": "q02-f38",
+      "type": "definition",
+      "text": "Плагин — единица функциональности Maven; он содержит mojo (goal) и привязывается к фазе."
+    },
+    {
+      "id": "q02-f39",
+      "type": "code",
+      "text": "Пример привязки плагина к фазе:\n```xml\n<plugin>\n  <groupId>org.apache.maven.plugins</groupId>\n  <artifactId>maven-surefire-plugin</artifactId>\n  <version>3.2.5</version>\n  <executions>\n    <execution>\n      <phase>test</phase>\n      <goals><goal>test</goal></goals>\n    </execution>\n  </executions>\n</plugin>\n```"
+    },
+    {
+      "id": "q02-f40",
+      "type": "list",
+      "text": "Типовые плагины: `compiler`, `surefire` (тесты), `jar`/`war`, `install`, `deploy`, `resources`, `shade`/`assembly` (fat jar), `checkstyle`, `jacoco`."
+    },
+    {
+      "id": "q02-f41",
+      "type": "definition",
+      "text": "Плагины превращают абстрактные фазы в реальные действия, поэтому «жизненный цикл» Maven — это фазы + привязанные к ним цели."
+    }
+  ]
+}

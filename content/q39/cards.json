@@ -1,0 +1,443 @@
+{
+ "q": 39,
+ "cards": [
+  {
+   "id": "q39-c01",
+   "type": "choice4",
+   "facts": [
+    "q39-f01"
+   ],
+   "level": 1,
+   "prompt": "Что Spring Boot автоматически настраивает для Spring MVC?",
+   "options": [
+    "DispatcherServlet, Jackson, ViewResolver, статику, Tomcat и обработку ошибок",
+    "DispatcherServlet и Tomcat без ViewResolver, Jackson, статики и обработки ошибок",
+    "WebFlux с Netty, Mono и Flux вместо блокирующего сервлетного MVC",
+    "JPA-репозитории, EntityManager и транзакции без web-компонентов"
+   ],
+   "answer": 0,
+   "explain": "Boot автоматически настраивает `DispatcherServlet`, Jackson, `ViewResolver`, статические ресурсы, embedded Tomcat и обработку ошибок. Вариант без ViewResolver, Jackson и статики неполон; WebFlux — альтернативный реактивный стек, а JPA-репозитории к web-настройке MVC не относятся."
+  },
+  {
+   "id": "q39-c02",
+   "type": "cloze",
+   "facts": [
+    "q39-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуск в описании автоконфигурации Spring MVC.",
+   "text": "Spring Boot автоматически настраивает Spring MVC: `{0}`, Jackson, `ViewResolver`, статические ресурсы, embedded Tomcat и обработку ошибок.",
+   "blanks": [
+    "DispatcherServlet"
+   ],
+   "bank": [
+    "DispatcherServlet",
+    "ContextLoaderListener",
+    "HandlerInterceptor",
+    "Filter",
+    "ModelAndView"
+   ],
+   "explain": "Boot авторегистрирует `DispatcherServlet`, подключает Jackson, `ViewResolver`, статику, embedded Tomcat и обработку ошибок. `ContextLoaderListener`, `HandlerInterceptor`, `Filter` и `ModelAndView` не входят в этот перечень автоконфигурации MVC."
+  },
+  {
+   "id": "q39-c03",
+   "type": "match",
+   "facts": [
+    "q39-f10",
+    "q39-f11",
+    "q39-f12",
+    "q39-f18",
+    "q39-f19"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте компоненты Spring MVC с их ролью в обработке запроса.",
+   "pairs": [
+    [
+     "`HandlerMapping`",
+     "находит handler (метод контроллера) по URL, методу, заголовкам"
+    ],
+    [
+     "`HandlerAdapter`",
+     "вызывает метод и преобразует параметры (`@RequestParam`, `@PathVariable`, `@RequestBody`)"
+    ],
+    [
+     "`HandlerInterceptor`",
+     "pre/post обработка (после контроллера, после view)"
+    ],
+    [
+     "`Filter`",
+     "до/после `DispatcherServlet`"
+    ],
+    [
+     "`DispatcherServlet`",
+     "принимает HTTP-запрос (front controller)"
+    ]
+   ],
+   "extra": [
+    "по имени находит view (JSP/Thymeleaf)",
+    "пишет JSON через Jackson"
+   ],
+   "explain": "`HandlerMapping` ищет handler, `HandlerAdapter` вызывает его и преобразует параметры, `DispatcherServlet` принимает запрос, `HandlerInterceptor` и `Filter` выполняют pre/post-обработку. Поиск view по имени — задача `ViewResolver`, а JSON пишет `HttpMessageConverter`."
+  },
+  {
+   "id": "q39-c04",
+   "type": "order",
+   "facts": [
+    "q39-f10",
+    "q39-f11",
+    "q39-f12",
+    "q39-f13",
+    "q39-f14",
+    "q39-f15",
+    "q39-f16",
+    "q39-f17",
+    "q39-f20"
+   ],
+   "level": 2,
+   "prompt": "Расставьте шаги обработки HTTP-запроса в Spring MVC по порядку.",
+   "items": [
+    "`DispatcherServlet` принимает HTTP-запрос (front controller)",
+    "`HandlerMapping` находит handler по URL, методу, заголовкам",
+    "`HandlerAdapter` вызывает метод и преобразует параметры",
+    "Controller выполняет бизнес-логику через сервисы и возвращает результат",
+    "`ViewResolver` по имени находит view (JSP/Thymeleaf)",
+    "View рендерит HTML; для REST Jackson пишет JSON",
+    "Ответ уходит клиенту"
+   ],
+   "explain": "Порядок задан цепочкой `DispatcherServlet` → `HandlerMapping` → `HandlerAdapter` → контроллер → `ViewResolver` → view → ответ; `HandlerInterceptor` и `Filter` в этот линейный список шагов не входят."
+  },
+  {
+   "id": "q39-c05",
+   "type": "multi",
+   "facts": [
+    "q39-f13",
+    "q39-f14",
+    "q39-f15"
+   ],
+   "level": 2,
+   "prompt": "Что может вернуть метод контроллера Spring MVC?",
+   "options": [
+    "имя view (`String`) + `Model`",
+    "`ModelAndView`",
+    "`ResponseEntity`/объект (`@ResponseBody`)",
+    "`ViewResolver` в качестве ответа",
+    "`DispatcherServlet` для перенаправления"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Controller может вернуть имя view с `Model`, `ModelAndView` или `ResponseEntity`/объект с `@ResponseBody`; `ViewResolver` и `DispatcherServlet` — инфраструктурные компоненты, а не типы возврата."
+  },
+  {
+   "id": "q39-c06",
+   "type": "choice4",
+   "facts": [
+    "q39-f09"
+   ],
+   "level": 1,
+   "prompt": "Что происходит при добавлении `@EnableWebMvc` в Spring Boot-приложение?",
+   "options": [
+    "автоконфигурация Spring MVC отключается",
+    "автоконфигурация Spring MVC включается принудительно",
+    "аннотация требуется на каждом классе контроллера",
+    "отключаются только статические ресурсы из classpath"
+   ],
+   "answer": 0,
+   "explain": "`@EnableWebMvc` в Spring Boot не нужен: Boot настраивает MVC сам, а ручное включение отключает автоконфигурацию MVC. Остальные варианты описывают несуществующие эффекты аннотации."
+  },
+  {
+   "id": "q39-c07",
+   "type": "cloze",
+   "facts": [
+    "q39-f09"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о роли `@EnableWebMvc` в Spring Boot.",
+   "text": "`@EnableWebMvc` в Spring Boot {0}: Boot настраивает MVC сам, а при добавлении аннотации автоконфигурация MVC {1}.",
+   "blanks": [
+    "не нужен",
+    "отключается"
+   ],
+   "bank": [
+    "не нужен",
+    "отключается",
+    "обязателен",
+    "включается",
+    "ускоряется",
+    "дублируется"
+   ],
+   "explain": "В источнике отмечено, что `@EnableWebMvc` не нужен, так как Boot делает настройку сам; при его добавлении автоконфигурация MVC отключается."
+  },
+  {
+   "id": "q39-c08",
+   "type": "code_build",
+   "facts": [
+    "q39-f21"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите REST-контроллер для `/api/users` из предложенных фрагментов.",
+   "answer": [
+    "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n",
+    "\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<UserDto> get(@PathVariable Long id) {\n        return ResponseEntity.ok(service.findDto(id));\n    }\n\n",
+    "    @PostMapping\n    public ResponseEntity<UserDto> create(@Valid @RequestBody UserDto dto) {\n        UserDto created = service.create(dto);\n        return ResponseEntity.status(HttpStatus.CREATED).body(created);\n    }\n}"
+   ],
+   "extra": [
+    "\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<UserDto> get(@PathVariable Long id) {\n        return ResponseEntity.status(HttpStatus.OK).body(service.findDto(id));\n    }\n",
+    "\n    @PostMapping\n    public ResponseEntity<UserDto> create(@RequestBody UserDto dto) {\n        UserDto created = service.create(dto);\n        return ResponseEntity.ok(created);\n    }\n"
+   ],
+   "explain": "Контроллер помечен `@RestController` и `@RequestMapping(\"/api/users\")`, GET `/{id}` возвращает `ResponseEntity.ok(service.findDto(id))`, POST создаёт пользователя и отвечает `HttpStatus.CREATED`. Варианты с `HttpStatus.OK` и без `@Valid` не соответствуют примеру."
+  },
+  {
+   "id": "q39-c09",
+   "type": "code_cloze",
+   "facts": [
+    "q39-f21"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в REST-контроллере.",
+   "code": "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n\n    @GetMapping(\"/{id}\")\n    public {0}<UserDto> get(@PathVariable Long id) {\n        return ResponseEntity.ok(service.findDto(id));\n    }\n\n    @PostMapping\n    public ResponseEntity<UserDto> create(@Valid @RequestBody UserDto dto) {\n        UserDto created = service.create(dto);\n        return ResponseEntity.{1}(HttpStatus.CREATED).body(created);\n    }\n}",
+   "blanks": [
+    "ResponseEntity",
+    "status"
+   ],
+   "bank": [
+    "ResponseEntity",
+    "status",
+    "List",
+    "ok",
+    "body",
+    "noContent"
+   ],
+   "explain": "Методы возвращают `ResponseEntity<UserDto>`, а для создания используется `ResponseEntity.status(HttpStatus.CREATED).body(created)`; `ok` и `noContent` — другие фабричные методы `ResponseEntity`."
+  },
+  {
+   "id": "q39-c10",
+   "type": "code_input",
+   "facts": [
+    "q39-f21"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Напишите аннотацию метода контроллера, который создаёт пользователя по HTTP POST.",
+   "accept": [
+    "@PostMapping"
+   ],
+   "explain": "В примере создание пользователя помечено `@PostMapping`; метод возвращает `ResponseEntity.status(HttpStatus.CREATED).body(created)`."
+  },
+  {
+   "id": "q39-c11",
+   "type": "sort",
+   "facts": [
+    "q39-f22",
+    "q39-f23"
+   ],
+   "level": 2,
+   "prompt": "Распределите бины по контекстам Spring MVC.",
+   "groups": [
+    "Root context",
+    "Child context `DispatcherServlet`"
+   ],
+   "items": [
+    [
+     "сервисы",
+     0
+    ],
+    [
+     "репозитории",
+     0
+    ],
+    [
+     "инфраструктура",
+     0
+    ],
+    [
+     "контроллеры",
+     1
+    ],
+    [
+     "`HandlerMapping`",
+     1
+    ],
+    [
+     "`ViewResolver`",
+     1
+    ],
+    [
+     "`HandlerAdapter`",
+     1
+    ]
+   ],
+   "explain": "Root context содержит сервисы, репозитории и инфраструктуру, а дочерний контекст `DispatcherServlet` — контроллеры, `HandlerMapping`, `ViewResolver` и `HandlerAdapter`."
+  },
+  {
+   "id": "q39-c12",
+   "type": "cloze",
+   "facts": [
+    "q39-f24"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о видимости бинов между контекстами.",
+   "text": "Дочерний контекст {0} родительские бины; родитель {1} дочерние.",
+   "blanks": [
+    "видит",
+    "не видит"
+   ],
+   "bank": [
+    "видит",
+    "не видит",
+    "создаёт",
+    "переопределяет",
+    "загружает"
+   ],
+   "explain": "Дочерний контекст видит бины родительского, а родительский не видит бины дочернего; остальные глаголы не описывают эту иерархию."
+  },
+  {
+   "id": "q39-c13",
+   "type": "truefalse",
+   "facts": [
+    "q39-f24"
+   ],
+   "level": 1,
+   "prompt": "Родительский контекст Spring видит бины дочернего контекста `DispatcherServlet`.",
+   "answer": false,
+   "explain": "Видимость односторонняя: дочерний контекст видит родительские бины, а родитель дочерние — нет."
+  },
+  {
+   "id": "q39-c14",
+   "type": "sort",
+   "facts": [
+    "q39-f25",
+    "q39-f26"
+   ],
+   "level": 2,
+   "prompt": "Распределите характеристики между Spring MVC и Spring WebFlux.",
+   "groups": [
+    "Spring MVC",
+    "Spring WebFlux"
+   ],
+   "items": [
+    [
+     "блокирующий",
+     0
+    ],
+    [
+     "сервлетный",
+     0
+    ],
+    [
+     "один поток на запрос",
+     0
+    ],
+    [
+     "реактивный",
+     1
+    ],
+    [
+     "неблокирующий",
+     1
+    ],
+    [
+     "Netty",
+     1
+    ],
+    [
+     "`Mono`/`Flux`",
+     1
+    ]
+   ],
+   "explain": "Spring MVC — блокирующий, сервлетный и обрабатывает запрос одним потоком; Spring WebFlux — реактивный, неблокирующий, работает на Netty и использует `Mono`/`Flux`."
+  },
+  {
+   "id": "q39-c15",
+   "type": "cloze",
+   "facts": [
+    "q39-f27"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуск в сравнении MVC и WebFlux.",
+   "text": "Для обычных CRUD-приложений {0} проще, чем реактивный WebFlux.",
+   "blanks": [
+    "MVC"
+   ],
+   "bank": [
+    "MVC",
+    "WebFlux",
+    "Netty",
+    "DispatcherServlet",
+    "Jackson"
+   ],
+   "explain": "В источнике прямо указано, что для обычных CRUD-приложений MVC проще; WebFlux — реактивный и неблокирующий, но для CRUD он не назван проще."
+  },
+  {
+   "id": "q39-c16",
+   "type": "multi",
+   "facts": [
+    "q39-f02",
+    "q39-f03",
+    "q39-f04"
+   ],
+   "level": 2,
+   "prompt": "Что Spring Boot автоматически регистрирует или настраивает для Spring MVC?",
+   "options": [
+    "авторегистрацию `DispatcherServlet` на `/`",
+    "`InternalResourceViewResolver`/`ThymeleafViewResolver`",
+    "`MappingJackson2HttpMessageConverter` для JSON",
+    "`@EnableWebMvc` обязателен для MVC",
+    "`BasicErrorController` отключён по умолчанию",
+    "только JSP без Thymeleaf и JSON"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Boot регистрирует `DispatcherServlet` на `/`, подключает `ViewResolver` по зависимости и `MappingJackson2HttpMessageConverter` для JSON. `BasicErrorController` и `/error` настраиваются, а `@EnableWebMvc` не нужен."
+  },
+  {
+   "id": "q39-c17",
+   "type": "multi",
+   "facts": [
+    "q39-f05",
+    "q39-f06",
+    "q39-f07",
+    "q39-f08"
+   ],
+   "level": 2,
+   "prompt": "Какие настройки Spring Boot для MVC указаны верно?",
+   "options": [
+    "статические ресурсы из `classpath:/static`, `/public`, `/resources`, `/META-INF/resources`",
+    "embedded Tomcat/Jetty/Undertow",
+    "`BasicErrorController` и `/error`",
+    "конфигурация через `spring.mvc.*`, `spring.web.*`",
+    "`DispatcherServlet` регистрируется только по пути `/mvc`",
+    "`MappingJackson2HttpMessageConverter` преобразует HTML в JSP",
+    "`ViewResolver` создаётся только при наличии `@EnableWebMvc`"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Boot раздаёт статику из `classpath:/static`, `/public`, `/resources`, `/META-INF/resources`, поднимает embedded-сервер, настраивает `BasicErrorController` с `/error` и свойства `spring.mvc.*`/`spring.web.*`. `DispatcherServlet` работает на `/`, а `@EnableWebMvc` не требуется."
+  },
+  {
+   "id": "q39-c18",
+   "type": "input",
+   "facts": [
+    "q39-f10"
+   ],
+   "level": 2,
+   "prompt": "Как называется компонент Spring MVC, который принимает HTTP-запрос и работает как front controller?",
+   "accept": [
+    "DispatcherServlet",
+    "Dispatcher Servlet"
+   ],
+   "explain": "Первый шаг обработки запроса — `DispatcherServlet`: он принимает HTTP-запрос как front controller, затем передаёт управление `HandlerMapping` и `HandlerAdapter`."
+  }
+ ]
+}

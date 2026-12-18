@@ -1,0 +1,141 @@
+{
+ "q": 28,
+ "cards": [
+  {"id": "q28-c01", "type": "choice4", "facts": ["q28-f01"], "level": 1,
+   "prompt": "На какие три компонента паттерн MVC разделяет приложение?",
+   "explain": "MVC разделяет приложение на Model (данные и бизнес-логика), View (отображение) и Controller (обработка запросов). Вариант с Service и Repository описывает слои приложения, а не компоненты MVC; Presentation/Business/Persistence — уровни слоистой архитектуры.",
+   "options": ["Model, View, Controller", "Model, Service, Repository", "Presentation, Business, Persistence", "DispatcherServlet, ViewResolver, HandlerMapping"],
+   "answer": 0},
+
+  {"id": "q28-c02", "type": "match", "facts": ["q28-f01", "q28-f02", "q28-f03", "q28-f04"], "level": 2,
+   "prompt": "Сопоставьте компонент MVC с его ответственностью и примером в web-приложении.",
+   "explain": "Model хранит данные, состояние и бизнес-правила (сущности, сервисы, репозитории), View отображает данные (JSP, Thymeleaf, HTML, JSON), Controller принимает запрос, вызывает модель и выбирает view (сервлет, @Controller).",
+   "pairs": [
+    ["Model", "данные, состояние, бизнес-правила; сущности, сервисы, репозитории"],
+    ["View", "отображение данных; JSP, Thymeleaf, HTML, JSON"],
+    ["Controller", "приём запроса, вызов модели, выбор view; сервлет, @Controller"]
+   ]},
+
+  {"id": "q28-c03", "type": "multi", "facts": ["q28-f05"], "level": 2,
+   "prompt": "Какие цели преследует применение паттерна MVC? Выберите все верные варианты.",
+   "explain": "Цели MVC — разделение ответственности (SoC), слабая связанность, независимое изменение представления и логики, тестируемость. Хранение состояния клиента на сервере и объединение бизнес-логики с JSP — не цели MVC.",
+   "options": ["разделение ответственности (SoC)", "слабая связанность компонентов", "независимое изменение представления и логики", "тестируемость", "хранение состояния клиента между запросами на сервере", "объединение бизнес-логики с разметкой JSP"],
+   "answer": [0, 1, 2, 3]},
+
+  {"id": "q28-c04", "type": "choice4", "facts": ["q28-f05"], "level": 1,
+   "prompt": "Что из перечисленного источник называет целью MVC?",
+   "explain": "Целями MVC названы разделение ответственности (SoC), слабая связанность, независимое изменение представления и логики, тестируемость. Остальные варианты — ошибки организации MVC из источника, а не его цели.",
+   "options": ["Слабая связанность и тестируемость", "Бизнес-логика в JSP и контроллере", "SQL в view", "«Толстые» контроллеры"],
+   "answer": 0},
+
+  {"id": "q28-c05", "type": "order", "facts": ["q28-f07", "q28-f08", "q28-f09", "q28-f10", "q28-f11", "q28-f12"], "level": 2,
+   "prompt": "Расставьте шаги потока запроса MVC в правильном порядке.",
+   "explain": "Сначала пользователь отправляет запрос, контроллер разбирает параметры и вызывает сервис, модель обновляется или читается, затем контроллер кладёт данные в модель и выбирает view, View рендерит HTML и ответ уходит клиенту.",
+   "items": [
+    "Пользователь отправляет запрос.",
+    "Контроллер разбирает параметры, валидирует и вызывает сервис.",
+    "Модель обновляется или читается.",
+    "Контроллер кладёт данные в модель и выбирает view.",
+    "View рендерит HTML.",
+    "Ответ уходит клиенту."
+   ]},
+
+  {"id": "q28-c06", "type": "cloze", "facts": ["q28-f06"], "level": 2,
+   "prompt": "Восстановите поток запроса MVC в web-приложении.",
+   "explain": "Запрос проходит от браузера через HTTP в Controller, далее в Service/Model, затем в View, который формирует HTML для браузера.",
+   "text": "Поток запроса в MVC: браузер → HTTP → {0} → Service/Model → {1} → HTML → браузер.",
+   "blanks": ["Controller", "View"],
+   "bank": ["Controller", "View", "Service", "Repository", "DAO"]},
+
+  {"id": "q28-c07", "type": "choice4", "facts": ["q28-f13"], "level": 1,
+   "prompt": "Какой компонент Spring MVC является front controller и принимает все запросы?",
+   "explain": "DispatcherServlet — front controller Spring MVC, принимающий все запросы. HandlerMapping только определяет контроллер по URL/методу, ViewResolver ищет view по имени, а HandlerAdapter вызывает метод контроллера.",
+   "options": ["DispatcherServlet", "HandlerMapping", "ViewResolver", "HandlerAdapter"],
+   "answer": 0},
+
+  {"id": "q28-c08", "type": "input", "facts": ["q28-f13"], "level": 2,
+   "prompt": "Введите имя компонента Spring MVC — front controller, принимающего все запросы.",
+   "explain": "Это DispatcherServlet: в Spring MVC он принимает все запросы и делегирует их обработку контроллерам.",
+   "accept": ["DispatcherServlet"]},
+
+  {"id": "q28-c09", "type": "match", "facts": ["q28-f14", "q28-f15", "q28-f16", "q28-f17", "q28-f18"], "level": 2,
+   "prompt": "Сопоставьте компоненты Spring MVC с их ролями.",
+   "explain": "HandlerMapping определяет контроллер по URL/методу, HandlerAdapter вызывает метод контроллера, Controller возвращает ModelAndView/имя view/ResponseEntity, ViewResolver находит view по имени, а View рендерит HTML.",
+   "pairs": [
+    ["HandlerMapping", "определяет контроллер по URL и HTTP-методу"],
+    ["HandlerAdapter", "вызывает метод контроллера"],
+    ["Controller", "возвращает ModelAndView, имя view или ResponseEntity"],
+    ["ViewResolver", "по имени находит view, например /WEB-INF/views/home.jsp"],
+    ["View", "рендерит HTML"]
+   ]},
+
+  {"id": "q28-c10", "type": "code_build", "facts": ["q28-f19"], "level": 2,
+   "prompt": "Соберите код контроллера Spring MVC: класс `UserController` с внедрением `UserService`, `@GetMapping(\"/users\")` и возвратом имени view `\"users\"`.",
+   "explain": "Класс помечается `@Controller`, сервис передаётся через конструктор, метод `users` добавляет `service.findAll()` в модель под именем `users` и возвращает `\"users\"` — имя view, которое разрешается в `/WEB-INF/views/users.jsp`.",
+   "language": "java",
+   "answer": [
+    "@Controller\npublic class UserController {\n",
+    "    private final UserService service;\n\n",
+    "    public UserController(UserService service) { this.service = service; }\n\n",
+    "    @GetMapping(\"/users\")\n",
+    "    public String users(Model model) {\n",
+    "        model.addAttribute(\"users\", service.findAll());\n",
+    "        return \"users\"; // → /WEB-INF/views/users.jsp\n",
+    "    }\n}"
+   ],
+   "extra": [
+    "    @GetMapping(\"/login\")\n",
+    "        model.addAttribute(\"user\", service.findById(id));\n",
+    "    public String users() {\n"
+   ]},
+
+  {"id": "q28-c11", "type": "choice4", "facts": ["q28-f20"], "level": 1,
+   "prompt": "Как сервлет-контроллер без Spring передаёт управление JSP?",
+   "explain": "В примере без Spring после `request.setAttribute` вызывается `RequestDispatcher.forward(\"/users.jsp\")` — внутренняя передача запроса на JSP. `sendRedirect` создал бы новый запрос клиента, а запись в поток ответа не передаёт управление представлению.",
+   "options": ["RequestDispatcher.forward(\"/users.jsp\")", "HttpServletResponse.sendRedirect(\"/users.jsp\")", "response.getWriter().write(\"/users.jsp\")", "ServletContext.getResourceAsStream(\"/users.jsp\")"],
+   "answer": 0},
+
+  {"id": "q28-c12", "type": "order", "facts": ["q28-f20"], "level": 2,
+   "prompt": "Расставьте шаги работы сервлет-контроллера без Spring до отображения JSP.",
+   "explain": "По источнику цепочка такая: `doGet` обрабатывает запрос, вызывается сервис, результат кладётся через `request.setAttribute`, затем `RequestDispatcher.forward(\"/users.jsp\")` передаёт управление JSP как view.",
+   "items": [
+    "doGet обрабатывает запрос",
+    "вызывается сервис",
+    "request.setAttribute сохраняет данные",
+    "RequestDispatcher.forward(\"/users.jsp\") передаёт управление JSP"
+   ]},
+
+  {"id": "q28-c13", "type": "cloze", "facts": ["q28-f21", "q28-f22"], "level": 2,
+   "prompt": "Заполните роли компонентов в MVC без Spring.",
+   "explain": "Без Spring роль view выполняет JSP, роль model — JavaBean/сервис, а фильтры реализуют сквозную логику.",
+   "text": "В MVC без Spring JSP — это {0}, JavaBean/сервис — {1}, фильтры — {2}.",
+   "blanks": ["view", "model", "сквозная логика"],
+   "bank": ["view", "model", "сквозная логика", "controller", "presentation", "persistence"]},
+
+  {"id": "q28-c14", "type": "multi", "facts": ["q28-f24"], "level": 2,
+   "prompt": "Какие ошибки организации MVC перечислены в источнике? Выберите все верные варианты.",
+   "explain": "Источник относит к ошибкам бизнес-логику в JSP/контроллере, «толстые» контроллеры, SQL в view и отсутствие DTO. Тонкий контроллер, сервисный слой и view без логики — правильная организация, а не ошибки.",
+   "options": ["бизнес-логика в JSP/контроллере", "«толстые» контроллеры", "SQL в view", "отсутствие DTO", "тонкий контроллер", "сервисный слой", "view без логики"],
+   "answer": [0, 1, 2, 3]},
+
+  {"id": "q28-c15", "type": "cloze", "facts": ["q28-f23"], "level": 2,
+   "prompt": "Заполните слои слоистой архитектуры для компонентов MVC-приложения.",
+   "explain": "MVC отвечает за UI-слой и дополняет слоистую архитектуру: контроллер относится к presentation, сервис — к business, DAO — к persistence.",
+   "text": "В MVC контроллер относится к слою {0}, сервис — к слою {1}, DAO — к слою {2}.",
+   "blanks": ["presentation", "business", "persistence"],
+   "bank": ["presentation", "business", "persistence", "view", "model", "controller"]},
+
+  {"id": "q28-c16", "type": "sort", "facts": ["q28-f24", "q28-f25"], "level": 2,
+   "prompt": "Разложите утверждения на правильную организацию MVC и ошибки по источнику.",
+   "explain": "Правильно: тонкий контроллер, сервис, репозиторий и view без логики. Ошибки: бизнес-логика в JSP, SQL в view и «толстые» контроллеры.",
+   "groups": ["Правильно по источнику", "Ошибка MVC"],
+   "items": [
+    ["тонкий контроллер", 0],
+    ["сервис и репозиторий", 0],
+    ["view без логики", 0],
+    ["бизнес-логика в JSP", 1],
+    ["SQL в view", 1],
+    ["«толстые» контроллеры", 1]
+   ]}
+ ]
+}

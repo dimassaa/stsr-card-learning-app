@@ -1,0 +1,245 @@
+{
+ "q": 5,
+ "facts": [
+  {
+   "id": "q05-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Statement — интерфейс JDBC для статических SQL-запросов без параметров, собираемых вручную."
+  },
+  {
+   "id": "q05-f02",
+   "type": "definition",
+   "key": true,
+   "text": "PreparedStatement наследует Statement и представляет предкомпилированный SQL с ?-параметрами, защитой от SQL-инъекций и повторным использованием."
+  },
+  {
+   "id": "q05-f03",
+   "type": "definition",
+   "key": true,
+   "text": "CallableStatement наследует PreparedStatement и предназначен для вызова хранимых процедур/функций с параметрами IN/OUT/INOUT."
+  },
+  {
+   "id": "q05-f04",
+   "type": "other",
+   "key": false,
+   "text": "Statement, PreparedStatement и CallableStatement создаются из Connection и возвращают ResultSet/счётчик строк."
+  },
+  {
+   "id": "q05-f05",
+   "type": "code",
+   "key": false,
+   "text": "Иерархия интерфейсов JDBC:\n```text\nStatement\n  └── PreparedStatement\n        └── CallableStatement\n```"
+  },
+  {
+   "id": "q05-f06",
+   "type": "code",
+   "key": false,
+   "text": "Пример использования Statement:\n```java\nStatement st = connection.createStatement();\nResultSet rs = st.executeQuery(\"SELECT * FROM developers\");\nint rows = st.executeUpdate(\"UPDATE developers SET salary = 3000 WHERE id = 1\");\nboolean hasResult = st.execute(\"SELECT * FROM developers\");\n```"
+  },
+  {
+   "id": "q05-f07",
+   "type": "other",
+   "key": false,
+   "text": "Statement: `boolean execute(String sql)` — любой SQL; `true`, если есть `ResultSet` (DDL, динамический SQL)."
+  },
+  {
+   "id": "q05-f08",
+   "type": "other",
+   "key": false,
+   "text": "Statement: `int executeUpdate(String sql)` — `INSERT/UPDATE/DELETE/DDL`; возвращает число затронутых строк."
+  },
+  {
+   "id": "q05-f09",
+   "type": "other",
+   "key": false,
+   "text": "Statement: `ResultSet executeQuery(String sql)` — `SELECT`; возвращает набор строк."
+  },
+  {
+   "id": "q05-f10",
+   "type": "list",
+   "key": false,
+   "text": "Минус Statement: SQL-инъекции при конкатенации."
+  },
+  {
+   "id": "q05-f11",
+   "type": "list",
+   "key": false,
+   "text": "Минус Statement: нет предкомпиляции."
+  },
+  {
+   "id": "q05-f12",
+   "type": "list",
+   "key": false,
+   "text": "Минус Statement: неудобно для повторяющихся запросов."
+  },
+  {
+   "id": "q05-f13",
+   "type": "other",
+   "key": false,
+   "text": "PreparedStatement: SQL с параметрами `?` компилируется/кэшируется драйвером, значения подставляются безопасно."
+  },
+  {
+   "id": "q05-f14",
+   "type": "code",
+   "key": false,
+   "text": "Пример использования PreparedStatement:\n```java\nString sql = \"UPDATE developers SET salary = ? WHERE specialty = ?\";\nPreparedStatement ps = connection.prepareStatement(sql);\nps.setInt(1, 3000);\nps.setString(2, \"Java\");\nint updated = ps.executeUpdate();\n```"
+  },
+  {
+   "id": "q05-f15",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `setInt`."
+  },
+  {
+   "id": "q05-f16",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `setString`."
+  },
+  {
+   "id": "q05-f17",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `setDate`."
+  },
+  {
+   "id": "q05-f18",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `setNull`."
+  },
+  {
+   "id": "q05-f19",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `setObject`."
+  },
+  {
+   "id": "q05-f20",
+   "type": "other",
+   "key": false,
+   "text": "Методы PreparedStatement для пакетной обработки: `addBatch()` + `executeBatch()`."
+  },
+  {
+   "id": "q05-f21",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `clearParameters()`."
+  },
+  {
+   "id": "q05-f22",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `executeQuery()`."
+  },
+  {
+   "id": "q05-f23",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `executeUpdate()`."
+  },
+  {
+   "id": "q05-f24",
+   "type": "other",
+   "key": false,
+   "text": "Метод PreparedStatement: `execute()`."
+  },
+  {
+   "id": "q05-f25",
+   "type": "list",
+   "key": false,
+   "text": "Преимущество PreparedStatement: защита от SQL-инъекций."
+  },
+  {
+   "id": "q05-f26",
+   "type": "list",
+   "key": false,
+   "text": "Преимущество PreparedStatement: производительность при повторном использовании."
+  },
+  {
+   "id": "q05-f27",
+   "type": "list",
+   "key": false,
+   "text": "Преимущество PreparedStatement: читаемость."
+  },
+  {
+   "id": "q05-f28",
+   "type": "list",
+   "key": false,
+   "text": "Преимущество PreparedStatement: работа с типами Java."
+  },
+  {
+   "id": "q05-f29",
+   "type": "list",
+   "key": false,
+   "text": "Преимущество PreparedStatement: batch-операции."
+  },
+  {
+   "id": "q05-f30",
+   "type": "code",
+   "key": false,
+   "text": "Пример использования CallableStatement:\n```java\nCallableStatement cs = connection.prepareCall(\"{call getDeveloperName(?, ?)}\");\ncs.setInt(1, 1);                              // IN\ncs.registerOutParameter(2, Types.VARCHAR);    // OUT\ncs.execute();\nString name = cs.getString(2);\n```"
+  },
+  {
+   "id": "q05-f31",
+   "type": "list",
+   "key": false,
+   "text": "Параметр IN — входной, задаётся `setXxx()`."
+  },
+  {
+   "id": "q05-f32",
+   "type": "list",
+   "key": false,
+   "text": "Параметр OUT — выходной, регистрируется `registerOutParameter()`, читается `getXxx()`."
+  },
+  {
+   "id": "q05-f33",
+   "type": "list",
+   "key": false,
+   "text": "Параметр INOUT — входной и выходной одновременно."
+  },
+  {
+   "id": "q05-f34",
+   "type": "other",
+   "key": false,
+   "text": "Метод CallableStatement: `prepareCall`."
+  },
+  {
+   "id": "q05-f35",
+   "type": "other",
+   "key": false,
+   "text": "Метод CallableStatement: `registerOutParameter`."
+  },
+  {
+   "id": "q05-f36",
+   "type": "other",
+   "key": false,
+   "text": "Метод CallableStatement: `getXxx`."
+  },
+  {
+   "id": "q05-f37",
+   "type": "other",
+   "key": false,
+   "text": "Метод CallableStatement: `execute`."
+  },
+  {
+   "id": "q05-f38",
+   "type": "other",
+   "key": false,
+   "text": "CallableStatement использует унаследованные методы `setXxx`."
+  },
+  {
+   "id": "q05-f39",
+   "type": "other",
+   "key": false,
+   "text": "PreparedStatement использует только IN-параметры; CallableStatement — все три типа."
+  },
+  {
+   "id": "q05-f40",
+   "type": "other",
+   "key": false,
+   "text": "ResultSet и Statement нужно закрывать (try-with-resources), иначе утечка соединений."
+  }
+ ]
+}

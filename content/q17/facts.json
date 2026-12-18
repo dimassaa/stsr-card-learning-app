@@ -1,0 +1,191 @@
+{
+  "q": 17,
+  "facts": [
+    {
+      "id": "q17-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Persistence context — набор управляемых сущностей, в котором гарантируется уникальность объекта по идентификатору (identity map)."
+    },
+    {
+      "id": "q17-f02",
+      "type": "other",
+      "key": false,
+      "text": "Приложение работает с persistence context через `EntityManager`."
+    },
+    {
+      "id": "q17-f03",
+      "type": "code",
+      "key": false,
+      "text": "Пример работы с `EntityManager`:\n```java\nEntityManager em = emf.createEntityManager();\nem.getTransaction().begin();\n\nDeveloper d = new Developer();\nd.setName(\"Ivan\");\nem.persist(d);              // transient -> managed\n\nDeveloper found = em.find(Developer.class, 1L);\nfound.setSalary(3000);      // dirty checking, UPDATE при flush/commit\n\nem.remove(found);           // managed -> removed\nem.getTransaction().commit();\nem.close();\n```"
+    },
+    {
+      "id": "q17-f04",
+      "type": "list",
+      "key": false,
+      "text": "`persist(entity)` — сохранить новую сущность."
+    },
+    {
+      "id": "q17-f05",
+      "type": "list",
+      "key": false,
+      "text": "`merge(entity)` — обновить/влить detached-сущность."
+    },
+    {
+      "id": "q17-f06",
+      "type": "list",
+      "key": false,
+      "text": "`remove(entity)` — удалить управляемую сущность."
+    },
+    {
+      "id": "q17-f07",
+      "type": "list",
+      "key": false,
+      "text": "`find(Class, id)` — найти по PK (сразу)."
+    },
+    {
+      "id": "q17-f08",
+      "type": "list",
+      "key": false,
+      "text": "`getReference(Class, id)` — прокси-ссылка (ленивая)."
+    },
+    {
+      "id": "q17-f09",
+      "type": "list",
+      "key": false,
+      "text": "`createQuery(...)` — JPQL-запрос."
+    },
+    {
+      "id": "q17-f10",
+      "type": "list",
+      "key": false,
+      "text": "`createNativeQuery(...)` — native SQL."
+    },
+    {
+      "id": "q17-f11",
+      "type": "list",
+      "key": false,
+      "text": "`flush()` — синхронизировать с БД."
+    },
+    {
+      "id": "q17-f12",
+      "type": "list",
+      "key": false,
+      "text": "`refresh(entity)` — перечитать из БД."
+    },
+    {
+      "id": "q17-f13",
+      "type": "list",
+      "key": false,
+      "text": "`contains(entity)` — проверка, находится ли сущность в persistence context."
+    },
+    {
+      "id": "q17-f14",
+      "type": "list",
+      "key": false,
+      "text": "`clear()` — очистить контекст."
+    },
+    {
+      "id": "q17-f15",
+      "type": "other",
+      "key": false,
+      "text": "Container-managed `EntityManager` в Java EE/Spring получают через `@PersistenceContext`."
+    },
+    {
+      "id": "q17-f16",
+      "type": "other",
+      "key": false,
+      "text": "Application-managed `EntityManager` создают через `EntityManagerFactory.createEntityManager()`."
+    },
+    {
+      "id": "q17-f17",
+      "type": "other",
+      "key": false,
+      "text": "`EntityManager` не потокобезопасен: один экземпляр на запрос/транзакцию."
+    },
+    {
+      "id": "q17-f18",
+      "type": "other",
+      "key": true,
+      "text": "SessionFactory — тяжёлый, потокобезопасный объект, создаётся один раз при старте; аналог `EntityManagerFactory`."
+    },
+    {
+      "id": "q17-f19",
+      "type": "other",
+      "key": false,
+      "text": "SessionFactory хранит метаданные, кэш 2-го уровня и настройки подключения."
+    },
+    {
+      "id": "q17-f20",
+      "type": "other",
+      "key": true,
+      "text": "Session — лёгкая, не потокобезопасная обёртка над JDBC-соединением и persistence context; аналог `EntityManager`."
+    },
+    {
+      "id": "q17-f21",
+      "type": "other",
+      "key": false,
+      "text": "Session создаётся на единицу работы."
+    },
+    {
+      "id": "q17-f22",
+      "type": "other",
+      "key": false,
+      "text": "Configuration читает `hibernate.cfg.xml`/аннотации и строит `SessionFactory`."
+    },
+    {
+      "id": "q17-f23",
+      "type": "code",
+      "key": false,
+      "text": "Пример создания `SessionFactory` и работы с `Session`:\n```java\nConfiguration cfg = new Configuration().configure();\nSessionFactory factory = cfg.buildSessionFactory(); // один раз\ntry (Session session = factory.openSession()) {\n    Transaction tx = session.beginTransaction();\n    session.persist(developer);\n    tx.commit();\n}\n```"
+    },
+    {
+      "id": "q17-f24",
+      "type": "comparison",
+      "key": false,
+      "text": "Соответствие JPA и Hibernate: `EntityManagerFactory` — `SessionFactory`."
+    },
+    {
+      "id": "q17-f25",
+      "type": "comparison",
+      "key": false,
+      "text": "Соответствие JPA и Hibernate: `EntityManager` — `Session`."
+    },
+    {
+      "id": "q17-f26",
+      "type": "comparison",
+      "key": false,
+      "text": "Соответствие JPA и Hibernate: `PersistenceContext` — `Session` + persistence context."
+    },
+    {
+      "id": "q17-f27",
+      "type": "comparison",
+      "key": false,
+      "text": "Соответствие JPA и Hibernate: `EntityTransaction` — `Transaction`."
+    },
+    {
+      "id": "q17-f28",
+      "type": "comparison",
+      "key": false,
+      "text": "Соответствие JPA и Hibernate: JPQL — HQL (надмножество JPQL)."
+    },
+    {
+      "id": "q17-f29",
+      "type": "other",
+      "key": false,
+      "text": "Фабрику/`EntityManagerFactory` держат singleton (Spring создаёт bean)."
+    },
+    {
+      "id": "q17-f30",
+      "type": "other",
+      "key": false,
+      "text": "`EntityManager`/`Session` получают на время запроса."
+    },
+    {
+      "id": "q17-f31",
+      "type": "other",
+      "key": false,
+      "text": "`EntityManager`/`Session` закрывают в `finally`/try-with-resources."
+    }
+  ]
+}

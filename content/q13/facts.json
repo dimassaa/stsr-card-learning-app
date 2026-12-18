@@ -1,0 +1,128 @@
+{
+ "q": 13,
+ "facts": [
+  {
+   "id": "q13-f01",
+   "type": "code",
+   "text": "Команды работы с удалённым репозиторием:\n```bash\ngit remote add origin https://github.com/user/repo.git\ngit remote -v\ngit branch -vv                 # tracking-ветви\ngit push -u origin main        # первый push с upstream\ngit fetch origin               # забрать объекты, не меняя рабочую копию\ngit pull --rebase origin main  # fetch + rebase\ngit push origin feature/login\n```"
+  },
+  {
+   "id": "q13-f02",
+   "type": "definition",
+   "text": "**origin** — стандартное имя основного удалённого репозитория; **upstream** — исходный репозиторий при работе с форком."
+  },
+  {
+   "id": "q13-f03",
+   "type": "definition",
+   "text": "Tracking branch — локальная ветвь, связанная с удалённой (`origin/main`)."
+  },
+  {
+   "id": "q13-f04",
+   "type": "sequence",
+   "text": "Шаг 1 безопасной синхронизации: `git status` — проверить, нет ли незакоммиченных изменений (иначе `stash`)."
+  },
+  {
+   "id": "q13-f05",
+   "type": "sequence",
+   "text": "Шаг 2: `git fetch` — получить изменения, не смешивая."
+  },
+  {
+   "id": "q13-f06",
+   "type": "sequence",
+   "text": "Шаг 3: `git log HEAD..origin/main --oneline` — посмотреть, что пришло."
+  },
+  {
+   "id": "q13-f07",
+   "type": "sequence",
+   "text": "Шаг 4: `git merge origin/main` или `git rebase origin/main` — влить изменения."
+  },
+  {
+   "id": "q13-f08",
+   "type": "sequence",
+   "text": "Шаг 5: разрешить конфликты, запустить тесты."
+  },
+  {
+   "id": "q13-f09",
+   "type": "sequence",
+   "text": "Шаг 6: `git push`."
+  },
+  {
+   "id": "q13-f10",
+   "type": "comparison",
+   "key": true,
+   "text": "`pull` сразу сливает и может создать неожиданный merge-коммит; `fetch` безопаснее для анализа; в команде часто принят `pull --rebase` для личных ветвей."
+  },
+  {
+   "id": "q13-f11",
+   "type": "list",
+   "text": "Перезапись истории нужна, чтобы удалить секреты/большие файлы из истории."
+  },
+  {
+   "id": "q13-f12",
+   "type": "list",
+   "text": "Перезапись истории нужна, чтобы почистить/схлопнуть коммиты перед PR (squash)."
+  },
+  {
+   "id": "q13-f13",
+   "type": "list",
+   "text": "Перезапись истории нужна, чтобы исправить авторство/сообщение."
+  },
+  {
+   "id": "q13-f14",
+   "type": "list",
+   "text": "Перезапись истории нужна, чтобы переписать историю после неудачного merge/rebase."
+  },
+  {
+   "id": "q13-f15",
+   "type": "list",
+   "text": "Перезапись истории нужна, чтобы привести fork к upstream."
+  },
+  {
+   "id": "q13-f16",
+   "type": "other",
+   "text": "Риск перезаписи: другие разработчики уже могли получить старые коммиты; после force-push их локальные ветви разойдутся, а при `pull` возникнут дубли/конфликты."
+  },
+  {
+   "id": "q13-f17",
+   "type": "definition",
+   "key": true,
+   "text": "`git push --force-with-lease` выполняет force-push только если удалённая ветвь не изменилась с момента fetch."
+  },
+  {
+   "id": "q13-f18",
+   "type": "definition",
+   "text": "Защита ветвей (branch protection) — запрет force-push и удаления, обязательные review/checks."
+  },
+  {
+   "id": "q13-f19",
+   "type": "definition",
+   "text": "`git revert` создаёт новый коммит, отменяющий изменения, не переписывая историю."
+  },
+  {
+   "id": "q13-f20",
+   "type": "definition",
+   "text": "`git reflog` — локальная история перемещений HEAD, спасает «потерянные» коммиты."
+  },
+  {
+   "id": "q13-f21",
+   "type": "definition",
+   "text": "Теги и релизы фиксируют опубликованные версии."
+  },
+  {
+   "id": "q13-f22",
+   "type": "definition",
+   "text": "Резервные клоны/бэкапы — дополнительная страховка."
+  },
+  {
+   "id": "q13-f23",
+   "type": "definition",
+   "text": "PR и review не дают случайно перезаписать чужую работу."
+  },
+  {
+   "id": "q13-f24",
+   "type": "other",
+   "key": true,
+   "text": "В общих ветвях (`main`, `develop`, release) историю не переписывают; для отмены используют `revert`; force-push — только в личной ветви и только `--force-with-lease`."
+  }
+ ]
+}

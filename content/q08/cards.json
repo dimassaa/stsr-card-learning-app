@@ -1,0 +1,470 @@
+{
+ "q": 8,
+ "cards": [
+  {
+   "id": "q08-c01",
+   "type": "choice4",
+   "facts": [
+    "q08-f01"
+   ],
+   "level": 1,
+   "prompt": "Что представляет собой JSON по определению из источника?",
+   "explain": "JSON — текстовый формат обмена данными на основе JavaScript-объектов. Бинарная сериализация Java-объектов и строгая XSD-разметка относятся к другим технологиям.",
+   "options": [
+    "текстовый формат обмена данными на основе JavaScript-объектов",
+    "бинарный формат сериализации Java-объектов без использования аннотаций",
+    "расширяемый язык разметки со строгой XSD-схемой и тегами",
+    "реляционный формат хранения таблиц и связей между ними"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q08-c02",
+   "type": "code_build",
+   "facts": [
+    "q08-f02"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример JSON-документа из источника.",
+   "explain": "В объекте перечислены поля с разными типами: число, строка, boolean, дробное число, массив, вложенный объект и null. Лишние фрагменты добавляют поля, которых нет в примере.",
+   "language": "json",
+   "answer": [
+    "{\n",
+    "  \"id\": 1,\n",
+    "  \"name\": \"Ivan\",\n",
+    "  \"active\": true,\n",
+    "  \"salary\": 2500.50,\n",
+    "  \"skills\": [\"Java\", \"SQL\"],\n",
+    "  \"address\": { \"city\": \"Minsk\", \"zip\": \"220000\" },\n",
+    "  \"middleName\": null\n",
+    "}"
+   ],
+   "extra": [
+    "  \"age\": 30,\n",
+    "  \"skills\": [\"Python\", \"Go\"],\n"
+   ]
+  },
+  {
+   "id": "q08-c03",
+   "type": "cloze",
+   "facts": [
+    "q08-f01",
+    "q08-f03",
+    "q08-f04",
+    "q08-f05",
+    "q08-f06",
+    "q08-f07",
+    "q08-f08"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании типов JSON.",
+   "explain": "В JSON шесть типов: object (`{}`), array (`[]`), string (`\"\"`), number, boolean и null. Лишние слова не входят в перечень типов JSON из источника.",
+   "text": "JSON — текстовый формат обмена данными на основе JavaScript-объектов. Типы: object (`{}`) — объект, array (`[]`) — массив, string (`\"\"`) — строка, {0} — число, {1} — логическое значение, {2} — пустое значение.",
+   "blanks": [
+    "number",
+    "boolean",
+    "null"
+   ],
+   "bank": [
+    "number",
+    "boolean",
+    "null",
+    "date",
+    "undefined",
+    "float"
+   ]
+  },
+  {
+   "id": "q08-c04",
+   "type": "cloze",
+   "facts": [
+    "q08-f09",
+    "q08-f10",
+    "q08-f11",
+    "q08-f12",
+    "q08-f13"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в правилах синтаксиса JSON.",
+   "explain": "Ключи заключаются в двойные кавычки, комментариев нет, висячая запятая запрещена, обычно используется UTF-8 и MIME-тип `application/json`. Одинарные кавычки, комментарии и висячая запятая в JSON недопустимы.",
+   "text": "Правила JSON: ключи — строки в {0} кавычках; комментариев {1}; запятая после последнего элемента {2}; кодировка обычно {3}; MIME-тип `{4}`.",
+   "blanks": [
+    "двойных",
+    "нет",
+    "запрещена",
+    "UTF-8",
+    "application/json"
+   ],
+   "bank": [
+    "двойных",
+    "нет",
+    "запрещена",
+    "UTF-8",
+    "application/json",
+    "одинарных",
+    "есть",
+    "разрешена",
+    "ASCII",
+    "text/xml"
+   ]
+  },
+  {
+   "id": "q08-c05",
+   "type": "multi",
+   "facts": [
+    "q08-f14",
+    "q08-f15",
+    "q08-f16",
+    "q08-f17"
+   ],
+   "level": 2,
+   "prompt": "Какие направления применения JSON перечислены в источнике?",
+   "explain": "JSON применяют в REST-API, AJAX, конфигурациях и для обмена между сервисами. SOAP-конверты и XSD-схемы относятся к XML, а не к перечисленным применениям JSON.",
+   "options": [
+    "REST-API",
+    "AJAX",
+    "конфигурации",
+    "обмен между сервисами",
+    "описание SOAP-конвертов",
+    "генерация XSD-схем"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q08-c06",
+   "type": "multi",
+   "facts": [
+    "q08-f18",
+    "q08-f19"
+   ],
+   "level": 2,
+   "prompt": "Какие из перечисленных применений JSON названы в источнике?",
+   "explain": "Среди применений JSON указаны хранение документов в NoSQL и логи. Генерация классов xjc, SOAP, BPMN и DTD относятся к XML-инструментам и документам.",
+   "options": [
+    "хранение документов в NoSQL",
+    "логи",
+    "генерация классов через xjc",
+    "описание SOAP-сервисов",
+    "хранение BPMN-диаграмм",
+    "валидация XML по DTD"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "q08-c07",
+   "type": "sort",
+   "facts": [
+    "q08-f20",
+    "q08-f21",
+    "q08-f22",
+    "q08-f23",
+    "q08-f24",
+    "q08-f25",
+    "q08-f26"
+   ],
+   "level": 2,
+   "prompt": "Разложите сильные и слабые стороны JSON по группам.",
+   "explain": "Сильные стороны JSON — компактность, читаемость, нативность для JS и широкая поддержка. Слабые — отсутствие встроенной схемы/типов и комментариев, а также осторожность с дробными числами и большими integer.",
+   "groups": [
+    "Сильные стороны JSON",
+    "Слабые стороны JSON"
+   ],
+   "items": [
+    [
+     "компактность",
+     0
+    ],
+    [
+     "читаемость",
+     0
+    ],
+    [
+     "нативность для JavaScript",
+     0
+    ],
+    [
+     "широкая поддержка",
+     0
+    ],
+    [
+     "нет встроенной схемы/типов",
+     1
+    ],
+    [
+     "нет комментариев",
+     1
+    ],
+    [
+     "числа с плавающей точкой и большие integer требуют осторожности",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q08-c08",
+   "type": "choice4",
+   "facts": [
+    "q08-f27"
+   ],
+   "level": 1,
+   "prompt": "Какие методы Gson названы для сериализации и десериализации?",
+   "explain": "Gson использует `toJson()` для сериализации и `fromJson()` для десериализации. `writeValueAsString()` и `readValue()` относятся к Jackson `ObjectMapper`, а `marshal()`/`unmarshal()` — к JAXB.",
+   "options": [
+    "`toJson()` и `fromJson()`",
+    "`writeValueAsString()` и `readValue()`",
+    "`marshal()` и `unmarshal()`",
+    "`toXML()` и `fromXML()`"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q08-c09",
+   "type": "input",
+   "facts": [
+    "q08-f27"
+   ],
+   "level": 2,
+   "prompt": "Какой класс-строитель назван в источнике для настройки Gson (pretty printing, serialize nulls, naming policy)?",
+   "explain": "Настройка Gson выполняется через `GsonBuilder`. Базовый `Gson` создаётся конструктором без таких опций.",
+   "accept": [
+    "GsonBuilder"
+   ]
+  },
+  {
+   "id": "q08-c10",
+   "type": "code_cloze",
+   "facts": [
+    "q08-f28"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в Maven-зависимости Gson.",
+   "explain": "Координаты Gson: группа `com.google.code.gson`, артефакт `gson`, версия `2.11.0`. Остальные значения относятся к зависимости Jackson.",
+   "language": "xml",
+   "code": "<dependency>\n  <groupId>{0}</groupId>\n  <artifactId>{1}</artifactId>\n  <version>{2}</version>\n</dependency>",
+   "blanks": [
+    "com.google.code.gson",
+    "gson",
+    "2.11.0"
+   ],
+   "bank": [
+    "com.google.code.gson",
+    "gson",
+    "2.11.0",
+    "com.fasterxml.jackson.core",
+    "jackson-databind",
+    "2.17.1"
+   ]
+  },
+  {
+   "id": "q08-c11",
+   "type": "code_build",
+   "facts": [
+    "q08-f29"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример сериализации объекта `User` в JSON через Gson из источника.",
+   "explain": "Код создаёт `Gson` и объект `User`, затем `gson.toJson(user)` возвращает JSON-строку. Лишние фрагменты меняют направление преобразования или способ создания Gson.",
+   "language": "java",
+   "answer": [
+    "Gson gson = new Gson();\n",
+    "User user = new User(\"Peter\", \"Flemming\");\n",
+    "String json = gson.toJson(user);"
+   ],
+   "alt": [
+    [
+     "User user = new User(\"Peter\", \"Flemming\");\n",
+     "Gson gson = new Gson();\n",
+     "String json = gson.toJson(user);"
+    ]
+   ],
+   "extra": [
+    "String json = gson.fromJson(user, User.class);\n",
+    "Gson gson = new GsonBuilder().create();\n"
+   ]
+  },
+  {
+   "id": "q08-c12",
+   "type": "code_input",
+   "facts": [
+    "q08-f29"
+   ],
+   "level": 2,
+   "prompt": "Каким вызовом Gson из примера получают JSON-строку для объекта `user`?",
+   "explain": "Сериализация в примере выполняется вызовом `gson.toJson(user)`. Метод `fromJson` выполняет обратную операцию.",
+   "language": "java",
+   "accept": [
+    "gson.toJson(user)"
+   ]
+  },
+  {
+   "id": "q08-c13",
+   "type": "code_cloze",
+   "facts": [
+    "q08-f30"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере десериализации Gson.",
+   "explain": "`gson.fromJson(json, User.class)` принимает JSON-строку и класс результата `User.class`. `toJson` выполняет сериализацию, а не десериализацию.",
+   "language": "java",
+   "code": "String json = \"{\\\"firstName\\\":\\\"Tom\\\",\\\"lastName\\\":\\\"Broody\\\"}\";\nUser user = gson.{0}(json, {1});",
+   "blanks": [
+    "fromJson",
+    "User.class"
+   ],
+   "bank": [
+    "fromJson",
+    "User.class",
+    "toJson",
+    "Gson.class",
+    "Object.class",
+    "TypeToken"
+   ]
+  },
+  {
+   "id": "q08-c14",
+   "type": "code_build",
+   "facts": [
+    "q08-f31"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример настройки Gson через `GsonBuilder` из источника.",
+   "explain": "После `new GsonBuilder()` по цепочке вызываются `setPrettyPrinting()`, `serializeNulls()`, `setFieldNamingPolicy(...)` и завершающий `create()`. Лишние методы не входят в пример из источника.",
+   "language": "java",
+   "answer": [
+    "Gson gson = new GsonBuilder()\n",
+    "    .setPrettyPrinting()\n",
+    "    .serializeNulls()\n",
+    "    .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)\n",
+    "    .create();"
+   ],
+   "extra": [
+    "    .setLenient()\n",
+    "    .excludeFieldsWithoutExposeAnnotation()\n"
+   ]
+  },
+  {
+   "id": "q08-c15",
+   "type": "code_cloze",
+   "facts": [
+    "q08-f32"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере аннотаций Gson.",
+   "explain": "`@SerializedName(\"first_name\")` переименовывает поле в JSON, `@Expose` участвует в настройке `excludeFieldsWithoutExposeAnnotation()`, а `transient` исключает поле из сериализации. `@JsonProperty` и `@JsonIgnore` — аннотации Jackson, а в примере поле `password` объявлено `transient`.",
+   "language": "java",
+   "code": "class User {\n    {0}\n    private String firstName;\n\n    {1}\n    private String email;\n\n    private {2} String password; // не сериализуется\n}",
+   "blanks": [
+    "@SerializedName(\"first_name\")",
+    "@Expose",
+    "transient"
+   ],
+   "bank": [
+    "@SerializedName(\"first_name\")",
+    "@Expose",
+    "transient",
+    "@JsonProperty(\"first_name\")",
+    "@JsonIgnore",
+    "final"
+   ]
+  },
+  {
+   "id": "q08-c16",
+   "type": "match",
+   "facts": [
+    "q08-f33",
+    "q08-f34",
+    "q08-f35"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте элементы примера Gson и их назначение.",
+   "explain": "`@SerializedName` задаёт имя поля в JSON, `@Expose` работает с `excludeFieldsWithoutExposeAnnotation()`, а `transient` поле не сериализуется. Это разные механизмы управления выводом полей.",
+   "pairs": [
+    [
+     "`@SerializedName(\"first_name\")`",
+     "задаёт имя поля в JSON"
+    ],
+    [
+     "`@Expose`",
+     "работает вместе с `excludeFieldsWithoutExposeAnnotation()`"
+    ],
+    [
+     "`transient`",
+     "поле `password` не сериализуется"
+    ]
+   ]
+  },
+  {
+   "id": "q08-c17",
+   "type": "multi",
+   "facts": [
+    "q08-f36",
+    "q08-f37",
+    "q08-f38"
+   ],
+   "level": 2,
+   "prompt": "Какие особенности Gson названы в источнике?",
+   "explain": "Gson не требует геттеров/сеттеров и конструктора по умолчанию, использует reflection/Unsafe (это может ломать инварианты), а для сложных типов нужны адаптеры. Требование конструктора и отказ от TypeToken противоречат источнику, а `transient`-поля, наоборот, не сериализуются.",
+   "options": [
+    "Не требует геттеров/сеттеров и конструктора по умолчанию",
+    "Использует reflection/Unsafe",
+    "Использование reflection/Unsafe может ломать инварианты",
+    "Для сложных типов нужны адаптеры `TypeAdapter` и `JsonDeserializer`",
+    "Требует обязательный конструктор без параметров",
+    "Не поддерживает generic-типы через `TypeToken`",
+    "Сериализует только `transient`-поля"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q08-c18",
+   "type": "input",
+   "facts": [
+    "q08-f39"
+   ],
+   "level": 2,
+   "prompt": "Через какой класс Gson выполняют `fromJson` для generic-типов вроде `List<User>`?",
+   "explain": "Для generic-типов используется `TypeToken`, например `new TypeToken<List<User>>() {}.getType()`.",
+   "accept": [
+    "TypeToken",
+    "TypeToken<List<User>>"
+   ]
+  },
+  {
+   "id": "q08-c19",
+   "type": "code_cloze",
+   "facts": [
+    "q08-f40"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере Gson с generic-коллекцией.",
+   "explain": "`TypeToken<List<User>>` сохраняет generic-тип, а `getType()` передаётся в `gson.fromJson(json, listType)`. `toJson` выполняет обратное преобразование.",
+   "language": "java",
+   "code": "Type listType = new {0}<List<User>>() {}.getType();\nList<User> users = gson.{1}(json, listType);",
+   "blanks": [
+    "TypeToken",
+    "fromJson"
+   ],
+   "bank": [
+    "TypeToken",
+    "fromJson",
+    "Type",
+    "toJson",
+    "TypeAdapter",
+    "JsonDeserializer"
+   ]
+  }
+ ]
+}

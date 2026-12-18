@@ -1,0 +1,191 @@
+{
+ "q": 35,
+ "facts": [
+  {
+   "id": "q35-f01",
+   "type": "definition",
+   "key": true,
+   "text": "IoC (Inversion of Control) — управление созданием объектов и их зависимостями передаётся контейнеру, а не коду приложения."
+  },
+  {
+   "id": "q35-f02",
+   "type": "definition",
+   "key": true,
+   "text": "DI (Dependency Injection) — конкретная реализация IoC: контейнер внедряет зависимости через конструктор, сеттер или поле."
+  },
+  {
+   "id": "q35-f03",
+   "type": "list",
+   "key": false,
+   "text": "IoC: код не вызывает `new` для зависимостей и не управляет их жизненным циклом — это делает контейнер."
+  },
+  {
+   "id": "q35-f04",
+   "type": "definition",
+   "key": false,
+   "text": "Hollywood Principle: «Не вызывайте нас — мы вызовем вас»."
+  },
+  {
+   "id": "q35-f05",
+   "type": "code",
+   "key": false,
+   "text": "Пример без IoC:\n```java\npublic class UserService {\n    private final UserRepository repository = new JdbcUserRepository();\n}\n```"
+  },
+  {
+   "id": "q35-f06",
+   "type": "list",
+   "key": false,
+   "text": "Проблема отсутствия IoC: жёсткая связь."
+  },
+  {
+   "id": "q35-f07",
+   "type": "list",
+   "key": false,
+   "text": "Проблема отсутствия IoC: нельзя подменить реализацию."
+  },
+  {
+   "id": "q35-f08",
+   "type": "list",
+   "key": false,
+   "text": "Проблема отсутствия IoC: сложно тестировать."
+  },
+  {
+   "id": "q35-f09",
+   "type": "list",
+   "key": false,
+   "text": "Проблема отсутствия IoC: дублирование создания."
+  },
+  {
+   "id": "q35-f10",
+   "type": "code",
+   "key": false,
+   "text": "Пример с IoC:\n```java\n@Service\npublic class UserService {\n    private final UserRepository repository;\n    public UserService(UserRepository repository) {\n        this.repository = repository;\n    }\n}\n```"
+  },
+  {
+   "id": "q35-f11",
+   "type": "definition",
+   "key": false,
+   "text": "DI — способ передать зависимости извне."
+  },
+  {
+   "id": "q35-f12",
+   "type": "comparison",
+   "key": false,
+   "text": "Конструкторная инъекция: `public UserService(UserRepository r)`; плюсы — иммутабельность, обязательность, тестируемость; минус — много параметров."
+  },
+  {
+   "id": "q35-f13",
+   "type": "comparison",
+   "key": false,
+   "text": "Сеттерная инъекция: `@Autowired setRepository(...)`; плюсы — опциональность, изменение; минус — объект может быть невалиден."
+  },
+  {
+   "id": "q35-f14",
+   "type": "comparison",
+   "key": false,
+   "text": "Инъекция в поле: `@Autowired private UserRepository r`; плюс — кратко; минусы — скрытые зависимости, сложнее тестировать, ломает инкапсуляцию."
+  },
+  {
+   "id": "q35-f15",
+   "type": "list",
+   "key": true,
+   "text": "Рекомендация: конструкторная инъекция; поля — только для тестов/простых случаев."
+  },
+  {
+   "id": "q35-f16",
+   "type": "code",
+   "key": false,
+   "text": "Пример внедрения зависимостей в конструктор с `@Qualifier`:\n```java\n@Service\npublic class OrderService {\n    private final PaymentService payment;\n    private final NotificationService notifier;\n\n    public OrderService(PaymentService payment,\n                        @Qualifier(\"emailNotifier\") NotificationService notifier) {\n        this.payment = payment;\n        this.notifier = notifier;\n    }\n}\n```"
+  },
+  {
+   "id": "q35-f17",
+   "type": "list",
+   "key": false,
+   "text": "`@Autowired` — внедрение по типу (в Spring 4.3+ для единственного конструктора не обязателен)."
+  },
+  {
+   "id": "q35-f18",
+   "type": "list",
+   "key": false,
+   "text": "`@Qualifier(\"name\")` — выбор бина по имени."
+  },
+  {
+   "id": "q35-f19",
+   "type": "list",
+   "key": false,
+   "text": "`@Primary` — приоритетный кандидат."
+  },
+  {
+   "id": "q35-f20",
+   "type": "list",
+   "key": false,
+   "text": "`@Resource` — по имени (JSR-250)."
+  },
+  {
+   "id": "q35-f21",
+   "type": "list",
+   "key": false,
+   "text": "`@Value` — значения из properties."
+  },
+  {
+   "id": "q35-f22",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — слабая связанность (loose coupling): зависимости через интерфейсы."
+  },
+  {
+   "id": "q35-f23",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — тестируемость: подмена mock/stub."
+  },
+  {
+   "id": "q35-f24",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — гибкость конфигурации: разные реализации в разных профилях."
+  },
+  {
+   "id": "q35-f25",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — управление жизненным циклом: singleton, lazy, destroy."
+  },
+  {
+   "id": "q35-f26",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — сквозные функции: AOP, транзакции, security без изменения бизнес-кода."
+  },
+  {
+   "id": "q35-f27",
+   "type": "list",
+   "key": false,
+   "text": "Цель IoC/DI — единый стиль: зависимости явные, а не спрятанные в `new`."
+  },
+  {
+   "id": "q35-f28",
+   "type": "list",
+   "key": false,
+   "text": "Ограничение IoC/DI — «магия» контейнера."
+  },
+  {
+   "id": "q35-f29",
+   "type": "list",
+   "key": false,
+   "text": "Ограничение IoC/DI — сложность отладки."
+  },
+  {
+   "id": "q35-f30",
+   "type": "list",
+   "key": false,
+   "text": "Ограничение IoC/DI — циклические зависимости."
+  },
+  {
+   "id": "q35-f31",
+   "type": "list",
+   "key": false,
+   "text": "Ограничение IoC/DI — необходимость понимать прокси."
+  }
+ ]
+}

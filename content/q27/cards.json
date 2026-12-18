@@ -1,0 +1,531 @@
+{
+  "q": 27,
+  "cards": [
+    {
+      "id": "q27-c01",
+      "type": "choice4",
+      "facts": [
+        "q27-f01"
+      ],
+      "level": 1,
+      "prompt": "Какой файл является дескриптором развёртывания web-приложения?",
+      "explain": "Дескриптор развёртывания — XML-конфигурация WEB-INF/web.xml (Servlet spec); остальные варианты не являются дескриптором развёртывания.",
+      "options": [
+        "WEB-INF/context.xml",
+        "META-INF/persistence.xml",
+        "WEB-INF/web.xml",
+        "WEB-INF/servlet.xml"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "q27-c02",
+      "type": "input",
+      "facts": [
+        "q27-f01"
+      ],
+      "level": 2,
+      "prompt": "В каком каталоге web-приложения размещается дескриптор `web.xml`?",
+      "explain": "По источнику дескриптор развёртывания размещается как WEB-INF/web.xml.",
+      "accept": [
+        "WEB-INF",
+        "/WEB-INF",
+        "WEB-INF/"
+      ]
+    },
+    {
+      "id": "q27-c03",
+      "type": "multi",
+      "facts": [
+        "q27-f02"
+      ],
+      "level": 2,
+      "prompt": "Какие аннотации могут дополнять или заменять `web.xml`?",
+      "explain": "Источник называет @WebServlet, @WebFilter и @WebListener; @Entity, @Controller и @Override к этому списку не относятся.",
+      "options": [
+        "@Entity",
+        "@WebServlet",
+        "@Controller",
+        "@WebFilter",
+        "@Override",
+        "@WebListener"
+      ],
+      "answer": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "q27-c04",
+      "type": "code_build",
+      "facts": [
+        "q27-f03",
+        "q27-f04",
+        "q27-f05",
+        "q27-f06"
+      ],
+      "level": 2,
+      "language": "xml",
+      "prompt": "Соберите фрагмент `web.xml` с параметром контекста, описанием сервлета hello и его маппингом в порядке, как в примере источника.",
+      "explain": "Сначала открывается web-app и задаётся display-name, затем context-param appName=DemoApp, описание сервлета hello с init-param greeting=Hello и servlet-mapping на /hello.",
+      "answer": [
+        "<web-app xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" version=\"6.0\">\n  <display-name>Demo</display-name>\n\n",
+        "  <context-param>\n    <param-name>appName</param-name>\n    <param-value>DemoApp</param-value>\n  </context-param>\n\n",
+        "  <servlet>\n    <servlet-name>hello</servlet-name>\n    <servlet-class>by.bsuir.HelloServlet</servlet-class>\n",
+        "    <init-param>\n      <param-name>greeting</param-name>\n      <param-value>Hello</param-value>\n    </init-param>\n  </servlet>\n\n",
+        "  <servlet-mapping>\n    <servlet-name>hello</servlet-name>\n    <url-pattern>/hello</url-pattern>\n  </servlet-mapping>"
+      ],
+      "extra": [
+        "  <filter-mapping>\n    <filter-name>auth</filter-name>\n    <url-pattern>/*</url-pattern>\n  </filter-mapping>",
+        "  <servlet-mapping>\n    <servlet-name>hello</servlet-name>\n    <url-pattern>/*</url-pattern>\n  </servlet-mapping>"
+      ]
+    },
+    {
+      "id": "q27-c05",
+      "type": "match",
+      "facts": [
+        "q27-f04",
+        "q27-f05",
+        "q27-f07",
+        "q27-f08",
+        "q27-f10"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте элементы `web.xml` с тем, что они задают в примере.",
+      "explain": "context-param задаёт appName=DemoApp, servlet hello — класс и init-param greeting=Hello, filter auth — класс AuthFilter и маппинг на /*, listener — AppContextListener, welcome-file-list — index.html.",
+      "pairs": [
+        [
+          "`<context-param>`",
+          "appName = DemoApp"
+        ],
+        [
+          "`<servlet>`",
+          "hello — by.bsuir.HelloServlet, init-param greeting = Hello"
+        ],
+        [
+          "`<filter>` и `<filter-mapping>`",
+          "auth — by.bsuir.AuthFilter, маппинг на /*"
+        ],
+        [
+          "`<listener>`",
+          "by.bsuir.AppContextListener"
+        ],
+        [
+          "`<welcome-file-list>`",
+          "index.html"
+        ]
+      ]
+    },
+    {
+      "id": "q27-c06",
+      "type": "code_cloze",
+      "facts": [
+        "q27-f03",
+        "q27-f09",
+        "q27-f10"
+      ],
+      "level": 2,
+      "language": "xml",
+      "prompt": "Заполните пропуски во фрагменте `web.xml` из примера источника.",
+      "explain": "session-timeout равен 30, http-only — true (как и secure), welcome-file — index.html, error-page для 404 указывает /404.html.",
+      "code": "  <session-config>\n    <session-timeout>{0}</session-timeout>\n    <cookie-config>\n      <http-only>{1}</http-only>\n      <secure>true</secure>\n    </cookie-config>\n  </session-config>\n\n  <welcome-file-list>\n    <welcome-file>{2}</welcome-file>\n  </welcome-file-list>\n\n  <error-page>\n    <error-code>{3}</error-code>\n    <location>{4}</location>\n  </error-page>",
+      "blanks": [
+        "30",
+        "true",
+        "index.html",
+        "404",
+        "/404.html"
+      ],
+      "bank": [
+        "30",
+        "true",
+        "index.html",
+        "404",
+        "/404.html",
+        "false",
+        "index.htm",
+        "200",
+        "500",
+        "/500.html"
+      ]
+    },
+    {
+      "id": "q27-c07",
+      "type": "match",
+      "facts": [
+        "q27-f11",
+        "q27-f12",
+        "q27-f13",
+        "q27-f14"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте шаблоны URL с видами маппинга сервлетов.",
+      "explain": "/hello — точный маппинг, /api/* — path, *.jsp — по расширению, / — default (всё, что не совпало).",
+      "pairs": [
+        [
+          "`/hello`",
+          "точный маппинг"
+        ],
+        [
+          "`/api/*`",
+          "path-маппинг"
+        ],
+        [
+          "`*.jsp`",
+          "маппинг по расширению"
+        ],
+        [
+          "`/`",
+          "default-маппинг"
+        ]
+      ]
+    },
+    {
+      "id": "q27-c08",
+      "type": "order",
+      "facts": [
+        "q27-f15"
+      ],
+      "level": 2,
+      "prompt": "Расставьте правила маппинга URL в порядке применения.",
+      "explain": "Сначала ищется точное совпадение, затем самый длинный path, затем расширение и в конце default.",
+      "items": [
+        "Точное совпадение",
+        "Самый длинный path",
+        "Расширение",
+        "Default"
+      ]
+    },
+    {
+      "id": "q27-c09",
+      "type": "choice4",
+      "facts": [
+        "q27-f15"
+      ],
+      "level": 1,
+      "prompt": "Какой маппинг применяется первым, если запрос совпадает с несколькими шаблонами?",
+      "explain": "Первым применяется точное совпадение; только потом идут самый длинный path, расширение и default.",
+      "options": [
+        "Самый длинный path",
+        "Точное совпадение",
+        "Расширение",
+        "Default"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "q27-c10",
+      "type": "choice4",
+      "facts": [
+        "q27-f16"
+      ],
+      "level": 1,
+      "prompt": "В каком заголовке браузер возвращает cookie серверу?",
+      "explain": "По источнику браузер хранит cookie и возвращает её серверу в заголовке Cookie. Set-Cookie — заголовок ответа, которым сервер устанавливает cookie, а User-Agent и Accept описывают клиент и ожидаемый формат ответа.",
+      "options": [
+        "`Set-Cookie`",
+        "`User-Agent`",
+        "`Cookie`",
+        "`Accept`"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "q27-c11",
+      "type": "cloze",
+      "facts": [
+        "q27-f16"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в определении cookie.",
+      "explain": "Cookie сервер отправляет клиенту, а браузер хранит её и возвращает в заголовке Cookie.",
+      "text": "Cookie — небольшой фрагмент данных, который сервер отправляет {0}, а браузер хранит и возвращает в заголовке {1}.",
+      "blanks": [
+        "клиенту",
+        "Cookie"
+      ],
+      "bank": [
+        "клиенту",
+        "Cookie",
+        "серверу",
+        "Set-Cookie",
+        "JavaScript",
+        "локальному хранилищу"
+      ]
+    },
+    {
+      "id": "q27-c12",
+      "type": "input",
+      "facts": [
+        "q27-f17"
+      ],
+      "level": 2,
+      "prompt": "Как в спецификации cookie записывается пара имени и значения?",
+      "explain": "В списке атрибутов cookie указано name=value.",
+      "accept": [
+        "name=value",
+        "имя=значение"
+      ]
+    },
+    {
+      "id": "q27-c13",
+      "type": "match",
+      "facts": [
+        "q27-f18",
+        "q27-f19",
+        "q27-f20",
+        "q27-f21",
+        "q27-f22"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте атрибуты cookie с их назначением.",
+      "explain": "Domain/Path задают область действия, Max-Age/Expires — срок жизни, Secure — только HTTPS, HttpOnly — недоступность из JavaScript (XSS), SameSite — защиту от CSRF.",
+      "pairs": [
+        [
+          "`Domain`, `Path`",
+          "область действия"
+        ],
+        [
+          "`Max-Age`/`Expires`",
+          "срок жизни (сессионная без срока)"
+        ],
+        [
+          "`Secure`",
+          "только HTTPS"
+        ],
+        [
+          "`HttpOnly`",
+          "недоступна из JavaScript (защита от XSS)"
+        ],
+        [
+          "`SameSite=Strict/Lax/None`",
+          "защита от CSRF"
+        ]
+      ]
+    },
+    {
+      "id": "q27-c14",
+      "type": "multi",
+      "facts": [
+        "q27-f23"
+      ],
+      "level": 2,
+      "prompt": "Где применяются cookies?",
+      "explain": "Cookies применяются для идентификатора сессии (JSESSIONID), аутентификации (remember-me), предпочтений и аналитики; остальные варианты не относятся к их применению.",
+      "options": [
+        "хранение основных данных БД",
+        "идентификатор сессии (`JSESSIONID`)",
+        "кэш готового HTML на сервере",
+        "аутентификация (remember-me)",
+        "хранение сессионных данных на сервере",
+        "предпочтения",
+        "аутентификация по TLS-сертификату",
+        "аналитика"
+      ],
+      "answer": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "q27-c15",
+      "type": "multi",
+      "facts": [
+        "q27-f24",
+        "q27-f25",
+        "q27-f26",
+        "q27-f27"
+      ],
+      "level": 2,
+      "prompt": "Какие ограничения cookies указаны в источнике?",
+      "explain": "Cookie имеют размер ~4 КБ, ограничение по количеству на домен, передаются с каждым запросом, и пользователь может их удалить или подменить; остальные варианты не указаны в источнике как ограничения.",
+      "options": [
+        "сохраняются только в рамках одного запроса",
+        "размер ~4 КБ",
+        "размер до 4 МБ",
+        "количество на домен ограничено",
+        "шифруются автоматически",
+        "передаются с каждым запросом",
+        "передаются только по HTTPS",
+        "пользователь может удалить или подменить"
+      ],
+      "answer": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "q27-c16",
+      "type": "input",
+      "facts": [
+        "q27-f28"
+      ],
+      "level": 2,
+      "prompt": "Что не рекомендуют хранить в cookie в открытом виде?",
+      "explain": "В источнике прямо сказано: не хранить секреты в cookie в открытом виде.",
+      "accept": [
+        "секреты",
+        "секреты в открытом виде",
+        "пароли"
+      ]
+    },
+    {
+      "id": "q27-c17",
+      "type": "code_build",
+      "facts": [
+        "q27-f29"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите код создания cookie theme и отправки её клиенту в порядке, как в примере источника.",
+      "explain": "Создаётся Cookie(\"theme\", \"dark\"), задаются Max-Age (7 * 24 * 3600), HttpOnly и Secure, затем cookie добавляется в ответ через response.addCookie(cookie).",
+      "answer": [
+        "Cookie cookie = new Cookie(\"theme\", \"dark\");\n",
+        "cookie.setMaxAge(7 * 24 * 3600);\n",
+        "cookie.setHttpOnly(true);\n",
+        "cookie.setSecure(true);\n",
+        "response.addCookie(cookie);"
+      ],
+      "extra": [
+        "cookie.setHttpOnly(false);\n",
+        "cookie.setSecure(false);\n"
+      ]
+    },
+    {
+      "id": "q27-c18",
+      "type": "truefalse",
+      "facts": [
+        "q27-f30"
+      ],
+      "level": 1,
+      "prompt": "Кэш — временное хранилище данных или ответов для ускорения работы и снижения нагрузки.",
+      "explain": "Верно: кэш определяется как временное хранилище данных/ответов для ускорения и снижения нагрузки.",
+      "answer": true
+    },
+    {
+      "id": "q27-c19",
+      "type": "cloze",
+      "facts": [
+        "q27-f30"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в определении кэша.",
+      "explain": "Кэш — временное хранилище данных/ответов для ускорения и снижения нагрузки.",
+      "text": "Кэш — {0} хранилище данных/ответов для {1} и снижения нагрузки.",
+      "blanks": [
+        "временное",
+        "ускорения"
+      ],
+      "bank": [
+        "временное",
+        "ускорения",
+        "постоянное",
+        "хранения",
+        "безопасности",
+        "логирования",
+        "сжатия"
+      ]
+    },
+    {
+      "id": "q27-c20",
+      "type": "match",
+      "facts": [
+        "q27-f31",
+        "q27-f32",
+        "q27-f33",
+        "q27-f34"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте виды кэширования с их описанием.",
+      "explain": "Браузерный кэш опирается на Cache-Control, Expires, ETag, Last-Modified и 304 Not Modified; прокси/CDN кэшируют ответы на границе; серверный кэш данных — Hibernate, Redis, Caffeine; кэш вывода хранит готовый HTML/Response.",
+      "pairs": [
+        [
+          "Браузерный кэш",
+          "Cache-Control, Expires, ETag, Last-Modified; 304 Not Modified"
+        ],
+        [
+          "Прокси/CDN",
+          "кэширование ответов на границе"
+        ],
+        [
+          "Серверный кэш данных",
+          "Hibernate 1-й/2-й уровень, Redis, Caffeine"
+        ],
+        [
+          "Кэш вывода",
+          "сохранение готового HTML/Response"
+        ]
+      ]
+    },
+    {
+      "id": "q27-c21",
+      "type": "code_cloze",
+      "facts": [
+        "q27-f35",
+        "q27-f31"
+      ],
+      "level": 2,
+      "language": "http",
+      "prompt": "Заполните пропуски в примере заголовков кэширования из источника.",
+      "explain": "В примере заданы Cache-Control: public, max-age=3600, ETag: \"abc123\" и Last-Modified: Wed, 21 Oct 2026 07:28:00 GMT.",
+      "code": "Cache-Control: {0}\nETag: {1}\nLast-Modified: {2}",
+      "blanks": [
+        "public, max-age=3600",
+        "\"abc123\"",
+        "Wed, 21 Oct 2026 07:28:00 GMT"
+      ],
+      "bank": [
+        "public, max-age=3600",
+        "\"abc123\"",
+        "Wed, 21 Oct 2026 07:28:00 GMT",
+        "private, no-store",
+        "\"xyz789\"",
+        "Thu, 22 Oct 2026 08:00:00 GMT",
+        "no-cache"
+      ]
+    },
+    {
+      "id": "q27-c22",
+      "type": "multi",
+      "facts": [
+        "q27-f36"
+      ],
+      "level": 2,
+      "prompt": "Какие риски кэширования перечислены в источнике?",
+      "explain": "Риски — устаревшие данные, инвалидация и утечка приватных данных через общий кэш; остальные варианты не указаны.",
+      "options": [
+        "увеличение размера HTTP-заголовков",
+        "устаревшие данные",
+        "запрет keep-alive",
+        "инвалидация",
+        "потеря TCP-соединения",
+        "утечка приватных данных через общий кэш"
+      ],
+      "answer": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "q27-c23",
+      "type": "code_input",
+      "facts": [
+        "q27-f37"
+      ],
+      "level": 2,
+      "language": "http",
+      "prompt": "Какое значение заголовка `Cache-Control` указано для приватных ответов?",
+      "explain": "Для приватных ответов в источнике указано Cache-Control: no-store.",
+      "accept": [
+        "no-store",
+        "Cache-Control: no-store"
+      ]
+    }
+  ]
+}

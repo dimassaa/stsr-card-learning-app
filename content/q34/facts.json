@@ -1,0 +1,185 @@
+{
+ "q": 34,
+ "facts": [
+  {
+   "id": "q34-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Spring Core — ядро фреймворка: IoC-контейнер, DI, жизненный цикл и scope бинов, конфигурация, события, ресурсы, SpEL, AOP, транзакции."
+  },
+  {
+   "id": "q34-f02",
+   "type": "list",
+   "key": false,
+   "text": "Модули Spring Core: `spring-core`, `spring-beans`, `spring-context`, `spring-expression`, `spring-aop`, `spring-tx`."
+  },
+  {
+   "id": "q34-f03",
+   "type": "list",
+   "key": false,
+   "text": "`spring-core`: утилиты, `Resource`, базовая инфраструктура."
+  },
+  {
+   "id": "q34-f04",
+   "type": "list",
+   "key": false,
+   "text": "`spring-beans`: `BeanFactory`, описание и создание бинов."
+  },
+  {
+   "id": "q34-f05",
+   "type": "list",
+   "key": false,
+   "text": "`spring-context`: `ApplicationContext`, события, i18n, аннотации."
+  },
+  {
+   "id": "q34-f06",
+   "type": "list",
+   "key": false,
+   "text": "`spring-expression`: SpEL — язык выражений."
+  },
+  {
+   "id": "q34-f07",
+   "type": "list",
+   "key": false,
+   "text": "`spring-aop`: аспектно-ориентированное программирование, прокси."
+  },
+  {
+   "id": "q34-f08",
+   "type": "list",
+   "key": false,
+   "text": "`spring-tx`: абстракция транзакций."
+  },
+  {
+   "id": "q34-f09",
+   "type": "list",
+   "key": false,
+   "text": "`spring-jdbc`/`spring-orm`: интеграция с БД (не ядро, но рядом)."
+  },
+  {
+   "id": "q34-f10",
+   "type": "list",
+   "key": false,
+   "text": "Всё остальное (MVC, Data, Security) строится поверх Spring Core."
+  },
+  {
+   "id": "q34-f11",
+   "type": "list",
+   "key": false,
+   "text": "IoC-контейнер — создаёт и связывает объекты."
+  },
+  {
+   "id": "q34-f12",
+   "type": "list",
+   "key": false,
+   "text": "DI — конструктор/сеттер/поле, `@Autowired`."
+  },
+  {
+   "id": "q34-f13",
+   "type": "list",
+   "key": false,
+   "text": "Component scanning — поиск `@Component` и стереотипов в пакете."
+  },
+  {
+   "id": "q34-f14",
+   "type": "list",
+   "key": false,
+   "text": "Java-конфигурация — `@Configuration` + `@Bean`."
+  },
+  {
+   "id": "q34-f15",
+   "type": "list",
+   "key": false,
+   "text": "Жизненный цикл — `@PostConstruct`, `@PreDestroy`, `InitializingBean`, `DisposableBean`, `BeanPostProcessor`."
+  },
+  {
+   "id": "q34-f16",
+   "type": "list",
+   "key": false,
+   "text": "Scope — singleton, prototype, request, session, application, websocket."
+  },
+  {
+   "id": "q34-f17",
+   "type": "list",
+   "key": false,
+   "text": "События — `ApplicationEventPublisher`, `@EventListener`."
+  },
+  {
+   "id": "q34-f18",
+   "type": "list",
+   "key": false,
+   "text": "AOP — аспекты, `@Aspect`, `@Around`, прокси (JDK dynamic/CGLIB)."
+  },
+  {
+   "id": "q34-f19",
+   "type": "list",
+   "key": false,
+   "text": "Транзакции — `@Transactional`, `PlatformTransactionManager`."
+  },
+  {
+   "id": "q34-f20",
+   "type": "list",
+   "key": false,
+   "text": "Resource/Environment — файлы, classpath, properties, profiles."
+  },
+  {
+   "id": "q34-f21",
+   "type": "list",
+   "key": false,
+   "text": "SpEL — `@Value(\"#{...}\")`, динамические выражения."
+  },
+  {
+   "id": "q34-f22",
+   "type": "list",
+   "key": false,
+   "text": "Валидация и data binding — `Validator`, `@Valid`."
+  },
+  {
+   "id": "q34-f23",
+   "type": "code",
+   "key": false,
+   "text": "Пример Java-конфигурации Spring Core:\n```java\n@Configuration\n@ComponentScan(\"by.bsuir\")\n@EnableTransactionManagement\npublic class AppConfig {\n    @Bean\n    public DataSource dataSource() {\n        return DataSourceBuilder.create()\n            .url(\"jdbc:postgresql://localhost:5432/demo\")\n            .username(\"postgres\")\n            .password(\"postgres\")\n            .build();\n    }\n\n    @Bean\n    public PlatformTransactionManager txManager(DataSource ds) {\n        return new DataSourceTransactionManager(ds);\n    }\n}\n```"
+  },
+  {
+   "id": "q34-f24",
+   "type": "definition",
+   "key": true,
+   "text": "Spring создаёт прокси вокруг бина, чтобы добавить сквозную логику (транзакции, безопасность, логирование, кэш)."
+  },
+  {
+   "id": "q34-f25",
+   "type": "list",
+   "key": false,
+   "text": "`@Transactional` работает на public-методах."
+  },
+  {
+   "id": "q34-f26",
+   "type": "list",
+   "key": false,
+   "text": "Вызов метода изнутри того же класса не проходит через прокси."
+  },
+  {
+   "id": "q34-f27",
+   "type": "list",
+   "key": false,
+   "text": "`@Async` работает аналогично: вызов изнутри того же класса не проходит через прокси."
+  },
+  {
+   "id": "q34-f28",
+   "type": "list",
+   "key": false,
+   "text": "Для self-invocation можно вынести метод в другой бин или использовать `AopContext.currentProxy()` (не рекомендуется)."
+  },
+  {
+   "id": "q34-f29",
+   "type": "comparison",
+   "key": true,
+   "text": "Spring Core — библиотека/контейнер."
+  },
+  {
+   "id": "q34-f30",
+   "type": "comparison",
+   "key": false,
+   "text": "Spring Boot — автоконфигурация, стартеры, embedded-сервер и запуск «из коробки»."
+  }
+ ]
+}

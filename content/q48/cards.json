@@ -1,0 +1,348 @@
+{
+ "q": 48,
+ "cards": [
+  {
+   "id": "q48-c01",
+   "type": "choice4",
+   "facts": [
+    "q48-f01"
+   ],
+   "level": 1,
+   "prompt": "Что такое Docker Compose?",
+   "explain": "Docker Compose описывает и запускает многоконтейнерное приложение в одном YAML-файле. Демон Docker, сборщик одного образа и гипервизор — другие компоненты.",
+   "options": [
+    "Инструмент описания и запуска многоконтейнерного приложения в одном YAML-файле",
+    "Демон Docker, управляющий образами, сетями, томами и контейнерами",
+    "Утилита сборки одного образа по инструкциям Dockerfile из контекста",
+    "Гипервизор для запуска виртуальных машин с изолированными контейнерами"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q48-c02",
+   "type": "cloze",
+   "facts": [
+    "q48-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в определении Docker Compose.",
+   "explain": "Docker Compose — инструмент для описания и запуска многоконтейнерного приложения в одном YAML-файле. JSON и Dockerfile — не его формат, а одноконтейнерное приложение не отражает суть Compose.",
+   "text": "Docker Compose — инструмент для описания и запуска {0} приложения в одном {1}-файле (`compose.yaml` или `docker-compose.yml`).",
+   "blanks": [
+    "многоконтейнерного",
+    "YAML"
+   ],
+   "bank": [
+    "многоконтейнерного",
+    "YAML",
+    "одноконтейнерного",
+    "JSON",
+    "Dockerfile"
+   ]
+  },
+  {
+   "id": "q48-c03",
+   "type": "choice4",
+   "facts": [
+    "q48-f02"
+   ],
+   "level": 1,
+   "prompt": "В чём главное преимущество Docker Compose перед ручным запуском `docker run`?",
+   "explain": "Compose заменяет множество ручных `docker run` одним YAML и одной командой `docker compose up`. Он не создаёт отдельную ВМ на сервис, не ограничивается одним контейнером и может собирать образы по локальному Dockerfile, а не только хранить их в Registry.",
+   "options": [
+    "Один YAML и одна команда `docker compose up` вместо множества ручных команд",
+    "Compose создаёт отдельную виртуальную машину для каждого сервиса",
+    "Compose запускает только один контейнер и не создаёт общую сеть сервисов",
+    "Compose хранит образы в Registry и не использует локальные Dockerfile"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q48-c04",
+   "type": "cloze",
+   "facts": [
+    "q48-f02"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о преимуществе Compose перед ручным запуском.",
+   "explain": "Compose заменяет десятки ручных `docker run` одной командой `docker compose up`, добавляя общую сеть, порядок запуска, тома и переменные. `docker build` собирает образ, а не запускает приложение.",
+   "text": "Вместо десятков `{0}` Compose даёт один `{1}`, общую сеть, порядок запуска, тома и переменные.",
+   "blanks": [
+    "docker run",
+    "docker compose up"
+   ],
+   "bank": [
+    "docker run",
+    "docker compose up",
+    "docker build",
+    "docker push",
+    "docker ps",
+    "docker logs"
+   ]
+  },
+  {
+   "id": "q48-c05",
+   "type": "multi",
+   "facts": [
+    "q48-f04",
+    "q48-f05",
+    "q48-f06",
+    "q48-f07"
+   ],
+   "level": 2,
+   "prompt": "Выберите все верные утверждения о назначении Docker Compose.",
+   "explain": "Compose описывает сервисы, их образы/сборку, порты, переменные, тома и зависимости, поднимает всё одной командой, создаёт общую сеть с именами сервисов и управляет lifecycle командами `up`, `down`, `restart`, `logs`, `ps`, `exec`. Ручное создание сети и запуск только на разных хостах ему не свойственны.",
+   "options": [
+    "Позволяет описать сервисы, их образы/сборку, порты, переменные, тома и зависимости",
+    "Поднимает все сервисы одной командой",
+    "Создаёт общую сеть, чтобы сервисы видели друг друга по именам",
+    "Управляет lifecycle сервисов командами `up`, `down`, `restart`, `logs`, `ps`, `exec`",
+    "Требует вручную создавать сеть для каждого сервиса",
+    "Запускает сервисы только на разных физических хостах"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q48-c06",
+   "type": "cloze",
+   "facts": [
+    "q48-f03",
+    "q48-f08"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о свойствах и применении Docker Compose.",
+   "explain": "Compose декларативен и воспроизводим, а в CI и локальной разработке его применяют для интеграционных тестов. Императивный подход и только юнит-тесты не соответствуют описанию.",
+   "text": "Compose {0}, воспроизводим и удобен для локальной разработки; его применяют в {1} для {2}.",
+   "blanks": [
+    "декларативен",
+    "CI",
+    "интеграционных тестов"
+   ],
+   "bank": [
+    "декларативен",
+    "CI",
+    "интеграционных тестов",
+    "императивен",
+    "CD",
+    "юнит-тестов"
+   ]
+  },
+  {
+   "id": "q48-c07",
+   "type": "match",
+   "facts": [
+    "q48-f09",
+    "q48-f10",
+    "q48-f11"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте проблемы ручного `docker run` с решением в Docker Compose (часть 1).",
+   "explain": "Compose заменяет множество ручных команд одним YAML и одной командой, создаёт сеть автоматически и задаёт порядок запуска через `depends_on`/healthcheck.",
+   "pairs": [
+    [
+     "Много команд, легко ошибиться",
+     "Один YAML + одна команда"
+    ],
+    [
+     "Нужно вручную создавать сеть",
+     "Сеть создаётся автоматически"
+    ],
+    [
+     "Порядок запуска вручную",
+     "`depends_on`/healthcheck"
+    ]
+   ]
+  },
+  {
+   "id": "q48-c08",
+   "type": "match",
+   "facts": [
+    "q48-f12",
+    "q48-f13",
+    "q48-f14"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте проблемы ручного `docker run` с решением в Docker Compose (часть 2).",
+   "explain": "В Compose конфигурация версионируется, окружение воспроизводимо у всей команды, а тома и переменные задаются декларативно, тогда как при ручном `docker run` параметры не сохраняются.",
+   "pairs": [
+    [
+     "Параметры не сохраняются",
+     "Конфигурация версионируется"
+    ],
+    [
+     "Сложно воспроизвести окружение",
+     "Воспроизводимо у всей команды"
+    ],
+    [
+     "Тома/переменные вручную",
+     "Декларативно"
+    ]
+   ]
+  },
+  {
+   "id": "q48-c09",
+   "type": "choice4",
+   "facts": [
+    "q48-f15"
+   ],
+   "level": 1,
+   "prompt": "Какое современное имя файла рекомендуется для Docker Compose?",
+   "explain": "Современное рекомендуемое имя — `compose.yaml` (допускается `compose.yml`). `docker-compose.yml` — историческое поддерживаемое имя, `compose.json` — не YAML, а `docker-compose.yaml` не входит в перечень допустимых имён.",
+   "options": [
+    "`compose.yaml`",
+    "`docker-compose.yml`",
+    "`compose.json`",
+    "`docker-compose.yaml`"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q48-c10",
+   "type": "cloze",
+   "facts": [
+    "q48-f15",
+    "q48-f16"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в именах файла Docker Compose.",
+   "explain": "Современные имена — `compose.yaml` (рекомендуется) и `compose.yml`, историческое поддерживаемое — `docker-compose.yml`. `docker-compose.yaml` и `compose.json` не входят в перечень допустимых имён.",
+   "text": "Современное имя файла Compose — `compose.yaml` (рекомендуется) или `{0}`; историческое — `{1}` (поддерживается).",
+   "blanks": [
+    "compose.yml",
+    "docker-compose.yml"
+   ],
+   "bank": [
+    "compose.yml",
+    "docker-compose.yml",
+    "docker-compose.yaml",
+    "compose.json",
+    "Dockerfile",
+    "compose.conf"
+   ]
+  },
+  {
+   "id": "q48-c11",
+   "type": "cloze",
+   "facts": [
+    "q48-f17",
+    "q48-f18",
+    "q48-f19"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании формата Docker Compose.",
+   "explain": "Compose использует формат YAML, а ключ `version` в новых версиях не обязателен (Compose Spec); JSON и XML — другие форматы.",
+   "text": "Формат Compose — {0}; верхний уровень: `services`, `networks`, `volumes`, `configs`, `secrets`; ключ `{1}` в новых версиях не обязателен (Compose Spec).",
+   "blanks": [
+    "YAML",
+    "version"
+   ],
+   "bank": [
+    "YAML",
+    "version",
+    "JSON",
+    "XML",
+    "Compose Spec"
+   ]
+  },
+  {
+   "id": "q48-c12",
+   "type": "code_cloze",
+   "facts": [
+    "q48-f20"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере `compose.yaml` для приложения и базы данных.",
+   "explain": "`build: .` собирает приложение из текущего каталога, `depends_on` задаёт зависимость от `db`, `condition: service_healthy` ждёт успешного healthcheck, а ключ `healthcheck` описывает проверку контейнера `db`. Поля `image` и `restart` в этих пропусках не используются.",
+   "language": "yaml",
+   "code": "services:\n  app:\n    {0}: .\n    ports:\n      - \"8080:8080\"\n    environment:\n      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/demo\n      SPRING_DATASOURCE_USERNAME: postgres\n      SPRING_DATASOURCE_PASSWORD: postgres\n    {1}:\n      db:\n        condition: {2}\n    networks:\n      - backend\n\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_DB: demo\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: postgres\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    {3}:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      timeout: 3s\n      retries: 5\n    networks:\n      - backend\n\nvolumes:\n  pgdata:\n\nnetworks:\n  backend:",
+   "blanks": [
+    "build",
+    "depends_on",
+    "service_healthy",
+    "healthcheck"
+   ],
+   "bank": [
+    "build",
+    "depends_on",
+    "service_healthy",
+    "healthcheck",
+    "image",
+    "restart",
+    "service_started"
+   ]
+  },
+  {
+   "id": "q48-c13",
+   "type": "code_build",
+   "facts": [
+    "q48-f21"
+   ],
+   "level": 2,
+   "prompt": "Соберите блок команд Docker Compose в порядке: запуск в фоне, статус, логи, shell в контейнере, пересборка, остановка и удаление, удаление вместе с томами, перезапуск.",
+   "explain": "Команды идут в порядке примера: `up -d`, `ps`, `logs -f app`, `exec app sh`, `build`, `down`, `down -v` и `restart`. Варианты `up` без `-d` и `stop` в этот блок не входят.",
+   "language": "bash",
+   "answer": [
+    "docker compose up -d          # собрать и запустить в фоне\n",
+    "docker compose ps             # статус\n",
+    "docker compose logs -f app    # логи\n",
+    "docker compose exec app sh    # shell в контейнере\n",
+    "docker compose build          # пересобрать\n",
+    "docker compose down           # остановить и удалить контейнеры/сеть\n",
+    "docker compose down -v        # + удалить тома (осторожно)\n",
+    "docker compose restart"
+   ],
+   "extra": [
+    "docker compose up            # запустить в фоне\n",
+    "docker compose stop          # остановить контейнеры\n"
+   ]
+  },
+  {
+   "id": "q48-c14",
+   "type": "cloze",
+   "facts": [
+    "q48-f22"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в перечне ключевых возможностей Docker Compose.",
+   "explain": "В перечень входят `depends_on`, `healthcheck`, `restart`, `profiles` и `scale`. `namespace` и `cgroups` относятся к механизму изоляции Linux, а `ENTRYPOINT` и `CMD` — к инструкциям Dockerfile.",
+   "text": "Ключевые возможности Compose: `build`/`image`, `ports`, `environment`/`env_file`, `volumes`, `networks`, {0}, `configs`/`secrets`.",
+   "blanks": [
+    "`depends_on`, `healthcheck`, `restart`, `profiles`, `scale`"
+   ],
+   "bank": [
+    "`depends_on`, `healthcheck`, `restart`, `profiles`, `scale`",
+    "`depends_on`, `restart`, `namespace`, `cgroups`, `scale`",
+    "`profiles`, `healthcheck`, `ENTRYPOINT`, `CMD`, `scale`",
+    "`depends_on`, `healthcheck`, `profiles`, `scale`, `version`"
+   ]
+  },
+  {
+   "id": "q48-c15",
+   "type": "cloze",
+   "facts": [
+    "q48-f23"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании ограничения Docker Compose.",
+   "explain": "Compose предназначен для одного хоста; для кластера и продакшена используют Kubernetes/Docker Swarm. Docker Hub — registry, containerd и runc — компоненты запуска контейнеров.",
+   "text": "Ограничение Compose: он для {0}; для кластера/продакшена используют {1}.",
+   "blanks": [
+    "одного хоста",
+    "Kubernetes/Docker Swarm"
+   ],
+   "bank": [
+    "одного хоста",
+    "Kubernetes/Docker Swarm",
+    "нескольких хостов",
+    "Docker Hub",
+    "containerd",
+    "runc"
+   ]
+  }
+ ]
+}

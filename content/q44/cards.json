@@ -1,0 +1,484 @@
+{
+  "q": 44,
+  "cards": [
+    {
+      "id": "q44-c01",
+      "type": "choice4",
+      "facts": [
+        "q44-f01",
+        "q44-f14"
+      ],
+      "level": 1,
+      "prompt": "Что означает аутентификация в Spring Security?",
+      "explain": "Аутентификация — установление личности пользователя. Проверка прав на операцию или ресурс — это уже авторизация.",
+      "options": [
+        "установление личности пользователя",
+        "проверка прав на операцию или ресурс",
+        "хранение аутентификации в текущем потоке",
+        "построение цепочки фильтров до сервлета"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q44-c02",
+      "type": "input",
+      "facts": [
+        "q44-f01"
+      ],
+      "level": 2,
+      "prompt": "Как называется фреймворк Spring для аутентификации и авторизации пользователей?",
+      "explain": "Spring Security — фреймворк аутентификации (кто пользователь) и авторизации (что ему можно).",
+      "accept": [
+        "Spring Security"
+      ]
+    },
+    {
+      "id": "q44-c03",
+      "type": "choice4",
+      "facts": [
+        "q44-f14"
+      ],
+      "level": 1,
+      "prompt": "Какой термин Spring Security обозначает установление личности пользователя?",
+      "explain": "Установление личности — это `Authentication`. `Authorization` проверяет права, `Principal` обозначает текущего пользователя, а `GrantedAuthority` — конкретное право.",
+      "options": [
+        "`Authentication`",
+        "`Authorization`",
+        "`Principal`",
+        "`GrantedAuthority`"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q44-c04",
+      "type": "cloze",
+      "facts": [
+        "q44-f14"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуск в определении из Spring Security.",
+      "explain": "`Authentication` — установление личности (логин/пароль, токен, сертификат). `Authorization` — ближайший неверный термин: это проверка прав на операцию или ресурс.",
+      "text": "**{0}** — установление личности (логин/пароль, токен, сертификат).",
+      "blanks": [
+        "Authentication"
+      ],
+      "bank": [
+        "Authentication",
+        "Authorization",
+        "Principal",
+        "GrantedAuthority",
+        "SecurityContextHolder"
+      ]
+    },
+    {
+      "id": "q44-c05",
+      "type": "choice4",
+      "facts": [
+        "q44-f15"
+      ],
+      "level": 1,
+      "prompt": "Что проверяет авторизация (Authorization)?",
+      "explain": "Авторизация проверяет права на операцию или ресурс. Установление личности по логину или токену относится к аутентификации, а подпись и срок JWT проверяет фильтр в stateless-схеме.",
+      "options": [
+        "права на операцию или ресурс",
+        "личность по логину, токену или сертификату",
+        "подпись и срок действия JWT-токена",
+        "наличие `SecurityContextHolder` в потоке"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q44-c06",
+      "type": "match",
+      "facts": [
+        "q44-f15",
+        "q44-f16",
+        "q44-f17",
+        "q44-f18",
+        "q44-f19"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте понятие Spring Security и его назначение.",
+      "explain": "`Authorization` проверяет права, `Principal` — текущий пользователь, `GrantedAuthority` — право, `SecurityContextHolder` хранит `Authentication` текущего потока, а `FilterChain` — цепочка security-фильтров до `DispatcherServlet`.",
+      "pairs": [
+        [
+          "`Authorization`",
+          "проверка прав на операцию или ресурс"
+        ],
+        [
+          "`Principal`",
+          "текущий пользователь"
+        ],
+        [
+          "`GrantedAuthority`",
+          "право (`ROLE_ADMIN`, `READ_USERS`)"
+        ],
+        [
+          "`SecurityContextHolder`",
+          "хранит `Authentication` для текущего потока"
+        ],
+        [
+          "`FilterChain`",
+          "цепочка security-фильтров до `DispatcherServlet`"
+        ]
+      ]
+    },
+    {
+      "id": "q44-c07",
+      "type": "cloze",
+      "facts": [
+        "q44-f02",
+        "q44-f03"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании работы Spring Security.",
+      "explain": "Spring Security работает как цепочка фильтров вокруг запросов и хранит аутентификацию в `SecurityContext`. `SecurityFilterChain` описывает цепочку security-фильтров, а не хранилище аутентификации; `Session` также не является местом хранения из определения источника.",
+      "text": "Spring Security работает как {0} фильтров вокруг запросов и хранит аутентификацию в {1}.",
+      "blanks": [
+        "цепочка",
+        "SecurityContext"
+      ],
+      "bank": [
+        "цепочка",
+        "SecurityContext",
+        "SecurityFilterChain",
+        "PasswordEncoder",
+        "Session",
+        "очередь"
+      ]
+    },
+    {
+      "id": "q44-c08",
+      "type": "cloze",
+      "facts": [
+        "q44-f04",
+        "q44-f05",
+        "q44-f06"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании компонентов Spring Security.",
+      "explain": "Spring Security использует `UserDetailsService` для загрузки пользователя, `PasswordEncoder` для паролей и роли/полномочия. `SecurityContextHolder` хранит `Authentication` текущего потока, `GrantedAuthority` — право, `Authentication` — результат установления личности, а `DispatcherServlet` относится к веб-слою.",
+      "text": "Spring Security использует `{0}` для загрузки пользователя, `{1}` для работы с паролями, а также роли/полномочия.",
+      "blanks": [
+        "UserDetailsService",
+        "PasswordEncoder"
+      ],
+      "bank": [
+        "UserDetailsService",
+        "PasswordEncoder",
+        "SecurityContextHolder",
+        "DispatcherServlet",
+        "GrantedAuthority",
+        "Authentication"
+      ]
+    },
+    {
+      "id": "q44-c09",
+      "type": "multi",
+      "facts": [
+        "q44-f07",
+        "q44-f08",
+        "q44-f09",
+        "q44-f10",
+        "q44-f11",
+        "q44-f12",
+        "q44-f13"
+      ],
+      "level": 2,
+      "prompt": "Что поддерживает Spring Security?",
+      "explain": "Spring Security поддерживает form login, HTTP Basic, JWT, OAuth2, method security через `@PreAuthorize`, CSRF/CORS и сессии. Ограничение только URL-шаблонами противоречит требованию метод-уровневой защиты, работа только с cookie-сессиями — поддержке JWT/stateless API, а автоматическое создание сессии для stateless JWT — политике `SessionCreationPolicy.STATELESS`.",
+      "options": [
+        "проверку прав только через URL-шаблоны",
+        "form login и HTTP Basic",
+        "работу только с cookie-сессиями без JWT",
+        "JWT и OAuth2",
+        "method security через `@PreAuthorize`",
+        "автоматическое создание сессии для stateless JWT",
+        "CSRF/CORS и сессии"
+      ],
+      "answer": [
+        1,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "q44-c10",
+      "type": "code_build",
+      "facts": [
+        "q44-f21"
+      ],
+      "level": 2,
+      "prompt": "Соберите класс `JpaUserDetailsService` из фрагментов в правильном порядке.",
+      "explain": "Сначала объявляется сервис с репозиторием, затем реализуется `loadUserByUsername`, который ищет пользователя и превращает его в `UserDetails`, а в конце закрываются метод и класс. Лишние фрагменты из конфигурации не относятся к этому классу.",
+      "language": "java",
+      "answer": [
+        "@Service\npublic class JpaUserDetailsService implements UserDetailsService {\n    private final UserRepository repository;\n\n",
+        "    @Override\n    public UserDetails loadUserByUsername(String username) {\n        User user = repository.findByUsername(username)\n            .orElseThrow(() -> new UsernameNotFoundException(username));\n",
+        "        return org.springframework.security.core.userdetails.User\n            .withUsername(user.getUsername())\n            .password(user.getPasswordHash())\n            .roles(user.getRole())\n            .build();\n",
+        "    }\n}"
+      ],
+      "extra": [
+        "    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n",
+        "            .roles(\"USER\")\n"
+      ]
+    },
+    {
+      "id": "q44-c11",
+      "type": "code_cloze",
+      "facts": [
+        "q44-f20"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в базовой конфигурации Spring Security.",
+      "explain": "Главная страница, `/login` и статика открыты через `permitAll`, `/admin/**` требует роль `ADMIN` через `hasRole`, а все остальные запросы — `authenticated`. `denyAll` закрыл бы публичные пути в первом пропуске или лишил бы доступа остальные запросы в последнем, а `hasAuthority` ожидал бы точное имя права без префикса роли.",
+      "language": "java",
+      "code": "@Configuration\n@EnableWebSecurity\n@EnableMethodSecurity\npublic class SecurityConfig {\n\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        http\n            .csrf(csrf -> csrf.disable()) // для stateless API; для форм оставить\n            .authorizeHttpRequests(auth -> auth\n                .requestMatchers(\"/\", \"/login\", \"/css/**\", \"/js/**\").{0}()\n                .requestMatchers(\"/admin/**\").{1}(\"ADMIN\")\n                .requestMatchers(HttpMethod.GET, \"/api/users/**\").hasAnyRole(\"USER\", \"ADMIN\")\n                .anyRequest().{2}()\n            )\n            .formLogin(form -> form.loginPage(\"/login\").permitAll())\n            .logout(logout -> logout.logoutSuccessUrl(\"/\"))\n            .httpBasic(Customizer.withDefaults());\n        return http.build();\n    }\n\n    @Bean\n    public UserDetailsService userDetailsService(PasswordEncoder encoder) {\n        UserDetails user = User.withUsername(\"user\")\n            .password(encoder.encode(\"password\"))\n            .roles(\"USER\")\n            .build();\n        UserDetails admin = User.withUsername(\"admin\")\n            .password(encoder.encode(\"admin\"))\n            .roles(\"ADMIN\")\n            .build();\n        return new InMemoryUserDetailsManager(user, admin);\n    }\n\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n}",
+      "blanks": [
+        "permitAll",
+        "hasRole",
+        "authenticated"
+      ],
+      "bank": [
+        "permitAll",
+        "hasRole",
+        "authenticated",
+        "denyAll",
+        "hasAuthority",
+        "anonymous"
+      ]
+    },
+    {
+      "id": "q44-c12",
+      "type": "code_build",
+      "facts": [
+        "q44-f20"
+      ],
+      "level": 2,
+      "prompt": "Соберите класс конфигурации `SecurityConfig` из фрагментов в правильном порядке.",
+      "explain": "Класс включает `@EnableWebSecurity` и `@EnableMethodSecurity`, затем настраивает `SecurityFilterChain`, объявляет `UserDetailsService` с пользователями `user` и `admin` и завершается бином `PasswordEncoder` с `BCryptPasswordEncoder`. Лишние фрагменты относятся к другим фрагментам кода из вопроса.",
+      "language": "java",
+      "answer": [
+        "@Configuration\n@EnableWebSecurity\n@EnableMethodSecurity\npublic class SecurityConfig {\n",
+        "\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        http\n            .csrf(csrf -> csrf.disable()) // для stateless API; для форм оставить\n",
+        "            .authorizeHttpRequests(auth -> auth\n                .requestMatchers(\"/\", \"/login\", \"/css/**\", \"/js/**\").permitAll()\n                .requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")\n                .requestMatchers(HttpMethod.GET, \"/api/users/**\").hasAnyRole(\"USER\", \"ADMIN\")\n                .anyRequest().authenticated()\n",
+        "            )\n            .formLogin(form -> form.loginPage(\"/login\").permitAll())\n            .logout(logout -> logout.logoutSuccessUrl(\"/\"))\n            .httpBasic(Customizer.withDefaults());\n        return http.build();\n    }\n",
+        "\n    @Bean\n    public UserDetailsService userDetailsService(PasswordEncoder encoder) {\n        UserDetails user = User.withUsername(\"user\")\n            .password(encoder.encode(\"password\"))\n            .roles(\"USER\")\n            .build();\n",
+        "        UserDetails admin = User.withUsername(\"admin\")\n            .password(encoder.encode(\"admin\"))\n            .roles(\"ADMIN\")\n            .build();\n        return new InMemoryUserDetailsManager(user, admin);\n    }\n",
+        "\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n}"
+      ],
+      "extra": [
+        "@PreAuthorize(\"hasRole('ADMIN')\")\npublic void deleteUser(Long id) { ... }\n\n",
+        "@Service\npublic class JpaUserDetailsService implements UserDetailsService {\n"
+      ]
+    },
+    {
+      "id": "q44-c13",
+      "type": "code_build",
+      "facts": [
+        "q44-f22"
+      ],
+      "level": 2,
+      "prompt": "Соберите три примера авторизации на методах из источника в правильном порядке.",
+      "explain": "Сначала идёт `@PreAuthorize` на удаление по роли `ADMIN`, затем `@PreAuthorize` с проверкой `#userId` или роли, затем `@PostAuthorize` с проверкой владельца возвращаемого документа. Лишние фрагменты используют альтернативные аннотации `@Secured` и `@RolesAllowed`.",
+      "language": "java",
+      "answer": [
+        "@PreAuthorize(\"hasRole('ADMIN')\")\npublic void deleteUser(Long id) { ... }\n\n",
+        "@PreAuthorize(\"#userId == authentication.principal.id or hasRole('ADMIN')\")\npublic UserDto getProfile(Long userId) { ... }\n\n",
+        "@PostAuthorize(\"returnObject.owner == authentication.name\")\npublic Document getDocument(Long id) { ... }"
+      ],
+      "extra": [
+        "@Secured(\"ROLE_ADMIN\")\npublic void deleteUser(Long id) { ... }\n",
+        "@RolesAllowed(\"ROLE_ADMIN\")\npublic void deleteUser(Long id) { ... }\n"
+      ]
+    },
+    {
+      "id": "q44-c14",
+      "type": "code_input",
+      "facts": [
+        "q44-f22",
+        "q44-f25"
+      ],
+      "level": 2,
+      "prompt": "Какой аннотацией помечают метод, чтобы проверить SpEL-выражение по возвращаемому объекту после выполнения?",
+      "explain": "`@PostAuthorize` проверяет SpEL-выражение после выполнения метода, в примере — `returnObject.owner == authentication.name`. `@PreAuthorize` проверяет выражение до вызова метода.",
+      "language": "java",
+      "accept": [
+        "@PostAuthorize",
+        "PostAuthorize"
+      ]
+    },
+    {
+      "id": "q44-c15",
+      "type": "match",
+      "facts": [
+        "q44-f23",
+        "q44-f24",
+        "q44-f25"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте аннотацию авторизации на методах и её характеристику.",
+      "explain": "`@Secured(\"ROLE_ADMIN\")` проще, `@RolesAllowed` относится к JSR-250, а `@PreAuthorize`/`@PostAuthorize` используют SpEL и дают гибкость.",
+      "pairs": [
+        [
+          "`@Secured(\"ROLE_ADMIN\")`",
+          "проще"
+        ],
+        [
+          "`@RolesAllowed`",
+          "JSR-250"
+        ],
+        [
+          "`@PreAuthorize`/`@PostAuthorize`",
+          "SpEL, гибко"
+        ]
+      ]
+    },
+    {
+      "id": "q44-c16",
+      "type": "order",
+      "facts": [
+        "q44-f26",
+        "q44-f27",
+        "q44-f28",
+        "q44-f29"
+      ],
+      "level": 2,
+      "prompt": "Расставьте шаги обработки JWT-запроса в stateless API по порядку.",
+      "explain": "Клиент получает токен при логине, передаёт его в `Authorization: Bearer <token>`, фильтр валидирует подпись и срок и устанавливает `Authentication`, при этом сессия не создаётся (`SessionCreationPolicy.STATELESS`).",
+      "items": [
+        "Клиент получает токен при логине",
+        "Каждый запрос передаёт заголовок `Authorization: Bearer <token>`",
+        "Фильтр валидирует подпись и срок действия токена, устанавливает `Authentication`",
+        "Сессия не создаётся (`SessionCreationPolicy.STATELESS`)"
+      ]
+    },
+    {
+      "id": "q44-c17",
+      "type": "cloze",
+      "facts": [
+        "q44-f30",
+        "q44-f31",
+        "q44-f32"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуск в перечне механизмов жизненного цикла JWT.",
+      "explain": "В источнике для JWT дополнительно перечислены refresh-токены, отзыв и blacklist. Вариант с сессиями, cookies и CSRF относится к другим темам защиты, вариант с form login/HTTP Basic/OAuth2 — к поддерживаемым способам аутентификации, а роли, authorities и принцип наименьших привилегий — к модели прав и защитным мерам.",
+      "text": "Для JWT дополнительно применяют {0}.",
+      "blanks": [
+        "refresh-токены, отзыв и blacklist"
+      ],
+      "bank": [
+        "refresh-токены, отзыв и blacklist",
+        "сессии, cookies и CSRF",
+        "form login, HTTP Basic и OAuth2",
+        "роли, authorities и принцип наименьших привилегий"
+      ]
+    },
+    {
+      "id": "q44-c18",
+      "type": "match",
+      "facts": [
+        "q44-f33",
+        "q44-f34",
+        "q44-f35",
+        "q44-f36",
+        "q44-f37"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте тему защиты и правило из Spring Security.",
+      "explain": "CSRF важен для cookie-сессий и обычно отключается для stateless JWT, но нужна правильная политика; CORS настраивают явно; пароли хешируют BCrypt/Argon2; cookies передают по HTTPS с `Secure`/`HttpOnly`; метод-уровневая защита нужна, чтобы не полагаться только на URL.",
+      "pairs": [
+        [
+          "CSRF",
+          "для cookie-сессий; для stateless JWT обычно отключают, но нужна правильная политика"
+        ],
+        [
+          "CORS",
+          "настроить явно"
+        ],
+        [
+          "Пароли",
+          "BCrypt/Argon2, никогда не хранить открыто"
+        ],
+        [
+          "HTTPS и cookies",
+          "`Secure`/`HttpOnly`"
+        ],
+        [
+          "Метод-уровневая защита",
+          "не полагаться только на URL"
+        ]
+      ]
+    },
+    {
+      "id": "q44-c19",
+      "type": "cloze",
+      "facts": [
+        "q44-f38",
+        "q44-f39",
+        "q44-f40"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в перечне мер безопасности из источника.",
+      "explain": "К мерам относят принцип наименьших привилегий, аудит и логирование. Противоположный принцип наибольших привилегий, а также шифрование трафика и отключение CSRF не входят в перечень источника.",
+      "text": "К защитным мерам относят принцип {0}, а также {1}.",
+      "blanks": [
+        "наименьших привилегий",
+        "аудит и логирование"
+      ],
+      "bank": [
+        "наименьших привилегий",
+        "аудит и логирование",
+        "наибольших привилегий",
+        "шифрование трафика",
+        "отключение CSRF"
+      ]
+    },
+    {
+      "id": "q44-c20",
+      "type": "cloze",
+      "facts": [
+        "q44-f41"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в различении роли и authority.",
+      "explain": "Роль — групповой префикс `ROLE_`, а authority — конкретное право. `ROLE_ADMIN` и `READ_USERS` — примеры значений, а не определения всей категории.",
+      "text": "Роль в Spring Security — это групповой префикс `{0}`, а authority — {1}.",
+      "blanks": [
+        "ROLE_",
+        "конкретное право"
+      ],
+      "bank": [
+        "ROLE_",
+        "конкретное право",
+        "READ_USERS",
+        "ROLE_ADMIN",
+        "имя пользователя"
+      ]
+    },
+    {
+      "id": "q44-c21",
+      "type": "cloze",
+      "facts": [
+        "q44-f42"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в правилах проверки роли и authority.",
+      "explain": "`hasRole(\"ADMIN\")` ожидает `ROLE_ADMIN`, а `hasAuthority(\"READ_USERS\")` проверяет точное имя. `ADMIN` без префикса не подойдёт для `hasRole`, а `ROLE_` — только префикс, а не полное имя роли.",
+      "text": "`hasRole(\"ADMIN\")` ожидает `{0}`, а `hasAuthority(\"READ_USERS\")` проверяет {1}.",
+      "blanks": [
+        "ROLE_ADMIN",
+        "точное имя"
+      ],
+      "bank": [
+        "ROLE_ADMIN",
+        "точное имя",
+        "ADMIN",
+        "ROLE_",
+        "любую роль"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+ "q": 38,
+ "facts": [
+  {
+   "id": "q38-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Spring Boot — надстройка над Spring: автоконфигурация, стартеры, встроенный сервер, `application.yml`, Actuator, fat jar, профили."
+  },
+  {
+   "id": "q38-f02",
+   "type": "list",
+   "text": "Автоконфигурация — Boot сам создаёт бины по classpath (DataSource, EntityManager, Jackson, DispatcherServlet, Tomcat)."
+  },
+  {
+   "id": "q38-f03",
+   "type": "list",
+   "text": "Стартеры — `spring-boot-starter-web`, `-data-jpa`, `-security`, `-test`, `-validation`."
+  },
+  {
+   "id": "q38-f04",
+   "type": "list",
+   "text": "Встроенный сервер — Tomcat/Jetty/Undertow, приложение запускается `java -jar`."
+  },
+  {
+   "id": "q38-f05",
+   "type": "list",
+   "text": "Внешняя конфигурация — `application.properties`/`application.yml`, env, CLI, профили."
+  },
+  {
+   "id": "q38-f06",
+   "type": "list",
+   "text": "Actuator — health, metrics, info, env, mappings."
+  },
+  {
+   "id": "q38-f07",
+   "type": "list",
+   "text": "Fat jar — все зависимости внутри."
+  },
+  {
+   "id": "q38-f08",
+   "type": "list",
+   "text": "DevTools — hot reload."
+  },
+  {
+   "id": "q38-f09",
+   "type": "list",
+   "text": "Тестирование — `@SpringBootTest`, `@WebMvcTest`, `@DataJpaTest`."
+  },
+  {
+   "id": "q38-f10",
+   "type": "list",
+   "text": "Banner, logging, validation, error handling — из коробки."
+  },
+  {
+   "id": "q38-f11",
+   "type": "code",
+   "key": true,
+   "text": "Главный класс Spring Boot:\n```java\n@SpringBootApplication\npublic class DemoApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(DemoApplication.class, args);\n    }\n}\n```"
+  },
+  {
+   "id": "q38-f12",
+   "type": "list",
+   "text": "`@SpringBootApplication` включает `@Configuration` — класс конфигурации."
+  },
+  {
+   "id": "q38-f13",
+   "type": "list",
+   "text": "`@SpringBootApplication` включает `@EnableAutoConfiguration` — автоконфигурация."
+  },
+  {
+   "id": "q38-f14",
+   "type": "list",
+   "text": "`@SpringBootApplication` включает `@ComponentScan` — сканирование пакета и подпакетов."
+  },
+  {
+   "id": "q38-f15",
+   "type": "code",
+   "text": "Конфигурация бинов аннотациями:\n```java\n@Service\npublic class UserService {\n    private final UserRepository repository;\n    public UserService(UserRepository repository) { this.repository = repository; }\n}\n\n@Repository\npublic interface UserRepository extends JpaRepository<User, Long> { }\n\n@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n}\n```"
+  },
+  {
+   "id": "q38-f16",
+   "type": "code",
+   "key": true,
+   "text": "`@Bean` в `@Configuration`:\n```java\n@Configuration\npublic class AppConfig {\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n\n    @Bean\n    @ConditionalOnProperty(name = \"app.cache.enabled\", havingValue = \"true\")\n    public CacheManager cacheManager() { ... }\n}\n```"
+  },
+  {
+   "id": "q38-f17",
+   "type": "code",
+   "text": "Внешние значения через `@ConfigurationProperties`:\n```java\n@Component\n@ConfigurationProperties(prefix = \"app.mail\")\npublic class MailProperties {\n    private String host;\n    private int port;\n    // геттеры/сеттеры\n}\n```"
+  },
+  {
+   "id": "q38-f18",
+   "type": "code",
+   "text": "YAML-конфигурация для `app.mail`:\n```yaml\napp:\n  mail:\n    host: smtp.example.com\n    port: 587\n```"
+  },
+  {
+   "id": "q38-f19",
+   "type": "list",
+   "text": "Полезная аннотация: `@Value(\"${app.name}\")`."
+  },
+  {
+   "id": "q38-f20",
+   "type": "list",
+   "text": "Полезная аннотация: `@Profile(\"dev\")`."
+  },
+  {
+   "id": "q38-f21",
+   "type": "list",
+   "text": "Полезная аннотация: `@ConditionalOnMissingBean`."
+  },
+  {
+   "id": "q38-f22",
+   "type": "list",
+   "text": "Полезная аннотация: `@EnableScheduling`."
+  },
+  {
+   "id": "q38-f23",
+   "type": "list",
+   "text": "Полезная аннотация: `@EnableAsync`."
+  },
+  {
+   "id": "q38-f24",
+   "type": "list",
+   "text": "Полезная аннотация: `@EnableCaching`."
+  },
+  {
+   "id": "q38-f25",
+   "type": "list",
+   "text": "Полезная аннотация: `@Transactional`."
+  },
+  {
+   "id": "q38-f26",
+   "type": "list",
+   "text": "Полезная аннотация: `@PostConstruct`."
+  },
+  {
+   "id": "q38-f27",
+   "type": "list",
+   "text": "Полезная аннотация: `@PreDestroy`."
+  },
+  {
+   "id": "q38-f28",
+   "type": "sequence",
+   "text": "Порядок автоконфигурации: Boot применяет `@ConditionalOn...`; пользовательские бины обычно переопределяют автоконфигурацию (`@ConditionalOnMissingBean`)."
+  }
+ ]
+}

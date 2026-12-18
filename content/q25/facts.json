@@ -1,0 +1,108 @@
+{
+  "q": 25,
+  "facts": [
+    {
+      "id": "q25-f01",
+      "type": "definition",
+      "text": "Web-приложение — клиент-серверное приложение, компоненты которого взаимодействуют по протоколу HTTP: клиент (браузер) отправляет запрос, сервер возвращает ответ; оно может быть набором HTML-страниц или web-службой (API, JSON/XML)."
+    },
+    {
+      "id": "q25-f02",
+      "type": "list",
+      "text": "Статические ресурсы web-приложения: HTML, CSS, JS, изображения."
+    },
+    {
+      "id": "q25-f03",
+      "type": "list",
+      "text": "Динамические ресурсы web-приложения: сервлеты, JSP, контроллеры."
+    },
+    {
+      "id": "q25-f04",
+      "type": "list",
+      "text": "В состав web-приложения входят конфигурация (`web.xml`, аннотации) и контекст приложения (`ServletContext`)."
+    },
+    {
+      "id": "q25-f05",
+      "type": "list",
+      "text": "В состав web-приложения входят сессии, cookies, фильтры, слушатели."
+    },
+    {
+      "id": "q25-f06",
+      "type": "list",
+      "text": "В состав web-приложения входят БД и внешние сервисы."
+    },
+    {
+      "id": "q25-f07",
+      "type": "other",
+      "text": "Назначение web-приложения — предоставить доступ к бизнес-функциям через браузер/API без установки клиентского ПО; обеспечивается централизованное обновление и управление."
+    },
+    {
+      "id": "q25-f08",
+      "type": "definition",
+      "text": "Сервлет — Java-класс, реализующий `jakarta.servlet.Servlet` (обычно наследует `HttpServlet`), который принимает `HttpServletRequest` и формирует `HttpServletResponse`.",
+      "key": true
+    },
+    {
+      "id": "q25-f09",
+      "type": "other",
+      "text": "В Java EE 8 и ниже используется пакет `javax.servlet.*`; в Jakarta EE 9+ — `jakarta.servlet.*`; синтаксис аннотаций и классов одинаков."
+    },
+    {
+      "id": "q25-f10",
+      "type": "code",
+      "text": "Пример сервлета:\n```java\n@WebServlet(\"/hello\")\npublic class HelloServlet extends HttpServlet {\n    @Override\n    public void init() throws ServletException {\n        // инициализация\n    }\n\n    @Override\n    protected void doGet(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        resp.setContentType(\"text/html; charset=UTF-8\");\n        resp.getWriter().write(\"<h1>Hello, \" + req.getParameter(\"name\") + \"</h1>\");\n    }\n\n    @Override\n    protected void doPost(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        // обработка формы\n    }\n\n    @Override\n    public void destroy() {\n        // освобождение ресурсов\n    }\n}\n```"
+    },
+    {
+      "id": "q25-f11",
+      "type": "other",
+      "text": "Регистрация сервлета аннотацией `@WebServlet(urlPatterns = \"/hello\")` доступна с Servlet 3.0+."
+    },
+    {
+      "id": "q25-f12",
+      "type": "code",
+      "text": "Регистрация сервлета в `web.xml`:\n```xml\n<servlet>\n  <servlet-name>hello</servlet-name>\n  <servlet-class>by.bsuir.HelloServlet</servlet-class>\n</servlet>\n<servlet-mapping>\n  <servlet-name>hello</servlet-name>\n  <url-pattern>/hello</url-pattern>\n</servlet-mapping>\n```"
+    },
+    {
+      "id": "q25-f13",
+      "type": "other",
+      "text": "Доступ к сервлету выполняется по URL, который складывается из контекста приложения + mapping: `http://host:8080/app/hello`."
+    },
+    {
+      "id": "q25-f14",
+      "type": "sequence",
+      "text": "Шаг 1 жизненного цикла сервлета: загрузка класса и создание экземпляра контейнером (обычно один экземпляр)."
+    },
+    {
+      "id": "q25-f15",
+      "type": "sequence",
+      "text": "Шаг 2: `init(ServletConfig)` — один раз после создания; инициализация ресурсов."
+    },
+    {
+      "id": "q25-f16",
+      "type": "sequence",
+      "text": "Шаг 3: `service(request, response)` — на каждый запрос; базовый `HttpServlet.service()` определяет HTTP-метод и вызывает `doGet`, `doPost`, `doPut`, `doDelete` и т.д.",
+      "key": true
+    },
+    {
+      "id": "q25-f17",
+      "type": "sequence",
+      "text": "Шаг 4: `destroy()` — перед удалением сервлета (остановка приложения, undeploy); освобождение ресурсов."
+    },
+    {
+      "id": "q25-f18",
+      "type": "sequence",
+      "text": "Шаг 5: сборка мусора — после `destroy()`."
+    },
+    {
+      "id": "q25-f19",
+      "type": "other",
+      "text": "Контейнер может обслуживать один экземпляр сервлета параллельно в нескольких потоках, поэтому сервлет не потокобезопасен по умолчанию.",
+      "key": true
+    },
+    {
+      "id": "q25-f20",
+      "type": "other",
+      "text": "Не хранить состояние запроса в полях сервлета; использовать локальные переменные, атрибуты `request`/`session`, синхронизацию."
+    }
+  ]
+}

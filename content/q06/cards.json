@@ -1,0 +1,345 @@
+{
+ "q": 6,
+ "cards": [
+  {
+   "id": "q06-c01",
+   "type": "choice4",
+   "facts": [
+    "q06-f01"
+   ],
+   "level": 1,
+   "prompt": "Что обеспечивает управление персистентностью?",
+   "explain": "Управление персистентностью обеспечивает согласованное сохранение объектов и их состояния между БД и приложением. Ближайший неверный вариант — преобразование графа объектов в байты: это сериализация.",
+   "options": [
+    "согласованное сохранение объектов и их состояния между БД и приложением",
+    "преобразование графа объектов в линейную последовательность байтов для передачи",
+    "маршаллинг объектов в XML/JSON по явным правилам отображения",
+    "поиск ресурсов DataSource по имени и конфигурация в контейнере"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q06-c02",
+   "type": "multi",
+   "facts": [
+    "q06-f01",
+    "q06-f02",
+    "q06-f03",
+    "q06-f04"
+   ],
+   "level": 2,
+   "prompt": "Какие цели управления персистентностью перечислены в источнике?",
+   "explain": "Управление персистентностью обеспечивает согласованное сохранение состояния между БД и приложением, сохраняет объекты между запусками, поддерживает идентичность «один объект ↔ одна строка» и согласованность при параллельном доступе. Сериализация, вызов хранимых процедур через CallableStatement и поиск DataSource через JNDI к этому списку не относятся.",
+   "options": [
+    "согласованное сохранение объектов и их состояния между БД и приложением",
+    "сохранение состояния объектов между запусками приложения",
+    "поддержание идентичности «один объект ↔ одна строка»",
+    "обеспечение согласованности при параллельном доступе",
+    "преобразование графа объектов в линейную последовательность байтов",
+    "вызов хранимых процедур через CallableStatement",
+    "поиск ресурсов DataSource по имени через JNDI"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q06-c03",
+   "type": "multi",
+   "facts": [
+    "q06-f05",
+    "q06-f06",
+    "q06-f07",
+    "q06-f08"
+   ],
+   "level": 2,
+   "prompt": "Какие из перечисленных целей управления персистентностью указаны в источнике?",
+   "explain": "Сюда входят скрытие деталей SQL/БД за API (ORM), управление жизненным циклом объектов, кэширование с отложенной записью и ленивой загрузкой связей, а также управление транзакциями и откатами. Открывать соединение на каждый запрос и удерживать транзакцию долго — неверно.",
+   "options": [
+    "скрывать детали SQL/БД за API (ORM)",
+    "управлять жизненным циклом объектов: transient → persistent → detached → removed",
+    "кэшировать, откладывать запись (dirty checking, flush), лениво загружать связи",
+    "управлять транзакциями и откатами",
+    "открывать новое соединение с БД на каждый запрос",
+    "удерживать транзакцию максимально долго",
+    "отключать блокировки при параллельном доступе"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q06-c04",
+   "type": "input",
+   "facts": [
+    "q06-f09"
+   ],
+   "level": 2,
+   "prompt": "Как называется логическая единица работы, в которой либо все операции применяются, либо ни одна?",
+   "explain": "Это транзакция (transaction). Она обладает свойствами ACID: Atomicity, Consistency, Isolation, Durability.",
+   "accept": [
+    "транзакция",
+    "transaction"
+   ]
+  },
+  {
+   "id": "q06-c05",
+   "type": "truefalse",
+   "facts": [
+    "q06-f09"
+   ],
+   "level": 1,
+   "prompt": "Транзакция — логическая единица работы, в которой либо все операции применяются, либо ни одна.",
+   "explain": "Это определение транзакции из источника; гарантии транзакции описываются свойствами ACID.",
+   "answer": true
+  },
+  {
+   "id": "q06-c06",
+   "type": "cloze",
+   "facts": [
+    "q06-f10"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски: расшифровка ACID.",
+   "explain": "ACID расшифровывается как Atomicity, Consistency, Isolation, Durability. Остальные компоненты банка не входят в эту аббревиатуру.",
+   "text": "ACID расшифровывается как {0}, {1}, {2}, {3}.",
+   "blanks": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "bank": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability",
+    "Availability",
+    "Scalability",
+    "Integrity"
+   ]
+  },
+  {
+   "id": "q06-c07",
+   "type": "truefalse",
+   "facts": [
+    "q06-f11"
+   ],
+   "level": 1,
+   "prompt": "По умолчанию Connection в JDBC работает в режиме autocommit, поэтому каждый SQL фиксируется сразу.",
+   "explain": "В источнике указано, что по умолчанию Connection работает в autocommit и каждый SQL фиксируется сразу; для транзакции autocommit отключают.",
+   "answer": true
+  },
+  {
+   "id": "q06-c08",
+   "type": "choice4",
+   "facts": [
+    "q06-f12"
+   ],
+   "level": 1,
+   "prompt": "Какой набор методов JDBC относится к управлению транзакциями?",
+   "explain": "К управлению транзакциями в JDBC относятся setAutoCommit(false), commit(), rollback() и setSavepoint(). Остальные наборы относятся к созданию запросов и параметрам CallableStatement.",
+   "options": [
+    "setAutoCommit(false), commit(), rollback(), setSavepoint()",
+    "prepareStatement(), executeQuery(), executeUpdate(), setInt()",
+    "registerOutParameter(), getString(), execute(), setString()",
+    "createStatement(), execute(), close(), getConnection()"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q06-c09",
+   "type": "match",
+   "facts": [
+    "q06-f12",
+    "q06-f13",
+    "q06-f14",
+    "q06-f15",
+    "q06-f16"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте методы управления транзакциями JDBC с их назначением.",
+   "explain": "setAutoCommit(false) отключает autocommit для группы операций; commit() фиксирует транзакцию; rollback() откатывает её; setSavepoint() создаёт точку сохранения.",
+   "pairs": [
+    [
+     "setAutoCommit(false)",
+     "отключение autocommit для группы операций"
+    ],
+    [
+     "commit()",
+     "фиксация транзакции"
+    ],
+    [
+     "rollback()",
+     "откат транзакции"
+    ],
+    [
+     "setSavepoint()",
+     "создание точки сохранения"
+    ]
+   ]
+  },
+  {
+   "id": "q06-c10",
+   "type": "code_input",
+   "facts": [
+    "q06-f12",
+    "q06-f13"
+   ],
+   "level": 2,
+   "prompt": "Введите вызов метода Connection, отключающий autocommit перед началом транзакции.",
+   "explain": "Для группы операций autocommit отключают вызовом setAutoCommit(false), а затем фиксируют commit() или откатывают rollback().",
+   "language": "java",
+   "accept": [
+    "setAutoCommit(false)",
+    "connection.setAutoCommit(false)",
+    "conn.setAutoCommit(false)"
+   ]
+  },
+  {
+   "id": "q06-c11",
+   "type": "code_build",
+   "facts": [
+    "q06-f17"
+   ],
+   "level": 2,
+   "prompt": "Соберите из фрагментов пример управления транзакцией в JDBC из источника.",
+   "explain": "Сначала отключается autocommit, затем два UPDATE через PreparedStatement выполняются в одной транзакции; при успехе вызывается commit(), при SQLException — rollback(), а в finally autocommit включается обратно и соединение закрывается.",
+   "language": "java",
+   "answer": [
+    "Connection connection = DriverManager.getConnection(url, user, password);\ntry {\n    connection.setAutoCommit(false);\n\n",
+    "    try (PreparedStatement ps = connection.prepareStatement(\n            \"UPDATE accounts SET balance = balance - ? WHERE id = ?\")) {\n        ps.setBigDecimal(1, amount);\n        ps.setLong(2, fromId);\n        ps.executeUpdate();\n    }\n\n",
+    "    try (PreparedStatement ps = connection.prepareStatement(\n            \"UPDATE accounts SET balance = balance + ? WHERE id = ?\")) {\n        ps.setBigDecimal(1, amount);\n        ps.setLong(2, toId);\n        ps.executeUpdate();\n    }\n\n",
+    "    connection.commit();\n",
+    "} catch (SQLException e) {\n    connection.rollback();\n    throw e;\n",
+    "} finally {\n    connection.setAutoCommit(true);\n    connection.close();\n}"
+   ],
+   "extra": [
+    "    connection.rollback(sp); // откат только части транзакции\n",
+    "} catch (SQLException e) {\n    connection.commit();\n    throw e;\n",
+    "    Savepoint sp = connection.setSavepoint(\"beforeInsert\");\n"
+   ]
+  },
+  {
+   "id": "q06-c12",
+   "type": "code_cloze",
+   "facts": [
+    "q06-f18"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере использования точки сохранения из источника.",
+   "explain": "Точка сохранения создаётся как Savepoint sp = connection.setSavepoint(\"beforeInsert\"), а откат только части транзакции выполняется через connection.rollback(sp).",
+   "language": "java",
+   "code": "{0} sp = connection.setSavepoint(\"{1}\");\ntry {\n    // несколько операций\n} catch (SQLException e) {\n    connection.rollback({2}); // откат только части транзакции\n}",
+   "blanks": [
+    "Savepoint",
+    "beforeInsert",
+    "sp"
+   ],
+   "bank": [
+    "Savepoint",
+    "beforeInsert",
+    "sp",
+    "ResultSet",
+    "beforeUpdate",
+    "Statement"
+   ]
+  },
+  {
+   "id": "q06-c13",
+   "type": "input",
+   "facts": [
+    "q06-f11"
+   ],
+   "level": 2,
+   "prompt": "Какой режим Connection в JDBC включён по умолчанию и фиксирует каждый SQL сразу?",
+   "explain": "Это autocommit (автокоммит). Для выполнения группы операций одной транзакцией его отключают через setAutoCommit(false).",
+   "accept": [
+    "autocommit",
+    "автокоммит",
+    "auto commit"
+   ]
+  },
+  {
+   "id": "q06-c14",
+   "type": "order",
+   "facts": [
+    "q06-f19",
+    "q06-f20",
+    "q06-f21",
+    "q06-f22"
+   ],
+   "level": 2,
+   "prompt": "Расположите уровни изоляции JDBC в порядке, приведённом в источнике.",
+   "explain": "В источнике уровни перечислены так: READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE. Более высокий уровень даёт меньше аномалий, но больше блокировок.",
+   "items": [
+    "READ_UNCOMMITTED",
+    "READ_COMMITTED",
+    "REPEATABLE_READ",
+    "SERIALIZABLE"
+   ]
+  },
+  {
+   "id": "q06-c15",
+   "type": "cloze",
+   "facts": [
+    "q06-f23",
+    "q06-f24"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в правиле об уровнях изоляции.",
+   "explain": "Уровни изоляции устанавливаются setTransactionIsolation(). Более высокий уровень означает меньше аномалий, но больше блокировок.",
+   "text": "Уровни изоляции устанавливаются методом {0}. Более высокий уровень — меньше {1}, но больше {2}.",
+   "blanks": [
+    "setTransactionIsolation()",
+    "аномалий",
+    "блокировок"
+   ],
+   "bank": [
+    "setTransactionIsolation()",
+    "аномалий",
+    "блокировок",
+    "setAutoCommit()",
+    "транзакций",
+    "соединений"
+   ]
+  },
+  {
+   "id": "q06-c16",
+   "type": "match",
+   "facts": [
+    "q06-f25",
+    "q06-f26",
+    "q06-f27",
+    "q06-f28"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте понятия и требования из раздела о распределённых транзакциях и соединениях.",
+   "explain": "JTA + XA-ресурсы отвечают за распределённые транзакции в Java EE, JtaTransactionManager — за управление ими в Spring. Соединения берут из пула DataSource, а транзакция должна быть как можно короче.",
+   "pairs": [
+    [
+     "JTA + XA-ресурсы",
+     "распределённые транзакции в Java EE"
+    ],
+    [
+     "JtaTransactionManager",
+     "управление транзакциями в Spring"
+    ],
+    [
+     "DataSource",
+     "пул соединений вместо открытия на каждый запрос"
+    ],
+    [
+     "Длительность транзакции",
+     "как можно короче"
+    ]
+   ]
+  }
+ ]
+}

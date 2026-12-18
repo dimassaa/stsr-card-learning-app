@@ -1,0 +1,437 @@
+{
+  "q": 20,
+  "cards": [
+    {
+      "id": "q20-c01",
+      "type": "choice4",
+      "facts": [
+        "q20-f01"
+      ],
+      "level": 1,
+      "prompt": "Какая сторона JPA-связи является владельцем (owning side)?",
+      "explain": "Владелец определяет хранение связи в БД и содержит @JoinColumn (FK) или @JoinTable. Сторона с mappedBy — inverse side, она только читает связь.",
+      "options": [
+        "Сторона с @JoinColumn или @JoinTable",
+        "Сторона с атрибутом mappedBy",
+        "Сторона с коллекцией @OneToMany",
+        "Сторона с @OneToOne(mappedBy)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q20-c02",
+      "type": "input",
+      "facts": [
+        "q20-f01"
+      ],
+      "level": 2,
+      "prompt": "Как по-английски в JPA называется сторона связи, которая определяет хранение связи в БД и содержит @JoinColumn или @JoinTable?",
+      "explain": "Это owning side — владелец связи; сторона с mappedBy называется inverse side и не управляет внешним ключом.",
+      "accept": [
+        "owning side",
+        "owning"
+      ]
+    },
+    {
+      "id": "q20-c03",
+      "type": "cloze",
+      "facts": [
+        "q20-f02"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании inverse side связи JPA.",
+      "explain": "Inverse side задаётся mappedBy и не обновляет FK; изменения нужно синхронизировать в коде.",
+      "text": "Inverse side задаётся атрибутом {0} = \"имяПоляНаВладельце\": она только читает связь и {1} внешний ключ.",
+      "blanks": [
+        "mappedBy",
+        "не обновляет"
+      ],
+      "bank": [
+        "mappedBy",
+        "не обновляет",
+        "@JoinColumn",
+        "обновляет",
+        "@JoinTable",
+        "не читает"
+      ]
+    },
+    {
+      "id": "q20-c04",
+      "type": "choice4",
+      "facts": [
+        "q20-f02",
+        "q20-f07"
+      ],
+      "level": 1,
+      "prompt": "Что означает mappedBy = \"author\" в @OneToMany на стороне Author?",
+      "explain": "mappedBy ссылается на поле author в Book — там хранится FK, поэтому Author не владеет связью. Вариант про FK в Author.books противоречит источнику.",
+      "options": [
+        "Внешний ключ хранится в поле author сущности Book",
+        "Внешний ключ хранится в поле books сущности Author",
+        "Для связи создаётся отдельная промежуточная таблица",
+        "Сторона Author владеет внешним ключом и обновляет его"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q20-c05",
+      "type": "match",
+      "facts": [
+        "q20-f13",
+        "q20-f14",
+        "q20-f15",
+        "q20-f16"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте тип связи JPA с местом внешнего ключа и аннотациями согласно сводной таблице источника.",
+      "explain": "У @ManyToOne и @OneToMany FK в таблице «многие»; у @OneToOne — @JoinColumn + unique на владельце и mappedBy на обратной стороне; у @ManyToMany — промежуточная таблица с @JoinTable у владельца.",
+      "pairs": [
+        [
+          "@ManyToOne",
+          "FK в таблице «многие», @JoinColumn"
+        ],
+        [
+          "@OneToMany",
+          "FK в таблице «многие», mappedBy на «одной»"
+        ],
+        [
+          "@OneToOne",
+          "FK в одной из таблиц, @JoinColumn + unique, mappedBy на обратной"
+        ],
+        [
+          "@ManyToMany",
+          "FK в промежуточной таблице, @JoinTable у владельца, mappedBy у обратной"
+        ]
+      ],
+      "extra": [
+        "FK в таблице «одна», mappedBy на «многих»"
+      ]
+    },
+    {
+      "id": "q20-c06",
+      "type": "truefalse",
+      "facts": [
+        "q20-f03"
+      ],
+      "level": 1,
+      "prompt": "Двунаправленную связь достаточно обновить только на inverse-стороне: владелец синхронизируется автоматически.",
+      "explain": "Неверно: двунаправленная связь должна синхронизироваться в коде, а обновление только inverse-стороны не меняет FK.",
+      "answer": false
+    },
+    {
+      "id": "q20-c07",
+      "type": "cloze",
+      "facts": [
+        "q20-f03",
+        "q20-f18"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в правиле синхронизации двунаправленной связи.",
+      "explain": "Изменения добавляют в обе коллекции; иначе FK остаётся неизменным, потому что обновляет его только владелец.",
+      "text": "Двунаправленную связь нужно {0} в коде — добавлять элемент в обе коллекции; обновление только inverse-стороны оставляет FK {1}.",
+      "blanks": [
+        "синхронизировать",
+        "неизменным"
+      ],
+      "bank": [
+        "синхронизировать",
+        "неизменным",
+        "удалять",
+        "обновлённым",
+        "копировать",
+        "пустым"
+      ]
+    },
+    {
+      "id": "q20-c08",
+      "type": "code_build",
+      "facts": [
+        "q20-f04"
+      ],
+      "level": 2,
+      "prompt": "Соберите код сущности Book с владельцем связи @ManyToOne на автора.",
+      "explain": "Сначала идут @Entity и объявление класса с @Id, затем @ManyToOne с FetchType.LAZY, @JoinColumn для FK author_id и поле Author.",
+      "language": "java",
+      "answer": [
+        "@Entity\n",
+        "class Book {\n",
+        "    @Id private Long id;\n\n",
+        "    @ManyToOne(fetch = FetchType.LAZY)\n",
+        "    @JoinColumn(name = \"author_id\", nullable = false)\n",
+        "    private Author author;\n",
+        "}"
+      ],
+      "extra": [
+        "    @OneToMany(mappedBy = \"author\")\n",
+        "    @JoinColumn(name = \"book_id\", unique = true)\n"
+      ]
+    },
+    {
+      "id": "q20-c09",
+      "type": "code_cloze",
+      "facts": [
+        "q20-f04",
+        "q20-f05"
+      ],
+      "level": 2,
+      "prompt": "Восстановите пример маппинга владельца связи со стороны «многие» для сущности Book из источника.",
+      "explain": "Связь на стороне «многие» задаётся @ManyToOne с FetchType.LAZY, а @JoinColumn(name = \"author_id\", nullable = false) создаёт FK author_id в таблице book.",
+      "language": "java",
+      "code": "@Entity\nclass Book {\n    @Id private Long id;\n\n    {0}(fetch = {1})\n    @JoinColumn(name = \"author_id\", nullable = false)\n    private Author author;\n}",
+      "blanks": [
+        "@ManyToOne",
+        "FetchType.LAZY"
+      ],
+      "bank": [
+        "@ManyToOne",
+        "@OneToMany",
+        "@OneToOne",
+        "@ManyToMany",
+        "FetchType.LAZY",
+        "FetchType.EAGER",
+        "CascadeType.ALL"
+      ]
+    },
+    {
+      "id": "q20-c10",
+      "type": "truefalse",
+      "facts": [
+        "q20-f05"
+      ],
+      "level": 1,
+      "prompt": "Маппинг @ManyToOne в сущности Book с @JoinColumn(name = \"author_id\") создаёт в таблице book внешний ключ author_id.",
+      "explain": "Верно: владелец @ManyToOne содержит @JoinColumn, поэтому в таблице book появляется колонка author_id — внешний ключ.",
+      "answer": true
+    },
+    {
+      "id": "q20-c11",
+      "type": "code_build",
+      "facts": [
+        "q20-f06"
+      ],
+      "level": 2,
+      "prompt": "Соберите код обратной стороны @OneToMany в сущности Author с mappedBy и каскадом ALL.",
+      "explain": "Аннотация @OneToMany указывает mappedBy = \"author\" (FK в Book.author) и cascade = CascadeType.ALL с orphanRemoval = true, а коллекция инициализируется ArrayList.",
+      "language": "java",
+      "answer": [
+        "@Entity\n",
+        "class Author {\n",
+        "    @Id private Long id;\n\n",
+        "    @OneToMany(mappedBy = \"author\", cascade = CascadeType.ALL, orphanRemoval = true)\n",
+        "    private List<Book> books = new ArrayList<>();\n",
+        "}"
+      ],
+      "extra": [
+        "@Entity\nclass Book {\n",
+        "    @ManyToOne(fetch = FetchType.LAZY)\n"
+      ]
+    },
+    {
+      "id": "q20-c12",
+      "type": "cloze",
+      "facts": [
+        "q20-f07"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании @OneToMany(mappedBy = \"author\").",
+      "explain": "mappedBy указывает на поле-владелец Book.author; сторона Author — обратная и не владеет FK.",
+      "text": "В @OneToMany(mappedBy = \"author\") внешний ключ хранится в поле {0}, а сторона {1} не владеет связью.",
+      "blanks": [
+        "Book.author",
+        "Author"
+      ],
+      "bank": [
+        "Book.author",
+        "Author",
+        "Book.books",
+        "Book",
+        "Author.books"
+      ]
+    },
+    {
+      "id": "q20-c13",
+      "type": "cloze",
+      "facts": [
+        "q20-f08"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании поведения Hibernate для @OneToMany без mappedBy.",
+      "explain": "Без mappedBy связь остаётся односторонней, и Hibernate создаёт для неё третью таблицу.",
+      "text": "Без mappedBy Hibernate создаст {0} таблицу для {1} @OneToMany.",
+      "blanks": [
+        "третью",
+        "односторонней"
+      ],
+      "bank": [
+        "третью",
+        "односторонней",
+        "четвёртую",
+        "двунаправленной",
+        "вторую",
+        "обратной"
+      ]
+    },
+    {
+      "id": "q20-c14",
+      "type": "code_build",
+      "facts": [
+        "q20-f09"
+      ],
+      "level": 2,
+      "prompt": "Соберите код двунаправленной связи @OneToOne: владелец Author и обратная сторона Book.",
+      "explain": "У Author @OneToOne с @JoinColumn(name = \"book_id\", unique = true) и комментарием «владелец»; у Book обратная сторона с @OneToOne(mappedBy = \"book\").",
+      "language": "java",
+      "answer": [
+        "@Entity\nclass Author {\n    @Id private Long id;\n\n",
+        "    @OneToOne\n    @JoinColumn(name = \"book_id\", unique = true)\n    private Book book; // владелец\n}\n",
+        "\n@Entity\nclass Book {\n    @Id private Long id;\n\n",
+        "    @OneToOne(mappedBy = \"book\")\n    private Author author; // обратная сторона\n}"
+      ],
+      "extra": [
+        "    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"author_id\", nullable = false)\n",
+        "    @OneToMany(mappedBy = \"author\")\n    private List<Book> books;\n"
+      ]
+    },
+    {
+      "id": "q20-c15",
+      "type": "choice4",
+      "facts": [
+        "q20-f10"
+      ],
+      "level": 1,
+      "prompt": "Какой внешний ключ и где создаётся в примере @OneToOne, где Author содержит @JoinColumn(name = \"book_id\", unique = true)?",
+      "explain": "FK book_id находится в таблице author и получает уникальный индекс из-за unique = true; обратная сторона Book указывает mappedBy = \"book\".",
+      "options": [
+        "book_id в таблице author с уникальным индексом",
+        "author_id в таблице book с уникальным индексом",
+        "book_id в промежуточной таблице author_book",
+        "author_id в таблице author без уникального индекса"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q20-c16",
+      "type": "cloze",
+      "facts": [
+        "q20-f09",
+        "q20-f10"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании маппинга @OneToOne из примера.",
+      "explain": "Владелец Author задаёт @JoinColumn(name = \"book_id\", unique = true): колонка book_id в таблице author уникальна.",
+      "text": "В примере @OneToOne у владельца Author аннотация @JoinColumn(name = \"{0}\", {1} = true) задаёт FK в таблице author с уникальным индексом.",
+      "blanks": [
+        "book_id",
+        "unique"
+      ],
+      "bank": [
+        "book_id",
+        "unique",
+        "author_id",
+        "nullable",
+        "insertable",
+        "updatable"
+      ]
+    },
+    {
+      "id": "q20-c17",
+      "type": "code_build",
+      "facts": [
+        "q20-f11"
+      ],
+      "level": 2,
+      "prompt": "Соберите код @ManyToMany с промежуточной таблицей author_book: владелец Author и обратная сторона Book.",
+      "explain": "Author — владелец с @ManyToMany и @JoinTable(name = \"author_book\", joinColumns = ..., inverseJoinColumns = ...), а Book — обратная сторона с mappedBy = \"books\".",
+      "language": "java",
+      "answer": [
+        "@Entity\nclass Author {\n    @Id private Long id;\n\n",
+        "    @ManyToMany\n    @JoinTable(\n        name = \"author_book\",\n        joinColumns = @JoinColumn(name = \"author_id\"),\n",
+        "        inverseJoinColumns = @JoinColumn(name = \"book_id\")\n    )\n    private Set<Book> books = new HashSet<>(); // владелец\n}\n\n@Entity\n",
+        "class Book {\n    @Id private Long id;\n\n    @ManyToMany(mappedBy = \"books\")\n    private Set<Author> authors = new HashSet<>(); // обратная сторона\n}"
+      ],
+      "extra": [
+        "    @OneToMany(mappedBy = \"author\")\n    private List<Book> books = new ArrayList<>();\n",
+        "    @OneToOne\n    @JoinColumn(name = \"book_id\", unique = true)\n    private Book book;\n"
+      ]
+    },
+    {
+      "id": "q20-c18",
+      "type": "choice4",
+      "facts": [
+        "q20-f12"
+      ],
+      "level": 1,
+      "prompt": "Что содержит промежуточная таблица author_book для @ManyToMany и кто её владелец в примере?",
+      "explain": "Промежуточная таблица author_book(author_id, book_id) имеет составной PK/FK; владелец — Author, а Book только читает связь через mappedBy = \"books\".",
+      "options": [
+        "Составной PK/FK из author_id и book_id; владелец — Author",
+        "Составной PK/FK из author_id и book_id; владелец — Book",
+        "Только колонку author_id; владелец — Book",
+        "Только колонку book_id; владелец — Author"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q20-c19",
+      "type": "input",
+      "facts": [
+        "q20-f12"
+      ],
+      "level": 2,
+      "prompt": "Как называется промежуточная таблица для @ManyToMany в примере источника?",
+      "explain": "В примере @JoinTable задаёт name = \"author_book\" с колонками author_id и book_id.",
+      "accept": [
+        "author_book"
+      ]
+    },
+    {
+      "id": "q20-c20",
+      "type": "multi",
+      "facts": [
+        "q20-f17",
+        "q20-f18",
+        "q20-f19",
+        "q20-f20"
+      ],
+      "level": 2,
+      "prompt": "Выберите все типичные ошибки при маппинге связей JPA, перечисленные в источнике.",
+      "explain": "Источник перечисляет четыре ошибки: забыть mappedBy, обновлять только inverse-сторону, CascadeType.REMOVE на @ManyToMany и EAGER на коллекциях. @JoinColumn у владельца и синхронизация обеих сторон — правильные приёмы.",
+      "options": [
+        "Забыть mappedBy — появится лишняя таблица или колонка",
+        "Обновлять только inverse-сторону — FK не меняется",
+        "Поставить CascadeType.REMOVE на @ManyToMany — удаление связанных сущностей",
+        "Использовать EAGER на коллекциях — N+1 и декартово произведение",
+        "Указать @JoinColumn на стороне-владельце @ManyToOne",
+        "Синхронизировать обе стороны двунаправленной связи"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+  {
+    "id": "q20-c21",
+    "type": "choice8",
+    "facts": [
+      "q20-f11",
+      "q20-f16"
+    ],
+    "level": 1,
+    "prompt": "Какая аннотация задаёт имя промежуточной таблицы для связи `@ManyToMany`?",
+    "options": [
+      "`@JoinColumn`",
+      "`@JoinTable`",
+      "`@OneToMany`",
+      "`@ManyToMany`",
+      "`@OneToOne`",
+      "`@ManyToOne`",
+      "`@Entity`",
+      "`@Id`"
+    ],
+    "answer": 1,
+    "explain": "Промежуточная таблица для `@ManyToMany` задаётся аннотацией `@JoinTable` (её атрибут `name`) на владельце связи (`joinColumns` и `inverseJoinColumns`). `@JoinColumn` задаёт внешний ключ в таблице владельца для `@ManyToOne`/`@OneToOne`, а остальные аннотации описывают вид связи или сущность/ключ."
+  }
+  ]
+}

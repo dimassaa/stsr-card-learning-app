@@ -1,0 +1,344 @@
+{
+  "q": 25,
+  "cards": [
+    {
+      "id": "q25-c01",
+      "type": "input",
+      "facts": [
+        "q25-f01"
+      ],
+      "level": 2,
+      "prompt": "Назовите протокол, по которому взаимодействуют компоненты web-приложения.",
+      "explain": "По определению web-приложения его компоненты взаимодействуют по протоколу HTTP: клиент отправляет запрос, сервер возвращает ответ.",
+      "accept": [
+        "HTTP"
+      ]
+    },
+    {
+      "id": "q25-c02",
+      "type": "sort",
+      "facts": [
+        "q25-f02",
+        "q25-f03"
+      ],
+      "level": 2,
+      "prompt": "Распределите ресурсы web-приложения на статические и динамические.",
+      "explain": "Статические ресурсы — HTML, CSS, JS, изображения; динамические — сервлеты, JSP, контроллеры.",
+      "groups": [
+        "Статические ресурсы",
+        "Динамические ресурсы"
+      ],
+      "items": [
+        [
+          "HTML",
+          0
+        ],
+        [
+          "CSS",
+          0
+        ],
+        [
+          "JS",
+          0
+        ],
+        [
+          "изображения",
+          0
+        ],
+        [
+          "сервлеты",
+          1
+        ],
+        [
+          "JSP",
+          1
+        ],
+        [
+          "контроллеры",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q25-c03",
+      "type": "multi",
+      "facts": [
+        "q25-f04",
+        "q25-f05",
+        "q25-f06"
+      ],
+      "level": 2,
+      "prompt": "Что входит в состав web-приложения?",
+      "explain": "В состав входят конфигурация и ServletContext, сессии/cookies/фильтры/слушатели, а также БД и внешние сервисы. Утверждения про только статические страницы и установку клиентского ПО противоречат материалу.",
+      "options": [
+        "только статические HTML-страницы",
+        "конфигурация (`web.xml`, аннотации)",
+        "клиентское приложение, устанавливаемое на ПК",
+        "контекст приложения (`ServletContext`)",
+        "сессии, cookies, фильтры, слушатели",
+        "БД и внешние сервисы"
+      ],
+      "answer": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "q25-c04",
+      "type": "cloze",
+      "facts": [
+        "q25-f07"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании назначения web-приложения.",
+      "explain": "Web-приложение даёт доступ к бизнес-функциям через браузер/API без установки клиентского ПО и обеспечивает централизованное обновление и управление.",
+      "text": "Web-приложение предоставляет доступ к {0} через браузер/API без установки {1} и обеспечивает централизованное {2} и управление.",
+      "blanks": [
+        "бизнес-функциям",
+        "клиентского ПО",
+        "обновление"
+      ],
+      "bank": [
+        "бизнес-функциям",
+        "клиентского ПО",
+        "обновление",
+        "базе данных",
+        "серверного ПО",
+        "хранение",
+        "тестирование"
+      ]
+    },
+    {
+      "id": "q25-c05",
+      "type": "choice4",
+      "facts": [
+        "q25-f08"
+      ],
+      "level": 1,
+      "prompt": "Что такое сервлет?",
+      "explain": "Сервлет — Java-класс, реализующий jakarta.servlet.Servlet (обычно наследует HttpServlet), принимающий HttpServletRequest и формирующий HttpServletResponse. XML-дескриптор web.xml служит для регистрации сервлета, а не является им.",
+      "options": [
+        "XML-дескриптор развёртывания, сопоставляющий URL с классами приложения",
+        "Java-класс, реализующий `Servlet` и формирующий `HttpServletResponse`",
+        "статический HTML-ресурс, который контейнер возвращает браузеру по запросу",
+        "фильтр, который перехватывает HTTP-запросы и изменяет заголовки ответа"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "q25-c06",
+      "type": "input",
+      "facts": [
+        "q25-f08"
+      ],
+      "level": 2,
+      "prompt": "От какого класса обычно наследуется сервлет?",
+      "explain": "По определению сервлет обычно наследует HttpServlet и принимает HttpServletRequest, формируя HttpServletResponse.",
+      "accept": [
+        "HttpServlet",
+        "jakarta.servlet.http.HttpServlet",
+        "javax.servlet.http.HttpServlet"
+      ]
+    },
+    {
+      "id": "q25-c07",
+      "type": "cloze",
+      "facts": [
+        "q25-f09"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании пакетов сервлетов.",
+      "explain": "В Java EE 8 и ниже используется javax.servlet.*, в Jakarta EE 9+ — jakarta.servlet.*, а синтаксис аннотаций и классов одинаков.",
+      "text": "В Java EE 8 и ниже используется пакет {0}; в Jakarta EE 9+ — {1}; синтаксис аннотаций и классов {2}.",
+      "blanks": [
+        "javax.servlet.*",
+        "jakarta.servlet.*",
+        "одинаков"
+      ],
+      "bank": [
+        "javax.servlet.*",
+        "jakarta.servlet.*",
+        "одинаков",
+        "javax.servlet.Servlet",
+        "jakarta.servlet.Servlet",
+        "различается"
+      ]
+    },
+    {
+      "id": "q25-c08",
+      "type": "code_build",
+      "facts": [
+        "q25-f10"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример сервлета HelloServlet из фрагментов в порядке, как в примере источника.",
+      "explain": "Сначала идёт аннотация @WebServlet и объявление класса, затем методы init(), doGet(), doPost() и destroy(); лишние фрагменты методов не входят в пример источника.",
+      "answer": [
+        "@WebServlet(\"/hello\")\npublic class HelloServlet extends HttpServlet {\n",
+        "    @Override\n    public void init() throws ServletException {\n        // инициализация\n    }\n\n",
+        "    @Override\n    protected void doGet(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        resp.setContentType(\"text/html; charset=UTF-8\");\n        resp.getWriter().write(\"<h1>Hello, \" + req.getParameter(\"name\") + \"</h1>\");\n    }\n\n",
+        "    @Override\n    protected void doPost(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        // обработка формы\n    }\n\n",
+        "    @Override\n    public void destroy() {\n        // освобождение ресурсов\n    }\n}"
+      ],
+      "extra": [
+        "    @Override\n    protected void doDelete(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        // удаление\n    }\n\n",
+        "    @Override\n    public void start() {\n        // запуск\n    }\n\n"
+      ]
+    },
+    {
+      "id": "q25-c09",
+      "type": "code_cloze",
+      "facts": [
+        "q25-f10",
+        "q25-f15",
+        "q25-f16",
+        "q25-f17"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "В примере сервлета для GET-запроса заполните пропуски в коде.",
+      "explain": "Метод init() выполняет инициализацию один раз, doGet() обрабатывает GET-запрос, destroy() освобождает ресурсы перед удалением сервлета; doPost в этом фрагменте не нужен.",
+      "code": "@WebServlet(\"/hello\")\npublic class HelloServlet extends HttpServlet {\n    @Override\n    public void {0}() throws ServletException {\n        // инициализация\n    }\n\n    @Override\n    protected void {1}(HttpServletRequest req, HttpServletResponse resp)\n            throws IOException {\n        resp.setContentType(\"text/html; charset=UTF-8\");\n        resp.getWriter().write(\"<h1>Hello, \" + req.getParameter(\"name\") + \"</h1>\");\n    }\n\n    @Override\n    public void {2}() {\n        // освобождение ресурсов\n    }\n}",
+      "blanks": [
+        "init",
+        "doGet",
+        "destroy"
+      ],
+      "bank": [
+        "init",
+        "doGet",
+        "destroy",
+        "doPost",
+        "service",
+        "doPut",
+        "start"
+      ]
+    },
+    {
+      "id": "q25-c10",
+      "type": "code_build",
+      "facts": [
+        "q25-f12"
+      ],
+      "level": 2,
+      "language": "xml",
+      "prompt": "Соберите фрагмент web.xml, регистрирующий сервлет hello, в порядке, как в примере источника.",
+      "explain": "Сначала описывается сервлет hello с классом by.bsuir.HelloServlet, затем servlet-mapping сопоставляет ему URL /hello; лишние имена и шаблоны не подходят.",
+      "answer": [
+        "<servlet>\n  <servlet-name>hello</servlet-name>\n  <servlet-class>by.bsuir.HelloServlet</servlet-class>\n</servlet>\n",
+        "<servlet-mapping>\n  <servlet-name>hello</servlet-name>\n",
+        "  <url-pattern>/hello</url-pattern>\n</servlet-mapping>"
+      ],
+      "extra": [
+        "<servlet>\n  <servlet-name>auth</servlet-name>\n  <servlet-class>by.bsuir.AuthServlet</servlet-class>\n</servlet>\n",
+        "<servlet-mapping>\n  <servlet-name>hello</servlet-name>\n  <url-pattern>/*</url-pattern>\n</servlet-mapping>"
+      ]
+    },
+    {
+      "id": "q25-c11",
+      "type": "code_input",
+      "facts": [
+        "q25-f11"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Какой аннотацией (имя без параметров и круглых скобок) регистрируется сервлет в Servlet 3.0+?",
+      "explain": "Регистрация сервлета выполняется аннотацией @WebServlet; в примере источника она указана как @WebServlet(urlPatterns = \"/hello\").",
+      "accept": [
+        "@WebServlet"
+      ]
+    },
+    {
+      "id": "q25-c12",
+      "type": "input",
+      "facts": [
+        "q25-f13"
+      ],
+      "level": 2,
+      "prompt": "Из каких двух частей складывается URL доступа к сервлету (запишите через «+»)?",
+      "explain": "По источнику URL складывается из контекста приложения + mapping, например http://host:8080/app/hello.",
+      "accept": [
+        "контекст приложения + mapping",
+        "контекст приложения + маппинг",
+        "контекст + mapping",
+        "контекст + маппинг"
+      ]
+    },
+    {
+      "id": "q25-c13",
+      "type": "order",
+      "facts": [
+        "q25-f14",
+        "q25-f15",
+        "q25-f16",
+        "q25-f17",
+        "q25-f18"
+      ],
+      "level": 2,
+      "prompt": "Расставьте этапы жизненного цикла сервлета в правильном порядке.",
+      "explain": "Порядок: загрузка класса и создание экземпляра, init(ServletConfig) один раз, service(request, response) на каждый запрос, destroy() перед удалением и затем сборка мусора.",
+      "items": [
+        "Загрузка класса и создание экземпляра контейнером",
+        "`init(ServletConfig)` — один раз после создания",
+        "`service(request, response)` — на каждый запрос",
+        "`destroy()` — перед удалением сервлета",
+        "Сборка мусора после `destroy()`"
+      ]
+    },
+    {
+      "id": "q25-c14",
+      "type": "choice4",
+      "facts": [
+        "q25-f16"
+      ],
+      "level": 1,
+      "prompt": "Какой метод `HttpServlet` определяет HTTP-метод запроса и вызывает `doGet`, `doPost`, `doPut`, `doDelete`?",
+      "explain": "Это базовый service(): он вызывается на каждый запрос и диспетчеризует по HTTP-методу. init() выполняет инициализацию, destroy() — освобождение ресурсов, а doDelete — один из обработчиков, которые вызывает service().",
+      "options": [
+        "init",
+        "service",
+        "doDelete",
+        "destroy"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "q25-c15",
+      "type": "truefalse",
+      "facts": [
+        "q25-f19"
+      ],
+      "level": 1,
+      "prompt": "Сервлет по умолчанию потокобезопасен, потому что контейнер создаёт отдельный экземпляр на каждый запрос.",
+      "explain": "Неверно: контейнер обычно использует один экземпляр в нескольких потоках, поэтому сервлет не потокобезопасен по умолчанию.",
+      "answer": false
+    },
+    {
+      "id": "q25-c16",
+      "type": "multi",
+      "facts": [
+        "q25-f19",
+        "q25-f20"
+      ],
+      "level": 2,
+      "prompt": "Какие меры рекомендованы для работы с состоянием запроса в сервлете?",
+      "explain": "Состояние запроса не хранят в полях сервлета; используют локальные переменные, атрибуты request/session и синхронизацию, помня, что сервлет не потокобезопасен по умолчанию.",
+      "options": [
+        "хранить состояние запроса в полях сервлета",
+        "использовать локальные переменные",
+        "считать сервлет потокобезопасным по умолчанию",
+        "хранить данные в атрибутах `request`/`session`",
+        "создавать отдельный экземпляр сервлета на каждый поток",
+        "использовать синхронизацию"
+      ],
+      "answer": [
+        1,
+        3,
+        5
+      ]
+    }
+  ]
+}

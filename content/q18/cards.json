@@ -1,0 +1,368 @@
+{
+  "q": 18,
+  "cards": [
+    {
+      "id": "q18-c01",
+      "type": "sort",
+      "facts": [
+        "q18-f01",
+        "q18-f02",
+        "q18-f03",
+        "q18-f04"
+      ],
+      "level": 2,
+      "prompt": "Распределите признаки и переходы по состояниям сущности JPA.",
+      "explain": "Transient создаётся через `new`, `persist()` переводит его в Managed; из Managed сущность уходит в Removed (`remove()`) или Detached (`detach()`/`clear()`/закрытие EM); Detached возвращается в Managed через `merge()`; Removed удаляется при `flush()`/commit.",
+      "groups": [
+        "Transient / New",
+        "Managed / Persistent",
+        "Detached",
+        "Removed"
+      ],
+      "items": [
+        [
+          "объект создан `new`, не связан с БД",
+          0
+        ],
+        [
+          "`persist()` → managed",
+          0
+        ],
+        [
+          "находится в persistence context, изменения отслеживаются",
+          1
+        ],
+        [
+          "`remove()` → removed; `detach()`/`clear()`/закрытие EM → detached",
+          1
+        ],
+        [
+          "есть ID, но не управляется контекстом",
+          2
+        ],
+        [
+          "`merge()` → managed",
+          2
+        ],
+        [
+          "помечен на удаление",
+          3
+        ],
+        [
+          "`flush()`/commit → удалён из БД",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "q18-c02",
+      "type": "choice4",
+      "facts": [
+        "q18-f05"
+      ],
+      "level": 1,
+      "prompt": "Что такое dirty checking в Hibernate?",
+      "explain": "Dirty checking сравнивает состояние managed-объекта со снимком и при `flush()`/commit генерирует `UPDATE`; синхронизация контекста с БД без commit — это flush, а не dirty checking.",
+      "options": [
+        "Сравнение managed-объекта со снимком и `UPDATE` при flush/commit",
+        "Проверка прав доступа пользователя перед записью сущности в таблицу",
+        "Сравнение detached-объекта с БД перед его слиянием через `merge`",
+        "Синхронизация persistence context с БД, которая не является commit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q18-c03",
+      "type": "cloze",
+      "facts": [
+        "q18-f05"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски: опишите механизм dirty checking.",
+      "explain": "Hibernate отслеживает именно managed-объекты: сравнивает их состояние со снимком и при `flush()`/commit генерирует `UPDATE`; detached-объект уже не управляется контекстом.",
+      "text": "Dirty checking: Hibernate сравнивает состояние {0}-объекта со снимком и при `flush()`/commit генерирует `{1}`.",
+      "blanks": [
+        "managed",
+        "UPDATE"
+      ],
+      "bank": [
+        "managed",
+        "UPDATE",
+        "detached",
+        "INSERT",
+        "DELETE",
+        "removed"
+      ]
+    },
+    {
+      "id": "q18-c04",
+      "type": "multi",
+      "facts": [
+        "q18-f06",
+        "q18-f13",
+        "q18-f14"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о flush и блокировках.",
+      "explain": "Flush лишь синхронизирует контекст с БД (не commit); оптимистическая блокировка проверяет `@Version`, пессимистическая блокирует строку через `LockModeType.PESSIMISTIC_WRITE`.",
+      "options": [
+        "Flush синхронизирует контекст с БД, но не является commit.",
+        "Оптимистическая блокировка (`@Version`) проверяет версию при обновлении.",
+        "Пессимистическая блокировка (`LockModeType.PESSIMISTIC_WRITE`) блокирует строку.",
+        "Flush автоматически завершает транзакцию и фиксирует изменения в БД.",
+        "Оптимистическая блокировка основана на `LockModeType.PESSIMISTIC_WRITE` и блокирует строку.",
+        "Пессимистическая блокировка использует поле `@Version` для проверки версии."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q18-c05",
+      "type": "input",
+      "facts": [
+        "q18-f08"
+      ],
+      "level": 2,
+      "prompt": "Как называется набор свойств транзакции, включающий Atomicity, Consistency, Isolation, Durability?",
+      "explain": "В источнике ACID перечислен как набор из четырёх свойств транзакции: Atomicity, Consistency, Isolation, Durability.",
+      "accept": [
+        "ACID"
+      ]
+    },
+    {
+      "id": "q18-c06",
+      "type": "code_build",
+      "facts": [
+        "q18-f07"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример переходов состояний сущности через `EntityManager` из фрагментов в правильном порядке.",
+      "explain": "Новый объект transient, `persist` делает его managed, изменение зарплаты помечается dirty checking, `detach` переводит в detached, `merge` снова в managed, а `remove` — в removed.",
+      "answer": [
+        "Developer d = new Developer();          // transient\n",
+        "em.persist(d);                          // managed\n",
+        "d.setSalary(3000);                      // dirty, UPDATE при flush\n",
+        "em.detach(d);                           // detached\n",
+        "Developer merged = em.merge(d);         // снова managed\n",
+        "em.remove(merged);                      // removed"
+      ],
+      "extra": [
+        "em.refresh(d);                          // detached\n",
+        "em.flush();                             // removed\n",
+        "em.getTransaction().begin();            // managed\n"
+      ]
+    },
+    {
+      "id": "q18-c07",
+      "type": "code_cloze",
+      "facts": [
+        "q18-f09"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуски в примере программного управления транзакцией.",
+      "explain": "`em.getTransaction()` создаёт `EntityTransaction`, `begin()` начинает транзакцию, `commit()` фиксирует её при успехе, а `rollback()` откатывает при `RuntimeException`, если транзакция активна.",
+      "code": "EntityTransaction tx = em.{0}();\ntry {\n    tx.{1}();\n    em.persist(d);\n    tx.{2}();\n} catch (RuntimeException e) {\n    if (tx.isActive()) tx.{3}();\n    throw e;\n}",
+      "blanks": [
+        "getTransaction",
+        "begin",
+        "commit",
+        "rollback"
+      ],
+      "bank": [
+        "getTransaction",
+        "begin",
+        "commit",
+        "rollback",
+        "persist",
+        "detach",
+        "close",
+        "flush"
+      ]
+    },
+    {
+      "id": "q18-c08",
+      "type": "code_build",
+      "facts": [
+        "q18-f10",
+        "q18-f11"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример декларативной транзакции Spring из фрагментов в правильном порядке.",
+      "explain": "`@Service` и `@Transactional` на public-методе задают декларативную транзакцию Spring: аннотация работает через прокси, при успехе выполняется commit, при `RuntimeException` — rollback.",
+      "answer": [
+        "@Service\n",
+        "public class DeveloperService {\n",
+        "    @Transactional\n",
+        "    public void hire(Developer d) {\n",
+        "        repository.save(d);\n",
+        "        // commit при успехе, rollback при RuntimeException\n",
+        "    }\n}"
+      ],
+      "extra": [
+        "@Repository\n",
+        "    @Transactional(readOnly = true)\n",
+        "    public void fire(Developer d) {\n"
+      ]
+    },
+    {
+      "id": "q18-c09",
+      "type": "truefalse",
+      "facts": [
+        "q18-f11"
+      ],
+      "level": 1,
+      "prompt": "`@Transactional` работает через прокси; вызов метода изнутри того же класса не перехватывается.",
+      "explain": "Прокси Spring перехватывает внешние вызовы public-методов; внутренний вызов того же класса идёт мимо прокси и не открывает транзакцию.",
+      "answer": true
+    },
+    {
+      "id": "q18-c10",
+      "type": "multi",
+      "facts": [
+        "q18-f11",
+        "q18-f12"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о `@Transactional` в Spring.",
+      "explain": "Прокси перехватывает внешние вызовы public-методов, поэтому внутренний вызов не срабатывает; настройки включают `readOnly`, `propagation`, `isolation`, `rollbackFor`, `timeout`, а декларативно commit выполняется при успехе и rollback — при `RuntimeException`.",
+      "options": [
+        "`@Transactional` работает через прокси и действует на public-методах.",
+        "Вызов `@Transactional`-метода изнутри того же класса не перехватывается.",
+        "Настройки `@Transactional` включают `readOnly`, `propagation`, `isolation`, `rollbackFor`, `timeout`.",
+        "`@Transactional` перехватывает приватные методы и вызовы изнутри того же класса.",
+        "Настройки `@Transactional` ограничены только `timeout` и `readOnly`.",
+        "Для декларативной транзакции нужно вручную вызывать `tx.commit()` внутри метода."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q18-c11",
+      "type": "choice4",
+      "facts": [
+        "q18-f15"
+      ],
+      "level": 1,
+      "prompt": "Что такое POJO по определению из источника?",
+      "explain": "POJO — обычный Java-класс без наследования от фреймворковых классов: приватные поля, геттеры/сеттеры, конструктор по умолчанию и без бизнес-логики; интерфейс с жизненным циклом — это `EntityManager`, а не POJO.",
+      "options": [
+        "Обычный Java-класс без наследования от фреймворковых классов с приватными полями",
+        "Java-класс, обязательно наследующий базовый класс ORM-фреймворка и реализующий его методы",
+        "Интерфейс JPA для управления жизненным циклом и состоянием объекта в persistence context",
+        "Класс с публичными полями, без конструктора по умолчанию и с бизнес-логикой внутри"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q18-c12",
+      "type": "cloze",
+      "facts": [
+        "q18-f15"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски: определение POJO.",
+      "explain": "В определении из источника указаны именно фреймворковые классы и геттеры/сеттеры; публичные поля прямо противоречат требованию приватных полей, а абстрактные классы, JDBC-драйверы и сериализация в определении не названы.",
+      "text": "POJO — обычный Java-класс без наследования от {0}: приватные поля, {1}, конструктор по умолчанию, без бизнес-логики.",
+      "blanks": [
+        "фреймворковых классов",
+        "геттеры/сеттеры"
+      ],
+      "bank": [
+        "фреймворковых классов",
+        "геттеры/сеттеры",
+        "абстрактных классов",
+        "JDBC-драйверов",
+        "публичные поля",
+        "сериализация"
+      ]
+    },
+    {
+      "id": "q18-c13",
+      "type": "multi",
+      "facts": [
+        "q18-f16",
+        "q18-f17",
+        "q18-f18",
+        "q18-f19"
+      ],
+      "level": 2,
+      "prompt": "Какие требования к Entity-классу перечислены в разделе «POJO → Entity»?",
+      "explain": "Entity требует `@Entity`, не final-класс, конструктор без аргументов (public/protected), приватные не-final поля и `@Id`; final-класс и публичные final-поля мешают проксированию и работе ORM.",
+      "options": [
+        "Аннотация `@Entity`, класс не `final` (для проксирования).",
+        "Публичный/защищённый конструктор без аргументов.",
+        "Поля приватные, не `final`.",
+        "`@Id` — первичный ключ.",
+        "Класс должен быть `final`, чтобы проксирование Hibernate работало.",
+        "Поля должны быть `public final` для прямого доступа Hibernate."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q18-c14",
+      "type": "multi",
+      "facts": [
+        "q18-f20",
+        "q18-f21",
+        "q18-f22"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные требования к Entity из источника.",
+      "explain": "`@Table`/`@Column` указывают при необходимости, `equals`/`hashCode` делают корректными по бизнес-ключу или ID, а `Serializable` желательно для detached/передачи; обязательным он не назван.",
+      "options": [
+        "`@Table`, `@Column` — при необходимости.",
+        "Корректные `equals`/`hashCode` (по бизнес-ключу или ID).",
+        "Желательно `implements Serializable` (для detached/передачи).",
+        "`Serializable` обязательно для всех managed-сущностей.",
+        "`equals`/`hashCode` не нужны, если сущность управляется persistence context.",
+        "`@Table` и `@Column` обязательны всегда, даже при совпадении имён."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q18-c15",
+      "type": "code_cloze",
+      "facts": [
+        "q18-f23"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуски в примере Entity-класса с автоинкрементной колонкой.",
+      "explain": "`@Entity` уже помечает класс как сущность, `@Table(name = \"developers\")` задаёт имя таблицы, `GenerationType.IDENTITY` выбирает автоинкрементную колонку, а `nullable = false` запрещает NULL в столбце `first_name`.",
+      "code": "@Entity\n{0}\npublic class Developer {\n    @Id\n    @GeneratedValue(strategy = GenerationType.{1})\n    private Long id;\n\n    @Column(name = \"first_name\", {2} = false, length = 50)\n    private String firstName;\n\n    private String specialty;\n    private int salary;\n\n    public Developer() {}\n    // геттеры/сеттеры\n}",
+      "blanks": [
+        "@Table(name = \"developers\")",
+        "IDENTITY",
+        "nullable"
+      ],
+      "bank": [
+        "@Entity",
+        "@Table(name = \"developers\")",
+        "IDENTITY",
+        "nullable",
+        "@Id",
+        "@Column",
+        "SEQUENCE",
+        "AUTO"
+      ]
+    }
+  ]
+}

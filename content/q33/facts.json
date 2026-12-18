@@ -1,0 +1,179 @@
+{
+ "q": 33,
+ "facts": [
+  {
+   "id": "q33-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Spring — IoC/DI-фреймворк и экосистема для Java."
+  },
+  {
+   "id": "q33-f02",
+   "type": "list",
+   "key": false,
+   "text": "IoC/DI в Spring: контейнер создаёт объекты и внедряет зависимости."
+  },
+  {
+   "id": "q33-f03",
+   "type": "list",
+   "key": false,
+   "text": "Модульность Spring: Spring Core, MVC, Data JPA, Security, Transaction, AOP, Test, Boot."
+  },
+  {
+   "id": "q33-f04",
+   "type": "list",
+   "key": false,
+   "text": "Интеграция Spring: JDBC/JPA, JMS, Kafka, REST, Security, кэш, планировщик."
+  },
+  {
+   "id": "q33-f05",
+   "type": "list",
+   "key": false,
+   "text": "Spring упрощает enterprise-код: меньше boilerplate, декларативные транзакции, конфигурация."
+  },
+  {
+   "id": "q33-f06",
+   "type": "list",
+   "key": false,
+   "text": "Тестируемость Spring: подмена зависимостей, `@SpringBootTest`, mock."
+  },
+  {
+   "id": "q33-f07",
+   "type": "definition",
+   "key": true,
+   "text": "`ApplicationContext` — центральный интерфейс IoC-контейнера (расширяет `BeanFactory`), хранилище бинов."
+  },
+  {
+   "id": "q33-f08",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` читает конфигурацию: аннотации, XML, Java-конфиг."
+  },
+  {
+   "id": "q33-f09",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` создаёт и регистрирует бины."
+  },
+  {
+   "id": "q33-f10",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` внедряет зависимости."
+  },
+  {
+   "id": "q33-f11",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` управляет scope и жизненным циклом."
+  },
+  {
+   "id": "q33-f12",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` публикует события (`ApplicationEventPublisher`)."
+  },
+  {
+   "id": "q33-f13",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` даёт доступ к ресурсам, Environment, MessageSource."
+  },
+  {
+   "id": "q33-f14",
+   "type": "list",
+   "key": false,
+   "text": "`ApplicationContext` создаёт AOP-прокси (транзакции, безопасность)."
+  },
+  {
+   "id": "q33-f15",
+   "type": "list",
+   "key": false,
+   "text": "Реализации `ApplicationContext`: `AnnotationConfigApplicationContext`, `ClassPathXmlApplicationContext`, `GenericApplicationContext`."
+  },
+  {
+   "id": "q33-f16",
+   "type": "list",
+   "key": false,
+   "text": "В Spring Boot используется `AnnotationConfigServletWebServerApplicationContext` (или reactive)."
+  },
+  {
+   "id": "q33-f17",
+   "type": "code",
+   "key": false,
+   "text": "Пример получения `ApplicationContext` и бина:\n```java\nApplicationContext ctx =\n    new AnnotationConfigApplicationContext(AppConfig.class);\nUserService service = ctx.getBean(UserService.class);\n```"
+  },
+  {
+   "id": "q33-f18",
+   "type": "comparison",
+   "key": false,
+   "text": "`BeanFactory` — ленивая инициализация, минимум возможностей."
+  },
+  {
+   "id": "q33-f19",
+   "type": "comparison",
+   "key": false,
+   "text": "`ApplicationContext` — eager-инициализация singleton-бинов, события, i18n, AOP, интеграция."
+  },
+  {
+   "id": "q33-f20",
+   "type": "definition",
+   "key": true,
+   "text": "Spring Bean — объект, который создан, собран и управляется контейнером (а не через `new` в бизнес-коде)."
+  },
+  {
+   "id": "q33-f21",
+   "type": "code",
+   "key": false,
+   "text": "Пример объявления бина через `@Component`:\n```java\n@Component\npublic class UserService {\n    private final UserRepository repository;\n    public UserService(UserRepository repository) {\n        this.repository = repository;\n    }\n}\n```"
+  },
+  {
+   "id": "q33-f22",
+   "type": "code",
+   "key": false,
+   "text": "Пример объявления бинов через `@Configuration` и `@Bean`:\n```java\n@Configuration\npublic class AppConfig {\n    @Bean\n    public Clock clock() {\n        return Clock.systemUTC();\n    }\n\n    @Bean\n    public UserService userService(UserRepository repo) {\n        return new UserService(repo);\n    }\n}\n```"
+  },
+  {
+   "id": "q33-f23",
+   "type": "list",
+   "key": false,
+   "text": "`@Component` — общий стереотип."
+  },
+  {
+   "id": "q33-f24",
+   "type": "list",
+   "key": false,
+   "text": "`@Service` — бизнес-логика."
+  },
+  {
+   "id": "q33-f25",
+   "type": "list",
+   "key": false,
+   "text": "`@Repository` — доступ к данным (+ трансляция исключений)."
+  },
+  {
+   "id": "q33-f26",
+   "type": "list",
+   "key": false,
+   "text": "`@Controller`/`@RestController` — web."
+  },
+  {
+   "id": "q33-f27",
+   "type": "list",
+   "key": false,
+   "text": "Имя бина по умолчанию — имя класса с маленькой буквы (`userService`)."
+  },
+  {
+   "id": "q33-f28",
+   "type": "list",
+   "key": false,
+   "text": "Имя бина можно задать явно: `@Component(\"svc\")`, `@Bean(\"clock\")`."
+  },
+  {
+   "id": "q33-f29",
+   "type": "list",
+   "key": false,
+   "text": "Получение бина: инъекция в конструктор/поле/сеттер, `ApplicationContext.getBean`, `@Qualifier` при неоднозначности."
+  }
+ ]
+}

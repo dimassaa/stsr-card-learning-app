@@ -1,0 +1,496 @@
+{
+ "q": 5,
+ "cards": [
+  {
+   "id": "q05-c01",
+   "type": "choice4",
+   "facts": [
+    "q05-f01"
+   ],
+   "level": 1,
+   "prompt": "Для чего предназначен интерфейс Statement?",
+   "explain": "Statement выполняет статические SQL-запросы, собираемые вручную, без параметров. Предкомпилированный SQL с ?-параметрами — это PreparedStatement, а хранимые процедуры — CallableStatement.",
+   "options": [
+    "выполнение статических SQL-запросов вручную",
+    "выполнение предкомпилированных SQL с ?-параметрами",
+    "вызов хранимых процедур с OUT-параметрами",
+    "управление транзакциями через setAutoCommit"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q05-c02",
+   "type": "choice4",
+   "facts": [
+    "q05-f02"
+   ],
+   "level": 1,
+   "prompt": "Что характеризует PreparedStatement?",
+   "explain": "PreparedStatement наследует Statement и работает с предкомпилированным SQL с ?-параметрами, что даёт защиту от инъекций и повторное использование. Statement не поддерживает ?-параметры, CallableStatement предназначен для хранимых процедур, а управление транзакциями через setAutoCommit и commit — отдельная задача Connection.",
+   "options": [
+    "предкомпилированный SQL с ?-параметрами",
+    "статический SQL без параметров, собираемый вручную",
+    "вызов хранимых процедур с параметрами IN/OUT/INOUT",
+    "ручное управление транзакциями через setAutoCommit и commit"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q05-c03",
+   "type": "choice4",
+   "facts": [
+    "q05-f03"
+   ],
+   "level": 1,
+   "prompt": "Для чего предназначен CallableStatement?",
+   "explain": "CallableStatement наследует PreparedStatement и вызывает хранимые процедуры/функции с параметрами IN/OUT/INOUT. SQL с ?-параметрами — задача PreparedStatement, статический SQL — Statement, а пул DataSource и управление соединениями к вызову процедур не относятся.",
+   "options": [
+    "вызов хранимых процедур/функций с параметрами IN/OUT/INOUT",
+    "выполнение статических SQL-запросов без параметров",
+    "выполнение предкомпилированных SQL только с IN-параметрами",
+    "управление соединениями и транзакциями через пул DataSource"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q05-c04",
+   "type": "input",
+   "facts": [
+    "q05-f01"
+   ],
+   "level": 2,
+   "prompt": "Какой интерфейс JDBC предназначен для статических SQL-запросов, собираемых вручную?",
+   "explain": "Это Statement. PreparedStatement предназначен для предкомпилированных запросов с ?-параметрами, а CallableStatement — для хранимых процедур.",
+   "accept": [
+    "Statement"
+   ]
+  },
+  {
+   "id": "q05-c05",
+   "type": "input",
+   "facts": [
+    "q05-f02"
+   ],
+   "level": 2,
+   "prompt": "Какой интерфейс JDBC наследует Statement и поддерживает предкомпилированный SQL с ?-параметрами?",
+   "explain": "Это PreparedStatement. CallableStatement наследует уже PreparedStatement и предназначен для хранимых процедур.",
+   "accept": [
+    "PreparedStatement"
+   ]
+  },
+  {
+   "id": "q05-c06",
+   "type": "input",
+   "facts": [
+    "q05-f03"
+   ],
+   "level": 2,
+   "prompt": "Какой интерфейс JDBC наследует PreparedStatement и вызывает хранимые процедуры?",
+   "explain": "Это CallableStatement. Он поддерживает параметры IN, OUT и INOUT, в отличие от PreparedStatement с его IN-параметрами.",
+   "accept": [
+    "CallableStatement"
+   ]
+  },
+  {
+   "id": "q05-c07",
+   "type": "multi",
+   "facts": [
+    "q05-f04",
+    "q05-f39",
+    "q05-f03"
+   ],
+   "level": 2,
+   "prompt": "Выберите все верные утверждения об интерфейсах Statement, PreparedStatement и CallableStatement.",
+   "explain": "Все три создаются из Connection и возвращают ResultSet/счётчик строк; PreparedStatement использует только IN-параметры, а CallableStatement — все три типа. Наследование идёт Statement → PreparedStatement → CallableStatement, поэтому обратное наследование неверно; Statement не поддерживает ?-параметры, а CallableStatement не предназначен для DDL через executeUpdate.",
+   "options": [
+    "Все три создаются из Connection и возвращают ResultSet/счётчик строк.",
+    "PreparedStatement использует только IN-параметры, CallableStatement — все три типа.",
+    "CallableStatement наследует PreparedStatement.",
+    "PreparedStatement наследует CallableStatement.",
+    "Statement поддерживает ?-параметры.",
+    "CallableStatement предназначен для выполнения DDL-запросов через executeUpdate."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q05-c08",
+   "type": "order",
+   "facts": [
+    "q05-f05"
+   ],
+   "level": 2,
+   "prompt": "Расположите интерфейсы JDBC в порядке наследования от базового к производному.",
+   "explain": "Иерархия из источника: Statement → PreparedStatement → CallableStatement. PreparedStatement наследует Statement, а CallableStatement — PreparedStatement.",
+   "items": [
+    "Statement",
+    "PreparedStatement",
+    "CallableStatement"
+   ]
+  },
+  {
+   "id": "q05-c09",
+   "type": "code_build",
+   "facts": [
+    "q05-f06"
+   ],
+   "level": 2,
+   "prompt": "Соберите из фрагментов пример использования Statement из источника.",
+   "explain": "Сначала Statement создаётся через connection.createStatement(), затем вызываются executeQuery для SELECT, executeUpdate для UPDATE и execute для запроса с проверкой наличия ResultSet.",
+   "language": "java",
+   "answer": [
+    "Statement st = connection.createStatement();\n",
+    "ResultSet rs = st.executeQuery(\"SELECT * FROM developers\");\n",
+    "int rows = st.executeUpdate(\"UPDATE developers SET salary = 3000 WHERE id = 1\");\n",
+    "boolean hasResult = st.execute(\"SELECT * FROM developers\");"
+   ],
+   "extra": [
+    "Statement st = connection.prepareStatement(sql);\n",
+    "int rows = st.executeQuery(\"DELETE FROM developers WHERE id = 1\");\n",
+    "ResultSet rs = st.executeUpdate(\"SELECT * FROM developers\");\n"
+   ]
+  },
+  {
+   "id": "q05-c10",
+   "type": "code_cloze",
+   "facts": [
+    "q05-f14"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере использования PreparedStatement из источника.",
+   "explain": "PreparedStatement создаётся методом prepareStatement(sql); параметры нумеруются с 1: setInt(1, 3000) и setString(2, \"Java\") для UPDATE; затем вызывается executeUpdate().",
+   "language": "java",
+   "code": "String sql = \"UPDATE developers SET salary = ? WHERE specialty = ?\";\nPreparedStatement ps = connection.{0}(sql);\nps.setInt({1}, 3000);\nps.setString({2}, \"Java\");\nint updated = ps.{3}();",
+   "blanks": [
+    "prepareStatement",
+    "1",
+    "2",
+    "executeUpdate"
+   ],
+   "bank": [
+    "prepareStatement",
+    "1",
+    "2",
+    "executeUpdate",
+    "createStatement",
+    "3",
+    "executeQuery",
+    "addBatch"
+   ]
+  },
+  {
+   "id": "q05-c11",
+   "type": "code_cloze",
+   "facts": [
+    "q05-f30",
+    "q05-f32"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере использования CallableStatement из источника.",
+   "explain": "Выходной параметр регистрируется через registerOutParameter(2, Types.VARCHAR), а затем читается через getString(2). Для вызова процедуры используется prepareCall с синтаксисом {call ...}.",
+   "language": "java",
+   "code": "CallableStatement cs = connection.prepareCall(\"{call getDeveloperName(?, ?)}\");\ncs.setInt(1, 1);                              // IN\ncs.registerOutParameter(2, Types.{0});    // OUT\ncs.execute();\nString name = cs.{1}(2);",
+   "blanks": [
+    "VARCHAR",
+    "getString"
+   ],
+   "bank": [
+    "VARCHAR",
+    "getString",
+    "INTEGER",
+    "getInt",
+    "setString",
+    "executeQuery"
+   ]
+  },
+  {
+   "id": "q05-c12",
+   "type": "input",
+   "facts": [
+    "q05-f13"
+   ],
+   "level": 2,
+   "prompt": "Кто компилирует и кэширует SQL с ?-параметрами в PreparedStatement?",
+   "explain": "SQL с параметрами ? компилируется/кэшируется драйвером, а значения подставляются безопасно. Приложение не занимается предкомпиляцией вручную.",
+   "accept": [
+    "драйвер",
+    "JDBC-драйвер",
+    "драйвер JDBC"
+   ]
+  },
+  {
+   "id": "q05-c13",
+   "type": "match",
+   "facts": [
+    "q05-f07",
+    "q05-f08",
+    "q05-f09"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте методы Statement с их назначением.",
+   "explain": "execute(String sql) подходит для любого SQL и возвращает true при наличии ResultSet; executeUpdate выполняет INSERT/UPDATE/DELETE/DDL и возвращает число строк; executeQuery выполняет SELECT и возвращает набор строк.",
+   "pairs": [
+    [
+     "boolean execute(String sql)",
+     "любой SQL; true, если есть ResultSet (DDL, динамический SQL)"
+    ],
+    [
+     "int executeUpdate(String sql)",
+     "INSERT/UPDATE/DELETE/DDL; возвращает число затронутых строк"
+    ],
+    [
+     "ResultSet executeQuery(String sql)",
+     "SELECT; возвращает набор строк"
+    ]
+   ]
+  },
+  {
+   "id": "q05-c14",
+   "type": "multi",
+   "facts": [
+    "q05-f10",
+    "q05-f11",
+    "q05-f12"
+   ],
+   "level": 2,
+   "prompt": "Какие недостатки Statement перечислены в источнике?",
+   "explain": "У Statement есть SQL-инъекции при конкатенации, отсутствие предкомпиляции и неудобство для повторяющихся запросов. registerOutParameter и вызов хранимых процедур относятся к CallableStatement, а ResultSet не закрывается автоматически — его нужно закрывать.",
+   "options": [
+    "SQL-инъекции при конкатенации",
+    "нет предкомпиляции",
+    "неудобно для повторяющихся запросов",
+    "требует registerOutParameter для OUT-параметров",
+    "предназначен для вызова хранимых процедур",
+    "автоматически закрывает ResultSet"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q05-c15",
+   "type": "cloze",
+   "facts": [
+    "q05-f15",
+    "q05-f16",
+    "q05-f17",
+    "q05-f18",
+    "q05-f19"
+   ],
+   "level": 2,
+   "prompt": "Перечислите методы установки параметров PreparedStatement в порядке перечисления в источнике.",
+   "explain": "Для установки параметров разных типов указаны setInt, setString, setDate, setNull и setObject. getXxx читает параметры, setXxx — общее обозначение, а addBatch/executeBatch относятся к пакетной работе.",
+   "text": "PreparedStatement поддерживает методы установки параметров: `{0}`, `{1}`, `{2}`, `{3}`, `{4}`.",
+   "blanks": [
+    "setInt",
+    "setString",
+    "setDate",
+    "setNull",
+    "setObject"
+   ],
+   "bank": [
+    "setInt",
+    "setString",
+    "setDate",
+    "setNull",
+    "setObject",
+    "setXxx",
+    "getXxx",
+    "addBatch",
+    "executeBatch"
+   ]
+  },
+  {
+   "id": "q05-c16",
+   "type": "cloze",
+   "facts": [
+    "q05-f20",
+    "q05-f21",
+    "q05-f22"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в методах PreparedStatement для пакетной работы, сброса и SELECT.",
+   "explain": "Пакетная работа использует addBatch(), затем executeBatch(); сброс параметров — clearParameters(); SELECT выполняется через executeQuery(). executeUpdate()/execute() — другие методы выполнения, а setObject/registerOutParameter относятся к параметрам.",
+   "text": "Для пакетной работы PreparedStatement использует `{0}`, затем `{1}`; сброс параметров выполняет `{2}`; запрос SELECT выполняет `{3}`.",
+   "blanks": [
+    "addBatch()",
+    "executeBatch()",
+    "clearParameters()",
+    "executeQuery()"
+   ],
+   "bank": [
+    "addBatch()",
+    "executeBatch()",
+    "clearParameters()",
+    "executeQuery()",
+    "executeUpdate()",
+    "execute()",
+    "setObject()",
+    "registerOutParameter()"
+   ]
+  },
+  {
+   "id": "q05-c17",
+   "type": "cloze",
+   "facts": [
+    "q05-f23",
+    "q05-f24"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски: методы выполнения PreparedStatement, отличные от executeQuery(), в порядке перечисления в источнике.",
+   "explain": "PreparedStatement также поддерживает executeUpdate() и execute(). executeQuery() уже отвечает за SELECT, а clearParameters() сбрасывает параметры.",
+   "text": "Также PreparedStatement поддерживает методы `{0}` и `{1}`.",
+   "blanks": [
+    "executeUpdate()",
+    "execute()"
+   ],
+   "bank": [
+    "executeUpdate()",
+    "execute()",
+    "clearParameters()",
+    "setDate()",
+    "prepareCall()"
+   ]
+  },
+  {
+   "id": "q05-c18",
+   "type": "cloze",
+   "facts": [
+    "q05-f25",
+    "q05-f26",
+    "q05-f27",
+    "q05-f28",
+    "q05-f29"
+   ],
+   "level": 2,
+   "prompt": "Перечислите преимущества PreparedStatement.",
+   "explain": "Преимущества: защита от SQL-инъекций, производительность при повторном использовании, читаемость, работа с типами Java и batch-операции. Остальные элементы банка (OUT-параметров, ResultSet, утечек) не относятся к списку преимуществ.",
+   "text": "Преимущества PreparedStatement: защита от {0}, {1} при повторном использовании, {2}, работа с {3} Java, {4}-операции.",
+   "blanks": [
+    "SQL-инъекций",
+    "производительность",
+    "читаемость",
+    "типами",
+    "batch"
+   ],
+   "bank": [
+    "SQL-инъекций",
+    "производительность",
+    "читаемость",
+    "типами",
+    "batch",
+    "OUT-параметров",
+    "ResultSet",
+    "утечек"
+   ]
+  },
+  {
+   "id": "q05-c19",
+   "type": "cloze",
+   "facts": [
+    "q05-f31",
+    "q05-f32",
+    "q05-f33"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски: типы параметров хранимых процедур.",
+   "explain": "IN — входной параметр, задаётся setXxx(); OUT — выходной, регистрируется registerOutParameter() и читается getXxx(); INOUT — одновременно входной и выходной.",
+   "text": "Параметр {0} — входной, задаётся setXxx(); параметр {1} — выходной, регистрируется registerOutParameter() и читается getXxx(); параметр {2} — входной и выходной одновременно.",
+   "blanks": [
+    "IN",
+    "OUT",
+    "INOUT"
+   ],
+   "bank": [
+    "IN",
+    "OUT",
+    "INOUT",
+    "INPUT",
+    "OUTPUT",
+    "IN_PARAM"
+   ]
+  },
+  {
+   "id": "q05-c20",
+   "type": "cloze",
+   "facts": [
+    "q05-f34",
+    "q05-f35",
+    "q05-f36",
+    "q05-f37",
+    "q05-f38"
+   ],
+   "level": 2,
+   "prompt": "Перечислите методы CallableStatement из списка источника в порядке перечисления.",
+   "explain": "В источнике указаны prepareCall, registerOutParameter, getXxx, execute, а также унаследованные setXxx. Остальные варианты банка (prepareStatement, clearParameters, addBatch, executeQuery) в этом списке источника не перечислены.",
+   "text": "Методы CallableStatement: `{0}`, `{1}`, `{2}`, `{3}`, плюс унаследованные `{4}`.",
+   "blanks": [
+    "prepareCall",
+    "registerOutParameter",
+    "getXxx",
+    "execute",
+    "setXxx"
+   ],
+   "bank": [
+    "prepareCall",
+    "registerOutParameter",
+    "getXxx",
+    "execute",
+    "setXxx",
+    "prepareStatement",
+    "clearParameters",
+    "addBatch",
+    "executeQuery"
+   ]
+  },
+  {
+   "id": "q05-c21",
+   "type": "cloze",
+   "facts": [
+    "q05-f40"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в правиле закрытия ресурсов JDBC.",
+   "explain": "В источнике указано: ResultSet и Statement нужно закрывать (try-with-resources), иначе возможна утечка соединений. Ближайший неверный вариант — «потеря соединений»: источник говорит именно об утечке, а «вручную» не заменяет указанный способ закрытия.",
+   "text": "ResultSet и Statement нужно закрывать ({0}), иначе возможна {1} соединений.",
+   "blanks": [
+    "try-with-resources",
+    "утечка"
+   ],
+   "bank": [
+    "try-with-resources",
+    "утечка",
+    "вручную",
+    "потеря",
+    "нехватка"
+   ]
+  },
+  {
+    "id": "q05-c22",
+    "type": "choice8",
+    "facts": [
+      "q05-f32",
+      "q05-f35"
+    ],
+    "level": 1,
+    "prompt": "Каким методом `CallableStatement` регистрируют выходной параметр?",
+    "options": [
+      "`registerOutParameter()`",
+      "`setInt()`",
+      "`getString()`",
+      "`addBatch()`",
+      "`clearParameters()`",
+      "`executeQuery()`",
+      "`executeUpdate()`",
+      "`execute()`"
+    ],
+    "answer": 0,
+    "explain": "Выходной параметр OUT регистрируется через `registerOutParameter()`, а читается после выполнения через `getXxx()`. Ближайший неверный вариант — `getString()`: он читает значение, но не регистрирует параметр; `setInt()` задаёт входной параметр, `execute()`/`executeQuery()`/`executeUpdate()` выполняют запрос, а `addBatch()`/`clearParameters()` работают с пакетом и параметрами."
+  }
+ ]
+}

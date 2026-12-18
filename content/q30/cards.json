@@ -1,0 +1,102 @@
+{
+ "q": 30,
+ "cards": [
+  {"id": "q30-c01", "type": "choice4", "facts": ["q30-f01"], "level": 1,
+   "prompt": "Что делает `RequestDispatcher.forward()`?",
+   "explain": "forward передаёт запрос другому ресурсу на сервере в рамках одного запроса: URL не меняется, атрибуты request сохраняются. Вариант с ответом 302 и Location описывает sendRedirect.",
+   "options": ["Передаёт запрос другому ресурсу на сервере без нового запроса клиента", "Возвращает клиенту ответ 302 с заголовком Location для нового запроса", "Создаёт новый HTTP-сеанс и перенаправляет браузер на другой URL", "Сохраняет атрибуты запроса в session перед редиректом на GET-страницу"],
+   "answer": 0},
+
+  {"id": "q30-c02", "type": "code_build", "facts": ["q30-f01", "q30-f03"], "level": 2,
+   "prompt": "Соберите код внутренней передачи запроса на `/WEB-INF/views/user.jsp` с атрибутом `user`.",
+   "explain": "Сначала создаётся `RequestDispatcher` для JSP, затем в request кладётся атрибут `user`, после чего вызывается `dispatcher.forward(request, response)` — один запрос без смены URL.",
+   "language": "java",
+   "answer": [
+    "RequestDispatcher dispatcher = request.getRequestDispatcher(\"/WEB-INF/views/user.jsp\");\n",
+    "request.setAttribute(\"user\", user);\n",
+    "dispatcher.forward(request, response);"
+   ],
+   "extra": [
+    "response.sendRedirect(request.getContextPath() + \"/login\");",
+    "dispatcher.include(request, response);"
+   ]},
+
+  {"id": "q30-c03", "type": "cloze", "facts": ["q30-f04", "q30-f05", "q30-f06", "q30-f07", "q30-f08", "q30-f09"], "level": 2,
+   "prompt": "Заполните свойства `forward()`.",
+   "explain": "forward выполняется на сервере, использует тот же HttpServletRequest/HttpServletResponse, сохраняет доступ к атрибутам request и URL в браузере, работает только внутри текущего приложения и является одним запросом.",
+   "text": "`forward()` выполняется на {0}, клиент не знает о переходе; используется тот же {1}, атрибуты request {2}, URL в браузере {3}, переход возможен только внутри {4}.",
+   "blanks": ["сервере", "HttpServletRequest/HttpServletResponse", "доступны", "не меняется", "текущего приложения/контекста"],
+   "bank": ["сервере", "HttpServletRequest/HttpServletResponse", "доступны", "не меняется", "текущего приложения/контекста", "клиенте", "теряются", "меняется"]},
+
+  {"id": "q30-c04", "type": "truefalse", "facts": ["q30-f10"], "level": 1,
+   "prompt": "После вызова `forward` можно продолжать писать в response без конфликта.",
+   "explain": "Неверно: после `forward` писать в response нельзя — будет конфликт или ошибка.",
+   "answer": false},
+
+  {"id": "q30-c05", "type": "multi", "facts": ["q30-f04", "q30-f05", "q30-f06", "q30-f07", "q30-f08", "q30-f10"], "level": 2,
+   "prompt": "Какие утверждения верны для `RequestDispatcher.forward()`? Выберите все верные варианты.",
+   "explain": "forward выполняется на сервере с тем же request/response, не меняет URL, работает только внутри своего контекста; после него нельзя писать в response. Новый HTTP-запрос, потеря атрибутов и запись в response относятся к sendRedirect или являются ошибкой.",
+   "options": ["выполняется на сервере", "использует тот же HttpServletRequest/HttpServletResponse", "URL в браузере не меняется", "работает только внутри текущего приложения/контекста", "браузер делает новый HTTP-запрос", "после forward можно писать в response без ошибки", "атрибуты request теряются"],
+   "answer": [0, 1, 2, 3]},
+
+  {"id": "q30-c06", "type": "choice4", "facts": ["q30-f02"], "level": 1,
+   "prompt": "Что делает `HttpServletResponse.sendRedirect()`?",
+   "explain": "sendRedirect возвращает ответ 302/303/307 с заголовком Location, после чего браузер делает новый запрос (URL меняется, атрибуты request теряются). Вариант про передачу на сервере в рамках того же запроса описывает forward, а 200 OK без Location не инициирует новый запрос.",
+   "options": ["Возвращает ответ 302/303/307 с заголовком Location; браузер делает новый запрос", "Передаёт запрос другому ресурсу на сервере в рамках того же запроса, сохраняя атрибуты", "Сохраняет атрибуты request и открывает JSP без изменения URL в браузере", "Возвращает 200 OK с телом ответа без заголовка Location и без нового запроса"],
+   "answer": 0},
+
+  {"id": "q30-c07", "type": "cloze", "facts": ["q30-f02", "q30-f12", "q30-f13", "q30-f14", "q30-f15", "q30-f16", "q30-f17", "q30-f18"], "level": 2,
+   "prompt": "Заполните свойства `sendRedirect()`.",
+   "explain": "sendRedirect возвращает 302 Found с заголовком Location, браузер делает новый запрос (два round-trip, медленнее), URL меняется, атрибуты request теряются; после вызова нужен return, иначе код продолжит выполняться.",
+   "text": "`sendRedirect` возвращает {0} (или 303/307) с заголовком {1}; браузер делает новый HTTP-запрос (два round-trip, медленнее), URL {2}, атрибуты request {3}; можно уйти на другой домен; после redirect нужен {4}.",
+   "blanks": ["302 Found", "Location", "меняется", "теряются", "return"],
+   "bank": ["302 Found", "Location", "меняется", "теряются", "return", "200 OK", "Cookie", "не меняется", "сохраняются", "forward"]},
+
+  {"id": "q30-c08", "type": "truefalse", "facts": ["q30-f17"], "level": 1,
+   "prompt": "`sendRedirect` выполняет два round-trip и медленнее, чем `forward`.",
+   "explain": "Верно: sendRedirect порождает новый HTTP-запрос клиента (два round-trip), поэтому медленнее forward с одним запросом.",
+   "answer": true},
+
+  {"id": "q30-c09", "type": "sort", "facts": ["q30-f19", "q30-f20", "q30-f21", "q30-f22", "q30-f23"], "level": 2,
+   "prompt": "Разложите критерии сравнения по методу: `forward` или `sendRedirect`.",
+   "explain": "forward выполняется на сервере, даёт 1 запрос, работает в своём приложении, быстрее и подходит для MVC view и внутренней навигации. sendRedirect выполняется на клиенте новым запросом, даёт 2 запроса, работает с любым URL, медленнее и нужен после POST (PRG), login, для внешнего ресурса.",
+   "groups": ["forward", "sendRedirect"],
+   "items": [
+    ["выполняется на сервере", 0],
+    ["выполняется на клиенте (новый запрос)", 1],
+    ["число запросов — 1", 0],
+    ["число запросов — 2", 1],
+    ["область — только своё приложение", 0],
+    ["область — любой URL", 1],
+    ["быстрее", 0],
+    ["медленнее", 1],
+    ["MVC view, внутренняя навигация", 0],
+    ["после POST (PRG), login, внешний ресурс", 1]
+   ]},
+
+  {"id": "q30-c10", "type": "code_cloze", "facts": ["q30-f11"], "level": 2,
+   "prompt": "Заполните вызов перенаправления на `/login` с учётом контекста приложения.",
+   "explain": "Это `response.sendRedirect(request.getContextPath() + \"/login\");` — sendRedirect возвращает клиенту ответ с Location, добавляя контекстный путь приложения.",
+   "language": "java",
+   "code": "response.{0}(request.getContextPath() + \"/login\");",
+   "blanks": ["sendRedirect"],
+   "bank": ["sendRedirect", "forward", "include", "getRequestDispatcher", "setStatus"]},
+
+  {"id": "q30-c11", "type": "choice4", "facts": ["q30-f24"], "level": 1,
+   "prompt": "Что такое PRG (Post/Redirect/Get)?",
+   "explain": "PRG — шаблон: после успешной обработки POST делают redirect на GET-страницу, чтобы F5 не повторял отправку формы. Остальные варианты путают метод запроса, forward и поведение редиректа.",
+   "options": ["После успешного POST — redirect на GET-страницу, чтобы F5 не повторял форму", "После GET делают forward на POST-страницу, чтобы обновить данные формы", "После ошибки POST возвращают 302 на ту же форму с сохранением атрибутов", "После успешного POST выполняют forward на JSP, чтобы не менять URL браузера"],
+   "answer": 0},
+
+  {"id": "q30-c12", "type": "input", "facts": ["q30-f24"], "level": 2,
+   "prompt": "Как сокращённо называется шаблон «POST → redirect → GET»?",
+   "explain": "Шаблон называется PRG — Post/Redirect/Get: redirect после успешного POST защищает от повторной отправки формы по F5.",
+   "accept": ["PRG", "Post/Redirect/Get", "Post-Redirect-Get"]},
+
+  {"id": "q30-c13", "type": "multi", "facts": ["q30-f25"], "level": 2,
+   "prompt": "Какие ошибки при работе с `forward` и `sendRedirect` перечислены в источнике? Выберите все верные варианты.",
+   "explain": "Источник называет ошибками смешивание forward и sendRedirect в одном методе, забытый return после sendRedirect и попытку forward на внешний URL. Forward для внутренней навигации, redirect после POST и JSP в WEB-INF — корректные приёмы.",
+   "options": ["смешивать forward и sendRedirect в одном методе", "после sendRedirect забыть return", "пытаться forward на внешний URL", "использовать forward для внутренней навигации", "делать redirect после успешной обработки POST", "размещать JSP в WEB-INF"],
+   "answer": [0, 1, 2]}
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "q": 41,
+ "facts": [
+  {
+   "id": "q41-f01",
+   "type": "definition",
+   "key": true,
+   "text": "`@RequestMapping` связывает URL, HTTP-метод, заголовки, параметры и типы контента с классом/методом контроллера."
+  },
+  {
+   "id": "q41-f02",
+   "type": "list",
+   "key": true,
+   "text": "Специализированные варианты `@RequestMapping`: `@GetMapping`, `@PostMapping`, `@PutMapping`, `@PatchMapping`, `@DeleteMapping`."
+  },
+  {
+   "id": "q41-f03",
+   "type": "definition",
+   "key": true,
+   "text": "Путь класса и метода складываются; параметры URL извлекаются `@PathVariable`, query — `@RequestParam`."
+  },
+  {
+   "id": "q41-f04",
+   "type": "code",
+   "text": "Пример `@RequestMapping`:\n```java\n@RestController\n@RequestMapping(\"/api/users\") // префикс для всех методов\npublic class UserController {\n\n    @RequestMapping(value = \"/{id}\", method = RequestMethod.GET)\n    public UserDto get(@PathVariable Long id) { ... }\n\n    @RequestMapping(value = \"/search\", method = RequestMethod.GET,\n                    params = \"name\", produces = \"application/json\")\n    public List<UserDto> search(@RequestParam String name) { ... }\n}\n```"
+  },
+  {
+   "id": "q41-f05",
+   "type": "list",
+   "text": "`value` / `path` — URL (можно несколько)."
+  },
+  {
+   "id": "q41-f06",
+   "type": "list",
+   "text": "`method` — HTTP-метод (`GET`, `POST`, ...)."
+  },
+  {
+   "id": "q41-f07",
+   "type": "list",
+   "text": "`params` — обязательные/запрещённые параметры (`\"name\"`, `\"!debug\"`)."
+  },
+  {
+   "id": "q41-f08",
+   "type": "list",
+   "text": "`headers` — обязательные заголовки (`\"X-API-VERSION=1\"`)."
+  },
+  {
+   "id": "q41-f09",
+   "type": "list",
+   "text": "`consumes` — тип тела запроса (`application/json`)."
+  },
+  {
+   "id": "q41-f10",
+   "type": "list",
+   "text": "`produces` — тип ответа (`application/json`)."
+  },
+  {
+   "id": "q41-f11",
+   "type": "list",
+   "text": "`@GetMapping` — HTTP-метод GET."
+  },
+  {
+   "id": "q41-f12",
+   "type": "list",
+   "text": "`@PostMapping` — HTTP-метод POST."
+  },
+  {
+   "id": "q41-f13",
+   "type": "list",
+   "text": "`@PutMapping` — HTTP-метод PUT."
+  },
+  {
+   "id": "q41-f14",
+   "type": "list",
+   "text": "`@PatchMapping` — HTTP-метод PATCH."
+  },
+  {
+   "id": "q41-f15",
+   "type": "list",
+   "text": "`@DeleteMapping` — HTTP-метод DELETE."
+  },
+  {
+   "id": "q41-f16",
+   "type": "list",
+   "text": "`@RequestMapping` — любой/указанный HTTP-метод."
+  },
+  {
+   "id": "q41-f17",
+   "type": "code",
+   "text": "Пример специализированных аннотаций:\n```java\n@GetMapping(\"/{id}\")\npublic UserDto get(@PathVariable Long id) { ... }\n\n@PostMapping\npublic ResponseEntity<UserDto> create(@RequestBody @Valid UserDto dto) { ... }\n\n@PutMapping(\"/{id}\")\npublic UserDto update(@PathVariable Long id, @RequestBody UserDto dto) { ... }\n\n@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    service.delete(id);\n    return ResponseEntity.noContent().build();\n}\n```"
+  },
+  {
+   "id": "q41-f18",
+   "type": "code",
+   "text": "Составной путь:\n```java\n@RestController\n@RequestMapping(\"/api/v1/users\")\npublic class UserController {\n    @GetMapping(\"/{id}/orders\") // итоговый URL: /api/v1/users/{id}/orders\n    public List<OrderDto> orders(@PathVariable Long id) { ... }\n}\n```"
+  },
+  {
+   "id": "q41-f19",
+   "type": "code",
+   "text": "Привязка параметров:\n```java\n@GetMapping(\"/filter\")\npublic List<UserDto> filter(\n        @RequestParam(required = false) String name,\n        @RequestParam(defaultValue = \"0\") int page,\n        @RequestParam(defaultValue = \"20\") int size,\n        @RequestHeader(\"Authorization\") String token) { ... }\n```"
+  },
+  {
+   "id": "q41-f20",
+   "type": "list",
+   "text": "`@PathVariable` — сегмент URL."
+  },
+  {
+   "id": "q41-f21",
+   "type": "list",
+   "text": "`@RequestParam` — query/form."
+  },
+  {
+   "id": "q41-f22",
+   "type": "list",
+   "text": "`@RequestBody` — тело (JSON)."
+  },
+  {
+   "id": "q41-f23",
+   "type": "list",
+   "text": "`@RequestHeader`, `@CookieValue` — привязка заголовка и cookie."
+  },
+  {
+   "id": "q41-f24",
+   "type": "list",
+   "text": "`@MatrixVariable` — матричные параметры (`/users;region=EU`)."
+  },
+  {
+   "id": "q41-f25",
+   "type": "definition",
+   "text": "Более специфичный mapping имеет приоритет; конфликтующие mapping → ошибка старта."
+  },
+  {
+   "id": "q41-f26",
+   "type": "definition",
+   "text": "`@RequestMapping` на классе задаёт префикс; на методе — остаток."
+  },
+  {
+   "id": "q41-f27",
+   "type": "definition",
+   "text": "`produces`/`consumes` позволяют версионировать API и выбирать формат."
+  },
+  {
+   "id": "q41-f28",
+   "type": "definition",
+   "text": "GET — чтение."
+  },
+  {
+   "id": "q41-f29",
+   "type": "definition",
+   "text": "POST — создание."
+  },
+  {
+   "id": "q41-f30",
+   "type": "definition",
+   "text": "PUT — полная замена."
+  },
+  {
+   "id": "q41-f31",
+   "type": "definition",
+   "text": "PATCH — частичное."
+  },
+  {
+   "id": "q41-f32",
+   "type": "definition",
+   "text": "DELETE — удаление."
+  },
+  {
+   "id": "q41-f33",
+   "type": "definition",
+   "text": "CORS — `@CrossOrigin` или глобальная конфигурация."
+  },
+  {
+   "id": "q41-f34",
+   "type": "definition",
+   "text": "Валидация — `@Valid` + `BindingResult`/`@ExceptionHandler`."
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "q": 37,
+ "cards": [
+  {
+   "id": "q37-c01",
+   "type": "cloze",
+   "facts": [
+    "q37-f06"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о способах создания бина.",
+   "explain": "Бин создают через XML, аннотации + component scan, Java-конфигурацию, Spring Boot auto-config или программно. JSP, JNDI, SQL и Maven не являются способами создания бина из списка.",
+   "text": "Бин можно создать через {0}, аннотации + component scan, Java-конфигурацию (`@Configuration`/`@Bean`), Spring Boot auto-config или {1}.",
+   "blanks": [
+    "XML",
+    "программно"
+   ],
+   "bank": [
+    "XML",
+    "программно",
+    "JSP",
+    "JNDI",
+    "SQL",
+    "Maven"
+   ]
+  },
+  {
+   "id": "q37-c02",
+   "type": "truefalse",
+   "facts": [
+    "q37-f06"
+   ],
+   "level": 1,
+   "prompt": "По источнику бин можно создать через XML, аннотации с component scan, Java-конфигурацию, Spring Boot auto-config или программно.",
+   "explain": "Верно: эти пять способов перечислены в начале вопроса и в таблице способов создания бина.",
+   "answer": true
+  },
+  {
+   "id": "q37-c03",
+   "type": "match",
+   "facts": [
+    "q37-f01",
+    "q37-f02",
+    "q37-f03",
+    "q37-f04",
+    "q37-f05"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте способ создания бина с его примером и особенностями из таблицы источника.",
+   "explain": "XML использует `<bean>` и явен, но многословен; аннотации со сканированием кратки, но зависят от сканирования пакетов; Java-конфиг типобезопасен, но требует кода конфигурации; Boot auto-config даёт минимум настроек, но содержит «магию»; программный способ через `BeanDefinitionRegistry` даёт полный контроль, но сложен и редок.",
+   "pairs": [
+    [
+     "XML",
+     "<bean id=\"...\" class=\"...\">: явно, без перекомпиляции; многословно, нет типобезопасности"
+    ],
+    [
+     "Аннотации + scan",
+     "@Component, @Service: кратко, рядом с кодом; зависимость от сканирования пакетов"
+    ],
+    [
+     "Java-конфиг",
+     "@Configuration + @Bean: типобезопасно, гибко, тестируемо; код конфигурации"
+    ],
+    [
+     "Boot auto-config",
+     "стартеры, @EnableAutoConfiguration: минимум настроек; «магия», сложнее отладка"
+    ],
+    [
+     "Программно",
+     "BeanDefinitionRegistry: полный контроль; сложно, редко"
+    ]
+   ]
+  },
+  {
+   "id": "q37-c04",
+   "type": "truefalse",
+   "facts": [
+    "q37-f07",
+    "q37-f08"
+   ],
+   "level": 1,
+   "prompt": "XML-подход к созданию бинов явный и проверяется компилятором Java.",
+   "explain": "Неверно: по источнику XML-подход явный, но многословный и не проверяется компилятором; он описывает бины, зависимости, scope и init/destroy в `beans.xml`.",
+   "answer": false
+  },
+  {
+   "id": "q37-c05",
+   "type": "cloze",
+   "facts": [
+    "q37-f07",
+    "q37-f08",
+    "q37-f09"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски об XML-подходе и современных проектах.",
+   "explain": "XML-подход описывает бины, зависимости, scope и init/destroy в `beans.xml`; он явный, но многословный и не проверяется компилятором. В современных проектах чаще используют аннотации/Java-конфиг.",
+   "text": "XML-подход описывает бины, зависимости, scope и init/destroy в `{0}`; он явный, но многословный и {1}. В современных проектах чаще используют {2}/Java-конфиг.",
+   "blanks": [
+    "beans.xml",
+    "не проверяется компилятором",
+    "аннотации"
+   ],
+   "bank": [
+    "beans.xml",
+    "не проверяется компилятором",
+    "аннотации",
+    "application.properties",
+    "проверяется компилятором",
+    "JSP"
+   ]
+  },
+  {
+   "id": "q37-c06",
+   "type": "code_build",
+   "facts": [
+    "q37-f10"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример XML-конфигурации бинов Spring из источника.",
+   "explain": "Сначала идут XML-заголовок и корневой `<beans>` с пространствами имён, затем `<context:component-scan>`, бин `dataSource` с destroy-method и свойствами, `userRepository` с constructor-arg, `userService` со свойствами и в конце `prototypeBean` с scope. Лишние фрагменты меняют scope или подменяют `ref` на `value`.",
+   "language": "xml",
+   "answer": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<beans xmlns=\"http://www.springframework.org/schema/beans\"\n       xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n       xmlns:context=\"http://www.springframework.org/schema/context\"\n",
+    "       xsi:schemaLocation=\"\n         http://www.springframework.org/schema/beans\n         https://www.springframework.org/schema/beans/spring-beans.xsd\n         http://www.springframework.org/schema/context\n         https://www.springframework.org/schema/context/spring-context.xsd\">\n",
+    "\n    <context:component-scan base-package=\"by.bsuir\"/>\n",
+    "\n    <bean id=\"dataSource\" class=\"org.apache.commons.dbcp2.BasicDataSource\"\n          destroy-method=\"close\">\n        <property name=\"url\" value=\"jdbc:postgresql://localhost:5432/demo\"/>\n        <property name=\"username\" value=\"postgres\"/>\n        <property name=\"password\" value=\"postgres\"/>\n    </bean>\n",
+    "\n    <bean id=\"userRepository\" class=\"by.bsuir.JdbcUserRepository\">\n        <constructor-arg ref=\"dataSource\"/>\n    </bean>\n",
+    "\n    <bean id=\"userService\" class=\"by.bsuir.UserService\">\n        <constructor-arg ref=\"userRepository\"/>\n        <property name=\"email\" value=\"admin@example.com\"/>\n        <property name=\"timeout\" value=\"30\"/>\n    </bean>\n",
+    "\n    <bean id=\"prototypeBean\" class=\"by.bsuir.Task\" scope=\"prototype\"/>\n</beans>"
+   ],
+   "extra": [
+    "    <bean id=\"prototypeBean\" class=\"by.bsuir.Task\" scope=\"singleton\"/>",
+    "        <constructor-arg value=\"dataSource\"/>"
+   ]
+  },
+  {
+   "id": "q37-c07",
+   "type": "code_cloze",
+   "facts": [
+    "q37-f10",
+    "q37-f11",
+    "q37-f13"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски во фрагменте XML-конфигурации бинов из источника.",
+   "explain": "У `userService` свойство `email` получает `admin@example.com`, свойство `timeout` — `30`, а `prototypeBean` имеет класс `by.bsuir.Task`. `url` и `username` относятся к другим свойствам, `JdbcUserRepository` — к другому бину, а `60` не является значением `timeout` из источника.",
+   "language": "xml",
+   "code": "    <bean id=\"userService\" class=\"by.bsuir.UserService\">\n        <constructor-arg ref=\"userRepository\"/>\n        <property name=\"{0}\" value=\"admin@example.com\"/>\n        <property name=\"timeout\" value=\"{1}\"/>\n    </bean>\n\n    <bean id=\"prototypeBean\" class=\"by.bsuir.{2}\" scope=\"prototype\"/>",
+   "blanks": [
+    "email",
+    "30",
+    "Task"
+   ],
+   "bank": [
+    "email",
+    "30",
+    "Task",
+    "url",
+    "username",
+    "60",
+    "JdbcUserRepository"
+   ]
+  },
+  {
+   "id": "q37-c08",
+   "type": "match",
+   "facts": [
+    "q37-f11",
+    "q37-f12",
+    "q37-f13",
+    "q37-f14",
+    "q37-f15"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте элементы XML-конфигурации с их атрибутами/возможностями по источнику.",
+   "explain": "`<bean>` поддерживает `id`, `class`, `scope`, `init-method`, `destroy-method`, `lazy-init`; `<constructor-arg>` — `ref`, `value`, `index`, `type`; `<property>` — `name` и `value`/`ref`; для коллекций есть `<list>`, `<set>`, `<map>`, `<props>`; `<import>` принимает `resource`.",
+   "pairs": [
+    [
+     "<bean>",
+     "id, class, scope, init-method, destroy-method, lazy-init"
+    ],
+    [
+     "<constructor-arg>",
+     "ref, value, index, type"
+    ],
+    [
+     "<property>",
+     "name и value/ref"
+    ],
+    [
+     "Коллекции",
+     "<list>, <set>, <map>, <props>"
+    ],
+    [
+     "<import>",
+     "resource=\"...\""
+    ]
+   ]
+  },
+  {
+   "id": "q37-c09",
+   "type": "match",
+   "facts": [
+    "q37-f16",
+    "q37-f17"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте элементы и сокращённые пространства имён XML-конфигурации.",
+   "explain": "`<context:component-scan>` и `<context:property-placeholder>` — элементы context-пространства имён; p-namespace задаёт свойства как `p:name=\"value\"`, c-namespace — конструктор как `c:ref=\"...\"`.",
+   "pairs": [
+    [
+     "<context:component-scan> и <context:property-placeholder>",
+     "элементы context-пространства имён"
+    ],
+    [
+     "p-namespace",
+     "p:name=\"value\""
+    ],
+    [
+     "c-namespace",
+     "c:ref=\"...\""
+    ]
+   ]
+  },
+  {
+   "id": "q37-c10",
+   "type": "code_cloze",
+   "facts": [
+    "q37-f18"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере запуска XML-контекста.",
+   "explain": "Контекст из `beans.xml` создаётся через `ClassPathXmlApplicationContext`, а бин `userService` извлекается вызовом `getBean`. `AnnotationConfigApplicationContext` и другие имена не соответствуют этому примеру.",
+   "language": "java",
+   "code": "ApplicationContext ctx = new {0}(\"beans.xml\");\nUserService service = ctx.getBean(\"{1}\", UserService.class);",
+   "blanks": [
+    "ClassPathXmlApplicationContext",
+    "userService"
+   ],
+   "bank": [
+    "ClassPathXmlApplicationContext",
+    "userService",
+    "AnnotationConfigApplicationContext",
+    "dataSource",
+    "prototypeBean"
+   ]
+  },
+  {
+   "id": "q37-c11",
+   "type": "code_cloze",
+   "facts": [
+    "q37-f19"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере Java-конфигурации.",
+   "explain": "Класс `AppConfig` сканирует пакет `by.bsuir` и объявляет бин `userService(UserRepository repo)`. Остальные варианты не соответствуют аннотации сканирования или имени метода-бина.",
+   "language": "java",
+   "code": "@Configuration\n@ComponentScan(\"{0}\")\npublic class AppConfig {\n    @Bean\n    public DataSource dataSource() { ... }\n\n    @Bean\n    public UserService {1}(UserRepository repo) {\n        return new UserService(repo);\n    }\n}",
+   "blanks": [
+    "by.bsuir",
+    "userService"
+   ],
+   "bank": [
+    "by.bsuir",
+    "userService",
+    "beans.xml",
+    "dataSource",
+    "prototypeBean"
+   ]
+  },
+  {
+   "id": "q37-c12",
+   "type": "match",
+   "facts": [
+    "q37-f20",
+    "q37-f21",
+    "q37-f22",
+    "q37-f23",
+    "q37-f24"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте ситуацию и рекомендуемый подход или замечание по выбору способа создания бина.",
+   "explain": "XML выбирают для legacy/интеграционных сценариев с явным разделением, аннотации — для обычной разработки, Java-конфиг — для сложной логики создания, Boot — стандарт новых приложений; XML и аннотации можно смешивать.",
+   "pairs": [
+    [
+     "XML",
+     "legacy/интеграционные сценарии, явное разделение"
+    ],
+    [
+     "Аннотации",
+     "обычная разработка"
+    ],
+    [
+     "Java-конфиг",
+     "сложная логика создания"
+    ],
+    [
+     "Boot",
+     "стандарт для новых приложений"
+    ],
+    [
+     "XML и аннотации",
+     "можно смешивать"
+    ]
+   ]
+  }
+ ]
+}

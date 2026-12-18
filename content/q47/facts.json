@@ -1,0 +1,239 @@
+{
+ "q": 47,
+ "facts": [
+  {
+   "id": "q47-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Dockerfile — текстовый рецепт образа: базовый образ, зависимости, файлы, команда запуска."
+  },
+  {
+   "id": "q47-f02",
+   "type": "definition",
+   "key": true,
+   "text": "`docker build` выполняет инструкции по слоям и кэширует их; результат — image."
+  },
+  {
+   "id": "q47-f03",
+   "type": "list",
+   "key": true,
+   "text": "Основные инструкции Dockerfile: `FROM`, `WORKDIR`, `COPY`, `RUN`, `ENV`, `EXPOSE`, `USER`, `CMD`, `ENTRYPOINT`."
+  },
+  {
+   "id": "q47-f04",
+   "type": "definition",
+   "key": false,
+   "text": "Для Java используют multi-stage build."
+  },
+  {
+   "id": "q47-f05",
+   "type": "definition",
+   "key": false,
+   "text": "Dockerfile описывает, как собрать образ воспроизводимо."
+  },
+  {
+   "id": "q47-f06",
+   "type": "definition",
+   "key": false,
+   "text": "Каждая инструкция создаёт слой; слои кэшируются."
+  },
+  {
+   "id": "q47-f07",
+   "type": "definition",
+   "key": false,
+   "text": "Dockerfile позволяет версионировать окружение вместе с кодом."
+  },
+  {
+   "id": "q47-f08",
+   "type": "definition",
+   "key": false,
+   "text": "`docker build` читает Dockerfile и контекст (текущий каталог), собирает image."
+  },
+  {
+   "id": "q47-f09",
+   "type": "definition",
+   "key": false,
+   "text": "`FROM` — базовый образ (`eclipse-temurin:21-jre`)."
+  },
+  {
+   "id": "q47-f10",
+   "type": "definition",
+   "key": false,
+   "text": "`WORKDIR` — рабочий каталог."
+  },
+  {
+   "id": "q47-f11",
+   "type": "definition",
+   "key": false,
+   "text": "`COPY` — скопировать файлы из контекста."
+  },
+  {
+   "id": "q47-f12",
+   "type": "definition",
+   "key": false,
+   "text": "`ADD` — как COPY + tar/URL (лучше не злоупотреблять)."
+  },
+  {
+   "id": "q47-f13",
+   "type": "definition",
+   "key": false,
+   "text": "`RUN` — выполнить команду при сборке (установка пакетов)."
+  },
+  {
+   "id": "q47-f14",
+   "type": "definition",
+   "key": false,
+   "text": "`ENV` — переменная окружения."
+  },
+  {
+   "id": "q47-f15",
+   "type": "definition",
+   "key": false,
+   "text": "`ARG` — аргумент сборки (`--build-arg`)."
+  },
+  {
+   "id": "q47-f16",
+   "type": "definition",
+   "key": false,
+   "text": "`EXPOSE` — документирует порт (не публикует)."
+  },
+  {
+   "id": "q47-f17",
+   "type": "definition",
+   "key": false,
+   "text": "`USER` — запуск от непривилегированного пользователя."
+  },
+  {
+   "id": "q47-f18",
+   "type": "definition",
+   "key": false,
+   "text": "`VOLUME` — точка монтирования."
+  },
+  {
+   "id": "q47-f19",
+   "type": "definition",
+   "key": false,
+   "text": "`CMD` — команда по умолчанию (переопределяется)."
+  },
+  {
+   "id": "q47-f20",
+   "type": "definition",
+   "key": false,
+   "text": "`ENTRYPOINT` — основная команда (не переопределяется так легко)."
+  },
+  {
+   "id": "q47-f21",
+   "type": "definition",
+   "key": false,
+   "text": "`HEALTHCHECK` — проверка здоровья."
+  },
+  {
+   "id": "q47-f22",
+   "type": "definition",
+   "key": false,
+   "text": "`LABEL` — метаданные."
+  },
+  {
+   "id": "q47-f23",
+   "type": "definition",
+   "key": false,
+   "text": "`SHELL` — изменить shell для RUN."
+  },
+  {
+   "id": "q47-f24",
+   "type": "code",
+   "key": false,
+   "text": "Пример Dockerfile для Spring Boot (multi-stage):\n```dockerfile\n# stage 1 — сборка\nFROM maven:3.9-eclipse-temurin-21 AS build\nWORKDIR /app\nCOPY pom.xml .\nRUN mvn -B dependency:go-offline\nCOPY src ./src\nRUN mvn -B clean package -DskipTests\n\n# stage 2 — runtime\nFROM eclipse-temurin:21-jre\nWORKDIR /app\nRUN useradd -r -u 1001 appuser\nCOPY --from=build /app/target/app.jar app.jar\nUSER appuser\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]\n```"
+  },
+  {
+   "id": "q47-f25",
+   "type": "definition",
+   "key": false,
+   "text": "Почему multi-stage: в финальный образ не попадают Maven, исходники и кэш — образ меньше и безопаснее."
+  },
+  {
+   "id": "q47-f26",
+   "type": "code",
+   "key": false,
+   "text": "Команды сборки и публикации образа:\n```bash\ndocker build -t myapp:1.0 .\ndocker build -t myapp:1.0 -f Dockerfile.prod .\ndocker build --no-cache -t myapp:1.0 .\ndocker build --build-arg VERSION=1.0 -t myapp:1.0 .\ndocker build --target build -t myapp:build .\ndocker images\ndocker run -p 8080:8080 myapp:1.0\ndocker push registry.example.com/myapp:1.0\n```"
+  },
+  {
+   "id": "q47-f27",
+   "type": "definition",
+   "key": false,
+   "text": "`-t` — имя и тег; `.` — контекст сборки."
+  },
+  {
+   "id": "q47-f28",
+   "type": "list",
+   "key": false,
+   "text": "`.dockerignore` исключает лишние файлы из контекста (`target/`, `.git/`, `node_modules/`), ускоряет сборку и уменьшает образ."
+  },
+  {
+   "id": "q47-f29",
+   "type": "definition",
+   "key": false,
+   "text": "Docker кэширует слой, если не изменилась инструкция и входные файлы."
+  },
+  {
+   "id": "q47-f30",
+   "type": "sequence",
+   "key": false,
+   "text": "Сначала копируют `pom.xml`/`package.json` и ставят зависимости."
+  },
+  {
+   "id": "q47-f31",
+   "type": "sequence",
+   "key": false,
+   "text": "Потом копируют исходники."
+  },
+  {
+   "id": "q47-f32",
+   "type": "sequence",
+   "key": false,
+   "text": "Часто меняющиеся слои — в конце."
+  },
+  {
+   "id": "q47-f33",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: минимальный базовый образ (alpine/distroless/slim), фиксированная версия."
+  },
+  {
+   "id": "q47-f34",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: не запускать от root (`USER`)."
+  },
+  {
+   "id": "q47-f35",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: один процесс на контейнер."
+  },
+  {
+   "id": "q47-f36",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: не хранить секреты в образе (использовать secrets/env)."
+  },
+  {
+   "id": "q47-f37",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: `HEALTHCHECK`, `EXPOSE`, labels."
+  },
+  {
+   "id": "q47-f38",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: использовать `.dockerignore`."
+  },
+  {
+   "id": "q47-f39",
+   "type": "list",
+   "key": false,
+   "text": "Best practice: сканирование уязвимостей (Trivy, Grype)."
+  }
+ ]
+}

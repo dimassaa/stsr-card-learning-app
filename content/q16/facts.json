@@ -1,0 +1,215 @@
+{
+  "q": 16,
+  "facts": [
+    {
+      "id": "q16-f01",
+      "type": "definition",
+      "key": true,
+      "text": "JPA — спецификация (набор интерфейсов, аннотаций, правил) для объектно-реляционного отображения."
+    },
+    {
+      "id": "q16-f02",
+      "type": "other",
+      "key": false,
+      "text": "Пакет JPA — `jakarta.persistence` (ранее `javax.persistence`)."
+    },
+    {
+      "id": "q16-f03",
+      "type": "list",
+      "key": false,
+      "text": "Реализации JPA: Hibernate, EclipseLink, OpenJPA, TopLink."
+    },
+    {
+      "id": "q16-f04",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: отображение классов на таблицы (`@Entity`, `@Table`, `@Column`)."
+    },
+    {
+      "id": "q16-f05",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: управление состоянием объектов (`EntityManager`)."
+    },
+    {
+      "id": "q16-f06",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: JPQL/HQL/Criteria — запросы на уровне сущностей."
+    },
+    {
+      "id": "q16-f07",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: транзакции и блокировки."
+    },
+    {
+      "id": "q16-f08",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: кэширование (1-й и 2-й уровень)."
+    },
+    {
+      "id": "q16-f09",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: ленивая/жадная загрузка, каскады."
+    },
+    {
+      "id": "q16-f10",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: генерация схемы (`hibernate.hbm2ddl.auto`)."
+    },
+    {
+      "id": "q16-f11",
+      "type": "list",
+      "key": false,
+      "text": "Возможность JPA: переносимость между СУБД и провайдерами."
+    },
+    {
+      "id": "q16-f12",
+      "type": "list",
+      "key": false,
+      "text": "Персистенция объектов в Java: JPA/Hibernate (ORM)."
+    },
+    {
+      "id": "q16-f13",
+      "type": "list",
+      "key": false,
+      "text": "Персистенция объектов в Java: JDBC (ручной SQL)."
+    },
+    {
+      "id": "q16-f14",
+      "type": "list",
+      "key": false,
+      "text": "Персистенция объектов в Java: JDO (устаревший)."
+    },
+    {
+      "id": "q16-f15",
+      "type": "list",
+      "key": false,
+      "text": "Персистенция объектов в Java: сериализация (не полноценная персистенция)."
+    },
+    {
+      "id": "q16-f16",
+      "type": "list",
+      "key": false,
+      "text": "Персистенция объектов в Java: NoSQL-драйверы."
+    },
+    {
+      "id": "q16-f17",
+      "type": "definition",
+      "key": true,
+      "text": "ORM (Object-Relational Mapping) — техника преобразования данных между объектной моделью Java и реляционной БД."
+    },
+    {
+      "id": "q16-f18",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели есть наследование, в реляционной — нет наследования."
+    },
+    {
+      "id": "q16-f19",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели идентичность по ссылке/`equals`, в реляционной — только первичный ключ."
+    },
+    {
+      "id": "q16-f20",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели ассоциации ссылками, в реляционной — внешние ключи."
+    },
+    {
+      "id": "q16-f21",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели граф объектов, в реляционной — таблицы/строки."
+    },
+    {
+      "id": "q16-f22",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели инкапсуляция и поведение, в реляционной — данные без поведения."
+    },
+    {
+      "id": "q16-f23",
+      "type": "comparison",
+      "key": false,
+      "text": "Несоответствие моделей: в объектной модели есть полиморфизм, в реляционной — нет полиморфизма."
+    },
+    {
+      "id": "q16-f24",
+      "type": "list",
+      "key": false,
+      "text": "ORM решает несоответствие моделей мэппингом, прокси, наследованием, коллекциями, ленивой загрузкой."
+    },
+    {
+      "id": "q16-f25",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, уровень: JDBC — низкий, SQL вручную; JPA — высокий, ORM."
+    },
+    {
+      "id": "q16-f26",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, код: JDBC — много boilerplate; JPA — минимум для CRUD."
+    },
+    {
+      "id": "q16-f27",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, переносимость: JDBC — SQL зависит от СУБД; JPA — выше (диалект провайдера)."
+    },
+    {
+      "id": "q16-f28",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, контроль SQL: JDBC — полный; JPA — ограничен, можно native SQL."
+    },
+    {
+      "id": "q16-f29",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, кэширование: JDBC — вручную; JPA — 1-й/2-й уровень."
+    },
+    {
+      "id": "q16-f30",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, транзакции: JDBC — `commit`/`rollback`; JPA — декларативные/через `EntityManager`."
+    },
+    {
+      "id": "q16-f31",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, сложные запросы: JDBC — удобно; JPA — JPQL/Criteria/native."
+    },
+    {
+      "id": "q16-f32",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, производительность: JDBC — предсказуема; JPA — зависит от ORM, N+1 и т.п."
+    },
+    {
+      "id": "q16-f33",
+      "type": "comparison",
+      "key": false,
+      "text": "JPA vs JDBC, когда использовать: JDBC — простые/высоконагруженные операции, сложный SQL; JPA — доменная модель, CRUD, средние/крупные проекты."
+    },
+    {
+      "id": "q16-f34",
+      "type": "other",
+      "key": true,
+      "text": "JPA построена поверх JDBC: провайдер использует JDBC-драйвер и соединения."
+    },
+    {
+      "id": "q16-f35",
+      "type": "other",
+      "key": false,
+      "text": "JPA можно комбинировать с JDBC: JPA для сущностей, JDBC/JdbcTemplate для сложных отчётов."
+    }
+  ]
+}

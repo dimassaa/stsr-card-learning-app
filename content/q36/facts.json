@@ -1,0 +1,203 @@
+{
+ "q": 36,
+ "facts": [
+  {
+   "id": "q36-f01",
+   "type": "definition",
+   "key": true,
+   "text": "IoC-контейнер читает конфигурацию, создаёт бины, внедряет зависимости, вызывает init-методы, хранит singleton-бины и уничтожает их при остановке."
+  },
+  {
+   "id": "q36-f02",
+   "type": "sequence",
+   "key": false,
+   "text": "Жизненный цикл бина, шаг 1: загрузка определений — сканирование/конфигурация (`BeanDefinition`)."
+  },
+  {
+   "id": "q36-f03",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 2: Instantiation — вызов конструктора."
+  },
+  {
+   "id": "q36-f04",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 3: Populate properties — внедрение зависимостей."
+  },
+  {
+   "id": "q36-f05",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 4: Aware-интерфейсы — `BeanNameAware`, `BeanFactoryAware`, `ApplicationContextAware`."
+  },
+  {
+   "id": "q36-f06",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 5: `BeanPostProcessor.postProcessBeforeInitialization`."
+  },
+  {
+   "id": "q36-f07",
+   "type": "sequence",
+   "key": true,
+   "text": "Шаг 6: инициализация — `@PostConstruct`; `InitializingBean.afterPropertiesSet()`; `init-method`."
+  },
+  {
+   "id": "q36-f08",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 7: `BeanPostProcessor.postProcessAfterInitialization` — здесь создаются AOP-прокси."
+  },
+  {
+   "id": "q36-f09",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 8: использование — бин готов."
+  },
+  {
+   "id": "q36-f10",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 9: уничтожение — `@PreDestroy`; `DisposableBean.destroy()`; `destroy-method`."
+  },
+  {
+   "id": "q36-f11",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 10: GC — после удаления из контейнера."
+  },
+  {
+   "id": "q36-f12",
+   "type": "code",
+   "key": false,
+   "text": "Пример бина с init/destroy-методами:\n```java\n@Component\npublic class ConnectionPool {\n    @PostConstruct\n    public void init() {\n        // открыть пул\n    }\n\n    @PreDestroy\n    public void close() {\n        // закрыть пул\n    }\n}\n```"
+  },
+  {
+   "id": "q36-f13",
+   "type": "definition",
+   "key": false,
+   "text": "Scope определяет количество экземпляров бина."
+  },
+  {
+   "id": "q36-f14",
+   "type": "list",
+   "key": false,
+   "text": "Scope `singleton` — один на контейнер (по умолчанию), живёт всё приложение."
+  },
+  {
+   "id": "q36-f15",
+   "type": "list",
+   "key": false,
+   "text": "Scope `prototype` — новый на каждый `getBean`/инъекцию, не управляется после создания (destroy не вызывается)."
+  },
+  {
+   "id": "q36-f16",
+   "type": "list",
+   "key": false,
+   "text": "Scope `request` — один на HTTP-запрос, web."
+  },
+  {
+   "id": "q36-f17",
+   "type": "list",
+   "key": false,
+   "text": "Scope `session` — один на HTTP-сессию, web."
+  },
+  {
+   "id": "q36-f18",
+   "type": "list",
+   "key": false,
+   "text": "Scope `application` — один на `ServletContext`, web."
+  },
+  {
+   "id": "q36-f19",
+   "type": "list",
+   "key": false,
+   "text": "Scope `websocket` — один на WebSocket-сессию, web."
+  },
+  {
+   "id": "q36-f20",
+   "type": "code",
+   "key": false,
+   "text": "Пример prototype-бина:\n```java\n@Component\n@Scope(\"prototype\")\npublic class ReportBuilder { }\n```"
+  },
+  {
+   "id": "q36-f21",
+   "type": "list",
+   "key": false,
+   "text": "Singleton по умолчанию создаётся при старте (eager)."
+  },
+  {
+   "id": "q36-f22",
+   "type": "list",
+   "key": false,
+   "text": "`@Lazy` откладывает создание бина до первого обращения."
+  },
+  {
+   "id": "q36-f23",
+   "type": "list",
+   "key": false,
+   "text": "`@Lazy` помогает разорвать циклическую зависимость (но лучше рефакторить)."
+  },
+  {
+   "id": "q36-f24",
+   "type": "definition",
+   "key": true,
+   "text": "`BeanPostProcessor` — точка расширения: позволяет изменить бин до/после инициализации."
+  },
+  {
+   "id": "q36-f25",
+   "type": "list",
+   "key": false,
+   "text": "`@Transactional` на механизме BeanPostProcessor — прокси с begin/commit/rollback."
+  },
+  {
+   "id": "q36-f26",
+   "type": "list",
+   "key": false,
+   "text": "`@Async` — прокси с пулом потоков."
+  },
+  {
+   "id": "q36-f27",
+   "type": "list",
+   "key": false,
+   "text": "`@Cacheable` — прокси с кэшем."
+  },
+  {
+   "id": "q36-f28",
+   "type": "list",
+   "key": false,
+   "text": "`@Secured`/`@PreAuthorize` — прокси с проверкой прав."
+  },
+  {
+   "id": "q36-f29",
+   "type": "list",
+   "key": false,
+   "text": "Внедрение `@Autowired` выполняется через `AutowiredAnnotationBeanPostProcessor`."
+  },
+  {
+   "id": "q36-f30",
+   "type": "list",
+   "key": false,
+   "text": "Прокси создаётся вокруг бина; вызовы через `this` не проходят через прокси."
+  },
+  {
+   "id": "q36-f31",
+   "type": "list",
+   "key": false,
+   "text": "Для JDK-прокси нужен интерфейс; CGLIB проксирует класс (не final)."
+  },
+  {
+   "id": "q36-f32",
+   "type": "list",
+   "key": false,
+   "text": "В Spring MVC может быть root context (сервисы, репозитории) и child context DispatcherServlet (контроллеры, view resolver)."
+  },
+  {
+   "id": "q36-f33",
+   "type": "list",
+   "key": false,
+   "text": "Дочерний контекст видит бины родителя, но не наоборот."
+  }
+ ]
+}

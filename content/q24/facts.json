@@ -1,0 +1,233 @@
+{
+  "q": 24,
+  "facts": [
+    {
+      "id": "q24-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Паттерн проектирования — типовое проверенное решение повторяющейся проблемы проектирования."
+    },
+    {
+      "id": "q24-f02",
+      "type": "classification",
+      "key": true,
+      "text": "GoF делит 23 паттерна проектирования на три группы: порождающие (создание объектов), структурные (композиция классов/объектов) и поведенческие (взаимодействие и распределение обязанностей)."
+    },
+    {
+      "id": "q24-f03",
+      "type": "list",
+      "key": false,
+      "text": "Паттерны дают общий язык команде («здесь Strategy»)."
+    },
+    {
+      "id": "q24-f04",
+      "type": "list",
+      "key": false,
+      "text": "Паттерны позволяют не изобретать решение заново."
+    },
+    {
+      "id": "q24-f05",
+      "type": "list",
+      "key": false,
+      "text": "Паттерны улучшают расширяемость и сопровождаемость."
+    },
+    {
+      "id": "q24-f06",
+      "type": "list",
+      "key": false,
+      "text": "Паттерны помогают соблюдать SOLID."
+    },
+    {
+      "id": "q24-f07",
+      "type": "other",
+      "key": false,
+      "text": "Паттерн — не цель; избыточное применение паттернов усложняет код."
+    },
+    {
+      "id": "q24-f08",
+      "type": "classification",
+      "key": false,
+      "text": "Порождающие (Creational) паттерны решают, как создавать объекты."
+    },
+    {
+      "id": "q24-f09",
+      "type": "classification",
+      "key": false,
+      "text": "Структурные (Structural) паттерны решают, как собирать классы/объекты."
+    },
+    {
+      "id": "q24-f10",
+      "type": "classification",
+      "key": false,
+      "text": "Поведенческие (Behavioral) паттерны решают, как объекты взаимодействуют."
+    },
+    {
+      "id": "q24-f11",
+      "type": "classification",
+      "key": false,
+      "text": "Factory Method (порождающий): интерфейс создания, подклассы решают, какой класс создать."
+    },
+    {
+      "id": "q24-f12",
+      "type": "classification",
+      "key": false,
+      "text": "Abstract Factory (порождающий): семейство связанных объектов без указания конкретных классов."
+    },
+    {
+      "id": "q24-f13",
+      "type": "classification",
+      "key": false,
+      "text": "Builder (порождающий): пошаговое создание сложного объекта."
+    },
+    {
+      "id": "q24-f14",
+      "type": "classification",
+      "key": false,
+      "text": "Prototype (порождающий): клонирование существующего объекта."
+    },
+    {
+      "id": "q24-f15",
+      "type": "classification",
+      "key": false,
+      "text": "Singleton (порождающий): ровно один экземпляр на приложение."
+    },
+    {
+      "id": "q24-f16",
+      "type": "classification",
+      "key": false,
+      "text": "Adapter (структурный): совместимость несовместимых интерфейсов."
+    },
+    {
+      "id": "q24-f17",
+      "type": "classification",
+      "key": false,
+      "text": "Bridge (структурный): разделение абстракции и реализации."
+    },
+    {
+      "id": "q24-f18",
+      "type": "classification",
+      "key": false,
+      "text": "Composite (структурный): древовидная структура «часть-целое»."
+    },
+    {
+      "id": "q24-f19",
+      "type": "classification",
+      "key": false,
+      "text": "Decorator (структурный): динамическое добавление поведения обёрткой."
+    },
+    {
+      "id": "q24-f20",
+      "type": "classification",
+      "key": false,
+      "text": "Facade (структурный): простой интерфейс к сложной подсистеме."
+    },
+    {
+      "id": "q24-f21",
+      "type": "classification",
+      "key": false,
+      "text": "Flyweight (структурный): разделение общего состояния для экономии памяти."
+    },
+    {
+      "id": "q24-f22",
+      "type": "classification",
+      "key": false,
+      "text": "Proxy (структурный): заместитель, контролирующий доступ."
+    },
+    {
+      "id": "q24-f23",
+      "type": "classification",
+      "key": false,
+      "text": "Chain of Responsibility (поведенческий): передача запроса по цепочке обработчиков."
+    },
+    {
+      "id": "q24-f24",
+      "type": "classification",
+      "key": false,
+      "text": "Command (поведенческий): запрос как объект."
+    },
+    {
+      "id": "q24-f25",
+      "type": "classification",
+      "key": false,
+      "text": "Interpreter (поведенческий): интерпретатор языка/выражений."
+    },
+    {
+      "id": "q24-f26",
+      "type": "classification",
+      "key": false,
+      "text": "Iterator (поведенческий): последовательный обход коллекции."
+    },
+    {
+      "id": "q24-f27",
+      "type": "classification",
+      "key": false,
+      "text": "Mediator (поведенческий): централизация взаимодействия."
+    },
+    {
+      "id": "q24-f28",
+      "type": "classification",
+      "key": false,
+      "text": "Memento (поведенческий): сохранение/восстановление состояния."
+    },
+    {
+      "id": "q24-f29",
+      "type": "classification",
+      "key": false,
+      "text": "Observer (поведенческий): подписка на события."
+    },
+    {
+      "id": "q24-f30",
+      "type": "classification",
+      "key": false,
+      "text": "State (поведенческий): поведение зависит от состояния."
+    },
+    {
+      "id": "q24-f31",
+      "type": "classification",
+      "key": false,
+      "text": "Strategy (поведенческий): взаимозаменяемые алгоритмы."
+    },
+    {
+      "id": "q24-f32",
+      "type": "classification",
+      "key": false,
+      "text": "Template Method (поведенческий): каркас алгоритма с переопределяемыми шагами."
+    },
+    {
+      "id": "q24-f33",
+      "type": "classification",
+      "key": false,
+      "text": "Visitor (поведенческий): операция над структурой без изменения классов."
+    },
+    {
+      "id": "q24-f34",
+      "type": "classification",
+      "key": false,
+      "text": "Архитектурные паттерны: MVC, Layered, Repository, DAO, Microservices, Event-Driven, CQRS."
+    },
+    {
+      "id": "q24-f35",
+      "type": "classification",
+      "key": false,
+      "text": "Интеграционные паттерны: DTO, Gateway, Service Layer."
+    },
+    {
+      "id": "q24-f36",
+      "type": "classification",
+      "key": false,
+      "text": "Параллельные паттерны: Producer-Consumer, Thread Pool, Reactor."
+    },
+    {
+      "id": "q24-f37",
+      "type": "comparison",
+      "key": false,
+      "text": "Связь с курсом: DAO — инкапсуляция доступа к данным; MVC — разделение модели/представления/контроллера; Filter — Chain of Responsibility; Spring Events — Observer; Spring DI — IoC/Factory; Hibernate Proxy — Proxy."
+    },
+    {
+      "id": "q24-f38",
+      "type": "list",
+      "key": false,
+      "text": "Цели паттернов: переиспользование, слабая связанность, понятный словарь, сопровождаемость."
+    }
+  ]
+}

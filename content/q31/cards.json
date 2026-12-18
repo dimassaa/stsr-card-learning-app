@@ -1,0 +1,153 @@
+{
+ "q": 31,
+ "cards": [
+  {"id": "q31-c01", "type": "choice4", "facts": ["q31-f01"], "level": 1,
+   "prompt": "Что такое фильтр сервлетов?",
+   "explain": "Filter — серверный препроцессор запроса и постпроцессор ответа: через него запрос проходит до сервлета, а ответ — после него. Остальные варианты описывают слушателя, HandlerMapping и JSP.",
+   "options": ["Объект, через который запрос проходит до сервлета, а ответ — после него", "Объект, получающий события жизненного цикла контекста и сессий", "Компонент Spring MVC, который определяет контроллер по URL и HTTP-методу", "Текстовый шаблон с Java-вставками, компилируемый контейнером в сервлет"],
+   "answer": 0},
+
+  {"id": "q31-c02", "type": "cloze", "facts": ["q31-f01", "q31-f02"], "level": 2,
+   "prompt": "Заполните описание фильтра и паттерна, который он реализует.",
+   "explain": "Filter — серверный препроцессор запроса/постпроцессор ответа; фильтры реализуют Chain of Responsibility: каждый вызывает `chain.doFilter(request, response)`, а последний элемент цепочки — сервлет.",
+   "text": "Фильтр реализует паттерн {0}: каждый фильтр вызывает {1}, передавая управление следующему, а последний элемент цепочки — {2}.",
+   "blanks": ["Chain of Responsibility", "chain.doFilter(request, response)", "сервлет"],
+   "bank": ["Chain of Responsibility", "chain.doFilter(request, response)", "сервлет", "Front Controller", "response.sendRedirect()", "фильтр"]},
+
+  {"id": "q31-c03", "type": "choice4", "facts": ["q31-f02"], "level": 1,
+   "prompt": "Кто является последним элементом цепочки фильтров при вызове `chain.doFilter()`?",
+   "explain": "Последним элементом цепочки Chain of Responsibility является сервлет. Слушатель реагирует на события, JSP — представление, ViewResolver ищет view.",
+   "options": ["Сервлет", "Слушатель", "JSP-страница", "ViewResolver"],
+   "answer": 0},
+
+  {"id": "q31-c04", "type": "code_build", "facts": ["q31-f02", "q31-f03"], "level": 2,
+   "prompt": "Соберите код фильтра `AuthFilter`: `@WebFilter(\"/*\")`, проверка сессии с прерыванием цепочки и редиректом на `/login`, иначе передача запроса дальше через `chain.doFilter`.",
+   "explain": "Фильтр помечен `@WebFilter(\"/*\")` и реализует `Filter` с методами init/doFilter/destroy. В `doFilter` проверяется отсутствие сессии, при отсутствии — redirect и return (цепочка прервана), иначе вызывается `chain.doFilter(req, res)`.",
+   "language": "java",
+   "answer": [
+    "@WebFilter(\"/*\")\npublic class AuthFilter implements Filter {\n    @Override\n    public void init(FilterConfig config) { }\n",
+    "\n    @Override\n    public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)\n            throws IOException, ServletException {\n        HttpServletRequest request = (HttpServletRequest) req;\n        HttpServletResponse response = (HttpServletResponse) res;\n",
+    "\n        if (request.getSession(false) == null) {\n            response.sendRedirect(request.getContextPath() + \"/login\");\n            return; // цепочка прервана, сервлет не вызывается\n        }\n",
+    "\n        chain.doFilter(req, res); // передать дальше\n        // здесь можно обработать ответ после сервлета\n    }\n",
+    "\n    @Override\n    public void destroy() { }\n}"
+   ],
+   "extra": [
+    "        if (request.getSession(false) == null) {\n            response.sendRedirect(request.getContextPath() + \"/login\");\n        }\n",
+    "        chain.doFilter(req, res);\n        response.getWriter().write(\"ok\");\n",
+    "    @Override\n    public void init() { }\n"
+   ]},
+
+  {"id": "q31-c05", "type": "multi", "facts": ["q31-f04", "q31-f05", "q31-f06", "q31-f07"], "level": 2,
+   "prompt": "Что может сделать фильтр в цепочке Chain of Responsibility? Выберите все верные варианты.",
+   "explain": "Фильтр может изменить request/response, пропустить запрос дальше через chain.doFilter, прервать цепочку (не вызывая doFilter) и самостоятельно сформировать ответ, а также выполнить логику до и после следующего обработчика. Фильтр не заменяет сервлет без forward и не меняет URL браузера напрямую.",
+   "options": ["изменить request/response", "пропустить запрос дальше через chain.doFilter", "прервать цепочку, не вызывая doFilter, и сам сформировать ответ", "выполнить логику до и после следующего обработчика", "заменить сервлет и вернуть JSP без forward", "заставить клиента выполнить новый HTTP-запрос", "изменить URL браузера без ответа клиенту"],
+   "answer": [0, 1, 2, 3]},
+
+  {"id": "q31-c06", "type": "choice4", "facts": ["q31-f06"], "level": 1,
+   "prompt": "Как фильтр может прервать цепочку и сам сформировать ответ?",
+   "explain": "Чтобы прервать цепочку, фильтр не вызывает `chain.doFilter()` и сам формирует ответ — тогда сервлет не вызывается. Остальные варианты либо продолжают цепочку, либо не формируют ответ.",
+   "options": ["Не вызывать chain.doFilter() и самому сформировать ответ", "Вызвать chain.doFilter() дважды и вернуть ответ", "Вызвать response.sendRedirect() после chain.doFilter()", "Не вызывать chain.doFilter() и завершить метод без формирования ответа"],
+   "answer": 0},
+
+  {"id": "q31-c07", "type": "order", "facts": ["q31-f09"], "level": 2,
+   "prompt": "Расставьте порядок прохождения запроса и ответа через цепочку из двух фильтров.",
+   "explain": "Сначала запрос проходит Filter1, затем Filter2, затем сервлет; ответ обрабатывается в обратном порядке: Filter2 (after), затем Filter1 (after).",
+   "items": ["Filter1 (до)", "Filter2 (до)", "Servlet", "Filter2 (after)", "Filter1 (after)"]},
+
+  {"id": "q31-c08", "type": "choice4", "facts": ["q31-f08"], "level": 1,
+   "prompt": "Чем определяется порядок вызова фильтров?",
+   "explain": "Порядок задаётся порядком объявления в web.xml или аннотациями, но порядок аннотаций не гарантирован — лучше web.xml или @Order в Spring. Варианты про chain.doFilter, регистрацию сервлетов и алфавит классов не из источника.",
+   "options": ["Порядком в web.xml или аннотациями (порядок аннотаций не гарантирован)", "Порядком вызова chain.doFilter() относительно return в методе doFilter", "Порядком регистрации сервлетов в дескрипторе развёртывания web.xml", "Автоматически по алфавиту имён классов, реализующих интерфейс Filter"],
+   "answer": 0},
+
+  {"id": "q31-c09", "type": "cloze", "facts": ["q31-f08", "q31-f09"], "level": 2,
+   "prompt": "Заполните правила порядка вызова фильтров и цепочки.",
+   "explain": "Порядок фильтров задаётся web.xml (`<filter-mapping>`) или аннотациями, но порядок аннотаций не гарантирован — лучше web.xml или @Order в Spring. Последний элемент цепочки — Servlet, затем фильтры обрабатывают ответ в обратном порядке.",
+   "text": "Порядок вызова фильтров определяется порядком объявления в `web.xml` (`<filter-mapping>`) или аннотациями; порядок аннотаций не гарантирован — лучше `web.xml`/{0} в Spring. Цепочка: Filter1 → Filter2 → ... → {1} → Filter2 (after) → Filter1 (after).",
+   "blanks": ["@Order", "Servlet"],
+   "bank": ["@Order", "Servlet", "@WebFilter", "@WebListener", "JSP", "Filter", "слушатель"]},
+
+  {"id": "q31-c10", "type": "cloze", "facts": ["q31-f10", "q31-f11", "q31-f12", "q31-f13", "q31-f14", "q31-f15", "q31-f16", "q31-f17"], "level": 2,
+   "prompt": "Восстановите типовые задачи фильтров сервлетов.",
+   "explain": "Фильтры применяют для аутентификации/авторизации, логирования и метрик, установки кодировки (CharacterEncodingFilter), CORS, сжатия/gzip, кэширования, защиты от XSS/CSRF, аудита и request-id.",
+   "text": "Типовые задачи фильтров: {0}/авторизация; логирование и {1}; установка кодировки (`CharacterEncodingFilter`); {2}; сжатие/gzip; кэширование; защита от XSS/{3}; аудит, request-id.",
+   "blanks": ["аутентификация", "метрики", "CORS", "CSRF"],
+   "bank": ["аутентификация", "метрики", "CORS", "CSRF", "шифрование", "сессии", "JSON", "SQL"]},
+
+  {"id": "q31-c11", "type": "match", "facts": ["q31-f19", "q31-f20", "q31-f21", "q31-f22"], "level": 2,
+   "prompt": "Сопоставьте интерфейс слушателя с событием, которое он обрабатывает.",
+   "explain": "ServletContextListener обрабатывает старт/остановку приложения, HttpSessionListener — создание/уничтожение сессии, ServletRequestListener — начало/конец запроса, ServletContextAttributeListener — изменение атрибутов контекста.",
+   "pairs": [
+    ["ServletContextListener", "старт/остановка приложения (contextInitialized/contextDestroyed)"],
+    ["HttpSessionListener", "создание/уничтожение сессии"],
+    ["ServletRequestListener", "начало/конец запроса"],
+    ["ServletContextAttributeListener", "изменение атрибутов контекста"]
+   ]},
+
+  {"id": "q31-c12", "type": "match", "facts": ["q31-f23", "q31-f24", "q31-f25"], "level": 2,
+   "prompt": "Сопоставьте интерфейс слушателя с событием, которое он обрабатывает.",
+   "explain": "HttpSessionAttributeListener отслеживает изменение атрибутов сессии, HttpSessionBindingListener — привязку/отвязку объекта к сессии, HttpSessionActivationListener — passivation/activation сессии.",
+   "pairs": [
+    ["HttpSessionAttributeListener", "изменение атрибутов сессии"],
+    ["HttpSessionBindingListener", "объект привязан/отвязан к сессии"],
+    ["HttpSessionActivationListener", "passivation/activation сессии"]
+   ]},
+
+  {"id": "q31-c13", "type": "input", "facts": ["q31-f18"], "level": 2,
+   "prompt": "Как называется объект, получающий события жизненного цикла в сервлет-контейнере?",
+   "explain": "Такой объект называется Listener (слушатель): он получает события жизненного цикла контекста, сессии или запроса.",
+   "accept": ["Listener", "слушатель"]},
+
+  {"id": "q31-c14", "type": "cloze", "facts": ["q31-f26"], "level": 2,
+   "prompt": "Заполните применение слушателей.",
+   "explain": "Слушатели применяются для инициализации пулов/конфигурации при старте, очистки при остановке, подсчёта активных сессий, аудита и загрузки кэша.",
+   "text": "Слушатели применяются для: инициализация пулов/конфигурации при {0}, очистка при {1}, подсчёт активных {2}, аудит, загрузка {3}.",
+   "blanks": ["старте", "остановке", "сессий", "кэша"],
+   "bank": ["старте", "остановке", "сессий", "кэша", "запросах", "ошибках", "фильтров", "контекста"]},
+
+  {"id": "q31-c15", "type": "code_cloze", "facts": ["q31-f18", "q31-f19", "q31-f27"], "level": 2,
+   "prompt": "Заполните пропуски в слушателе контекста, сохраняющем время старта в атрибут `startedAt`.",
+   "explain": "Класс помечается `@WebListener` и реализует `ServletContextListener`; в `contextInitialized` через `ServletContextEvent` в контекст кладётся `Instant.now()`.",
+   "language": "java",
+   "code": "{0}\npublic class AppListener implements {1} {\n    @Override\n    public void {2}(ServletContextEvent sce) {\n        sce.getServletContext().setAttribute(\"startedAt\", Instant.{3}());\n    }\n    @Override\n    public void contextDestroyed(ServletContextEvent sce) { }\n}",
+   "blanks": ["@WebListener", "ServletContextListener", "contextInitialized", "now"],
+   "bank": ["@WebListener", "ServletContextListener", "contextInitialized", "now", "@WebFilter", "HttpSessionListener", "contextDestroyed", "Instant"]},
+
+  {"id": "q31-c16", "type": "sort", "facts": ["q31-f28", "q31-f29", "q31-f30", "q31-f31"], "level": 2,
+   "prompt": "Разложите объекты и время жизни по областям видимости (scope) атрибутов.",
+   "explain": "request использует HttpServletRequest и живёт один запрос; session — HttpSession и живёт сессию (timeout/инвалидация); application — ServletContext и живёт жизнь приложения; page — PageContext и живёт текущую JSP-страницу.",
+   "groups": ["request", "session", "application", "page"],
+   "items": [
+    ["`HttpServletRequest`", 0],
+    ["`HttpSession`", 1],
+    ["`ServletContext`", 2],
+    ["`PageContext` (JSP)", 3],
+    ["один запрос", 0],
+    ["сессия (timeout/инвалидация)", 1],
+    ["жизнь приложения", 2],
+    ["текущая JSP-страница", 3]
+   ]},
+
+  {"id": "q31-c17", "type": "match", "facts": ["q31-f28", "q31-f29", "q31-f30", "q31-f31"], "level": 2,
+   "prompt": "Сопоставьте область видимости атрибутов с её видимостью.",
+   "explain": "request-атрибуты видны в сервлете, при forward и в JSP; session — во всех запросах одного клиента; application — для всех пользователей/сессий; page — только на странице.",
+   "pairs": [
+    ["request", "сервлет + forward + JSP"],
+    ["session", "все запросы одного клиента"],
+    ["application", "все пользователи/сессии"],
+    ["page", "только страница"]
+   ]},
+
+  {"id": "q31-c18", "type": "multi", "facts": ["q31-f32", "q31-f33", "q31-f34"], "level": 2,
+   "prompt": "Какие утверждения о потокобезопасности атрибутов верны? Выберите все верные варианты.",
+   "explain": "application-атрибуты общие для всех потоков — нужна синхронизация/immutable; session может обрабатываться параллельно — осторожно с изменяемыми объектами; request-атрибуты безопасны в рамках потока. Остальные утверждения противоречат источнику.",
+   "options": ["application-атрибуты общие для всех потоков — нужна синхронизация/immutable", "session может обрабатываться параллельно — осторожно с изменяемыми объектами", "request-атрибуты безопасны в рамках потока", "session-атрибуты можно безопасно изменять из параллельных запросов без синхронизации", "request-атрибуты требуют синхронизации для каждого потока", "application-атрибуты создаются отдельно для каждого пользователя"],
+   "answer": [0, 1, 2]},
+
+  {"id": "q31-c19", "type": "code_input", "facts": ["q31-f03"], "level": 2,
+   "prompt": "Напишите аннотацию, регистрирующую фильтр для всех URL.",
+   "explain": "В примере фильтр регистрируется аннотацией `@WebFilter(\"/*\")` — шаблон `/*` означает все URL.",
+   "language": "java",
+   "accept": ["@WebFilter(\"/*\")", "@WebFilter(value = \"/*\")", "@WebFilter(urlPatterns = \"/*\")", "@WebFilter(value=\"/*\")", "@WebFilter(urlPatterns=\"/*\")", "@WebFilter(urlPatterns = {\"/*\"})", "@WebFilter(urlPatterns={\"/*\"})"]}
+ ]
+}

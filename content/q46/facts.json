@@ -1,0 +1,173 @@
+{
+ "q": 46,
+ "facts": [
+  {
+   "id": "q46-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Docker — клиент-серверная платформа: CLI (`docker`) отправляет команды через REST API/socket демону `dockerd`."
+  },
+  {
+   "id": "q46-f02",
+   "type": "definition",
+   "key": false,
+   "text": "dockerd управляет образами, сетями, томами и через `containerd` запускает контейнеры."
+  },
+  {
+   "id": "q46-f03",
+   "type": "definition",
+   "key": false,
+   "text": "`runc` — низкоуровневый OCI-runtime: создаёт процесс, namespace, cgroups, mounts, capabilities (по OCI-спецификации)."
+  },
+  {
+   "id": "q46-f04",
+   "type": "definition",
+   "key": false,
+   "text": "Registry (Docker Hub) хранит образы; при `docker run` отсутствующий образ скачивается из registry."
+  },
+  {
+   "id": "q46-f05",
+   "type": "definition",
+   "key": false,
+   "text": "Docker Client — CLI/API-клиент (`docker build`, `run`, `pull`, `push`), общается с демоном по Unix socket/TCP."
+  },
+  {
+   "id": "q46-f06",
+   "type": "definition",
+   "key": false,
+   "text": "Docker Daemon (dockerd) — фоновый процесс: API, управление образами/контейнерами/сетями/томами, аутентификация registry."
+  },
+  {
+   "id": "q46-f07",
+   "type": "definition",
+   "key": false,
+   "text": "containerd — высокоуровневый runtime: жизненный цикл контейнеров, образы, snapshots, задачи."
+  },
+  {
+   "id": "q46-f08",
+   "type": "definition",
+   "key": false,
+   "text": "Docker Registry — хранилище образов (Docker Hub, GHCR, ECR, Harbor); теги и digest’ы."
+  },
+  {
+   "id": "q46-f09",
+   "type": "definition",
+   "key": false,
+   "text": "Image — неизменяемый шаблон из слоёв."
+  },
+  {
+   "id": "q46-f10",
+   "type": "definition",
+   "key": false,
+   "text": "Container — запущенный экземпляр образа + writable layer."
+  },
+  {
+   "id": "q46-f11",
+   "type": "definition",
+   "key": false,
+   "text": "Volume — постоянное хранилище вне контейнера."
+  },
+  {
+   "id": "q46-f12",
+   "type": "definition",
+   "key": false,
+   "text": "Network — bridge/host/overlay/macvlan, DNS-имена контейнеров."
+  },
+  {
+   "id": "q46-f13",
+   "type": "definition",
+   "key": false,
+   "text": "Compose — декларативное управление несколькими контейнерами."
+  },
+  {
+   "id": "q46-f14",
+   "type": "code",
+   "key": false,
+   "text": "Схема архитектуры Docker:\n```text\ndocker CLI → dockerd (REST API) → containerd → runc → container\n                     ↓\n                Registry (pull/push)\n```"
+  },
+  {
+   "id": "q46-f15",
+   "type": "definition",
+   "key": false,
+   "text": "Docker использует client-server: клиент может быть на другой машине (`DOCKER_HOST`), демон — локально или удалённо."
+  },
+  {
+   "id": "q46-f16",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 1 `docker run`: CLI парсит команду и отправляет запрос демону (`POST /containers/create`, затем `/start`)."
+  },
+  {
+   "id": "q46-f17",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 2 `docker run`: dockerd проверяет локальный образ; если его нет — обращается в Registry, аутентифицируется и скачивает слои (по digest)."
+  },
+  {
+   "id": "q46-f18",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 3 `docker run`: containerd создаёт snapshot/rootfs из слоёв и готовит OCI-спеку (namespaces, cgroups, mounts, env, cmd)."
+  },
+  {
+   "id": "q46-f19",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 4 `docker run`: runc создаёт процесс — `clone` с namespace, применяет cgroups/limits, pivots root, запускает entrypoint/cmd."
+  },
+  {
+   "id": "q46-f20",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 5 `docker run`: dockerd подключает сеть (bridge/veth), пробрасывает порты (`-p`), монтирует volumes."
+  },
+  {
+   "id": "q46-f21",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 6 `docker run`: контейнер работает; логи/статус идут через containerd/dockerd; CLI может подключиться (`logs`, `exec`)."
+  },
+  {
+   "id": "q46-f22",
+   "type": "sequence",
+   "key": false,
+   "text": "Шаг 7 `docker run`: при остановке — SIGTERM, затем SIGKILL; writable layer удаляется (если не volume)."
+  },
+  {
+   "id": "q46-f23",
+   "type": "code",
+   "key": false,
+   "text": "Команды проверки Docker:\n```bash\ndocker version\ndocker info\ndocker images\ndocker ps -a\ndocker run -d -p 8080:80 --name web nginx:latest\ndocker logs -f web\ndocker exec -it web sh\ndocker stop web && docker rm web\n```"
+  },
+  {
+   "id": "q46-f24",
+   "type": "definition",
+   "key": true,
+   "text": "Docker Client ничего не запускает сам."
+  },
+  {
+   "id": "q46-f25",
+   "type": "definition",
+   "key": false,
+   "text": "dockerd — оркестратор верхнего уровня."
+  },
+  {
+   "id": "q46-f26",
+   "type": "definition",
+   "key": false,
+   "text": "containerd — менеджер lifecycle."
+  },
+  {
+   "id": "q46-f27",
+   "type": "definition",
+   "key": false,
+   "text": "runc — фактический создатель процесса."
+  },
+  {
+   "id": "q46-f28",
+   "type": "definition",
+   "key": false,
+   "text": "registry — источник образов."
+  }
+ ]
+}

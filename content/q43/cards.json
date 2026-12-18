@@ -1,0 +1,412 @@
+{
+  "q": 43,
+  "cards": [
+    {
+      "id": "q43-c01",
+      "type": "choice4",
+      "facts": [
+        "q43-f01"
+      ],
+      "level": 1,
+      "prompt": "Что делает Spring Data JPA по отношению к репозиториям?",
+      "explain": "Spring Data JPA сканирует интерфейсы-репозитории и создаёт их реализации. Ближайший неверный вариант — «заменяет Hibernate»: Spring Data JPA является надстройкой и использует Hibernate как провайдер.",
+      "options": [
+        "генерирует реализации по интерфейсам репозиториев",
+        "компилирует JPQL-запросы в байт-код при сборке",
+        "заменяет Hibernate собственной ORM-реализацией",
+        "выполняет только native SQL без поддержки интерфейсов"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q43-c02",
+      "type": "cloze",
+      "facts": [
+        "q43-f01"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании Spring Data JPA.",
+      "explain": "Spring Data JPA — абстракция над JPA, которая генерирует реализации репозиториев по интерфейсам. «Провайдер» — неверный вариант: провайдером ORM выступает Hibernate, а «спецификация» — это сама JPA, над которой Spring Data JPA строит абстракцию.",
+      "text": "Spring Data JPA — {0} над JPA, которая генерирует {1} репозиториев по интерфейсам: CRUD, пагинация, сортировка, запросы по именам методов, `@Query`.",
+      "blanks": [
+        "абстракция",
+        "реализации"
+      ],
+      "bank": [
+        "абстракция",
+        "реализации",
+        "провайдер",
+        "фабрика",
+        "стандарт",
+        "спецификация"
+      ]
+    },
+    {
+      "id": "q43-c03",
+      "type": "input",
+      "facts": [
+        "q43-f18"
+      ],
+      "level": 2,
+      "prompt": "Какой ORM-провайдер Spring Data JPA использует по умолчанию?",
+      "explain": "По умолчанию Spring Data JPA использует Hibernate, но может работать и с EclipseLink и другими провайдерами.",
+      "accept": [
+        "Hibernate",
+        "Hibernate ORM"
+      ]
+    },
+    {
+      "id": "q43-c04",
+      "type": "choice4",
+      "facts": [
+        "q43-f18"
+      ],
+      "level": 1,
+      "prompt": "Как Spring Data JPA соотносится с Hibernate?",
+      "explain": "Spring Data JPA — надстройка над JPA, использующая Hibernate как провайдер по умолчанию. Вариант про замену Hibernate неверен: Spring Data JPA не заменяет провайдер, а упрощает слой доступа.",
+      "options": [
+        "надстройка над JPA с Hibernate-провайдером",
+        "замена Hibernate собственной реализацией JPA",
+        "часть Hibernate без поддержки JPA-интерфейсов",
+        "альтернатива JPA только для native-запросов"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q43-c05",
+      "type": "code_build",
+      "facts": [
+        "q43-f10"
+      ],
+      "level": 2,
+      "prompt": "Соберите XML-фрагмент зависимости Maven для стартера Spring Data JPA из фрагментов в правильном порядке.",
+      "explain": "Внутри `<dependency>` сначала указывается `<groupId>` `org.springframework.boot`, затем `<artifactId>` `spring-boot-starter-data-jpa`, после чего блок закрывается. Лишние фрагменты относятся к другим стартерам и группам.",
+      "language": "xml",
+      "answer": [
+        "<dependency>\n",
+        "  <groupId>org.springframework.boot</groupId>\n",
+        "  <artifactId>spring-boot-starter-data-jpa</artifactId>\n",
+        "</dependency>"
+      ],
+      "extra": [
+        "  <artifactId>spring-boot-starter-security</artifactId>\n",
+        "  <groupId>org.hibernate.orm</groupId>\n"
+      ]
+    },
+    {
+      "id": "q43-c06",
+      "type": "code_build",
+      "facts": [
+        "q43-f19"
+      ],
+      "level": 2,
+      "prompt": "Соберите объявление интерфейса `CrudRepository` из фрагментов в правильном порядке.",
+      "explain": "Фрагменты идут в порядке объявления из источника: заголовок интерфейса с `save`/`saveAll`, затем методы поиска и проверки существования, затем `count`, удаление по одному и по идентификаторам, в конце — пакетное `deleteAll` и закрывающая скобка. Лишние фрагменты взяты из `JpaRepository`: `flush`, `saveAndFlush` и `findAll(Sort)`.",
+      "language": "java",
+      "answer": [
+        "public interface CrudRepository<T, ID> extends Repository<T, ID> {\n    <S extends T> S save(S entity);\n    <S extends T> Iterable<S> saveAll(Iterable<S> entities);\n",
+        "    Optional<T> findById(ID id);\n    boolean existsById(ID id);\n    Iterable<T> findAll();\n    Iterable<T> findAllById(Iterable<ID> ids);\n",
+        "    long count();\n    void deleteById(ID id);\n    void delete(T entity);\n    void deleteAllById(Iterable<? extends ID> ids);\n",
+        "    void deleteAll(Iterable<? extends T> entities);\n    void deleteAll();\n}"
+      ],
+      "extra": [
+        "    void flush();\n    <S extends T> S saveAndFlush(S entity);\n",
+        "    List<T> findAll(Sort sort);\n"
+      ]
+    },
+    {
+      "id": "q43-c07",
+      "type": "code_build",
+      "facts": [
+        "q43-f20"
+      ],
+      "level": 2,
+      "prompt": "Соберите объявление интерфейса `JpaRepository` из фрагментов в правильном порядке.",
+      "explain": "Сначала объявляются наследуемые интерфейсы, затем `flush` и flush-сохранение, batch-удаление, `getReferenceById` и перегруженные `findAll`, в конце `count` и закрывающая скобка. Лишние фрагменты относятся к `CrudRepository`.",
+      "language": "java",
+      "answer": [
+        "public interface JpaRepository<T, ID> extends ListCrudRepository<T, ID>,\n        ListPagingAndSortingRepository<T, ID>, QueryByExampleExecutor<T> {\n",
+        "    void flush();\n    <S extends T> S saveAndFlush(S entity);\n    <S extends T> List<S> saveAllAndFlush(Iterable<S> entities);\n",
+        "    void deleteAllInBatch(Iterable<T> entities);\n    void deleteAllByIdInBatch(Iterable<ID> ids);\n    void deleteAllInBatch();\n",
+        "    T getReferenceById(ID id); // ранее getOne\n    List<T> findAll();\n    List<T> findAll(Sort sort);\n    Page<T> findAll(Pageable pageable);\n    <S extends T> List<S> findAll(Example<S> example);\n",
+        "    long count();\n}"
+      ],
+      "extra": [
+        "    Optional<T> findById(ID id);\n    boolean existsById(ID id);\n",
+        "    void deleteAll();\n"
+      ]
+    },
+    {
+      "id": "q43-c08",
+      "type": "code_cloze",
+      "facts": [
+        "q43-f11"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в примере репозитория Spring Data JPA из источника.",
+      "explain": "Репозиторий наследует `JpaRepository`, пагинированный метод возвращает `Page`, а изменяющий запрос помечается `@Modifying`. `CrudRepository` дал бы другой набор наследуемых методов, `List` — другой тип возврата, `@Param` — аннотация параметра запроса, а `@Transactional` не является аннотацией из этого примера.",
+      "language": "java",
+      "code": "public interface UserRepository extends {0}<User, Long> {\n    List<User> findByLastName(String lastName);\n    Optional<User> findByEmailIgnoreCase(String email);\n    {1}<User> findByActiveTrue(Pageable pageable);\n\n    @Query(\"select u from User u where u.age > :age\")\n    List<User> findOlderThan(@Param(\"age\") int age);\n\n    @{2}\n    @Query(\"update User u set u.active = false where u.lastLogin < :date\")\n    int deactivateInactive(@Param(\"date\") LocalDate date);\n}",
+      "blanks": [
+        "JpaRepository",
+        "Page",
+        "Modifying"
+      ],
+      "bank": [
+        "JpaRepository",
+        "Page",
+        "Modifying",
+        "CrudRepository",
+        "List",
+        "Transactional",
+        "Param"
+      ]
+    },
+    {
+      "id": "q43-c09",
+      "type": "choice4",
+      "facts": [
+        "q43-f21"
+      ],
+      "level": 1,
+      "prompt": "Какая операция есть у `JpaRepository`, но отсутствует у `CrudRepository`?",
+      "explain": "`JpaRepository` добавляет JPA-специфичные операции, включая batch-удаление `deleteAllInBatch()`. `save`, `findById` и `count` уже входят в базовый `CrudRepository`.",
+      "options": [
+        "batch-удаление через `deleteAllInBatch()`",
+        "сохранение сущности через `save(S entity)`",
+        "поиск по идентификатору через `findById(ID id)`",
+        "подсчёт количества через `count()`"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q43-c10",
+      "type": "multi",
+      "facts": [
+        "q43-f21"
+      ],
+      "level": 2,
+      "prompt": "Какие методы и возможности добавляет `JpaRepository` по сравнению с `CrudRepository`?",
+      "explain": "`JpaRepository` добавляет `flush`, `getReferenceById`, batch-удаление, пагинацию/сортировку и `Example`. `findById` и `count` уже предоставляет `CrudRepository`.",
+      "options": [
+        "`Optional<T> findById(ID id)`",
+        "`void flush()`",
+        "`long count()`",
+        "`T getReferenceById(ID id)`",
+        "пагинация и сортировка",
+        "`void deleteAllInBatch()`"
+      ],
+      "answer": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "q43-c11",
+      "type": "sort",
+      "facts": [
+        "q43-f12",
+        "q43-f13",
+        "q43-f14",
+        "q43-f15",
+        "q43-f16"
+      ],
+      "level": 2,
+      "prompt": "Распределите характеристики по группам: Hibernate или Spring Data JPA.",
+      "explain": "Hibernate — ORM-реализация JPA с API `Session`/`EntityManager`, ручным CRUD и HQL/Criteria/native. Spring Data JPA — абстракция над JPA с интерфейсами репозиториев, автоматическим CRUD и derived queries/`@Query`.",
+      "groups": [
+        "Hibernate",
+        "Spring Data JPA"
+      ],
+      "items": [
+        [
+          "ORM-реализация JPA",
+          0
+        ],
+        [
+          "абстракция над JPA",
+          1
+        ],
+        [
+          "API `Session`, `EntityManager`, HQL",
+          0
+        ],
+        [
+          "API в виде интерфейсов репозиториев",
+          1
+        ],
+        [
+          "CRUD вручную или через `Session`",
+          0
+        ],
+        [
+          "CRUD автоматически",
+          1
+        ],
+        [
+          "запросы HQL/Criteria/native",
+          0
+        ],
+        [
+          "derived queries, `@Query`, Criteria",
+          1
+        ],
+        [
+          "конфигурация `SessionFactory`, диалект",
+          0
+        ],
+        [
+          "Boot autoconfig, `spring.jpa.*`",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q43-c12",
+      "type": "cloze",
+      "facts": [
+        "q43-f17"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в сравнении областей применения Hibernate и Spring Data JPA.",
+      "explain": "Hibernate выбирают для случая «тонкий контроль, сложный ORM», а Spring Data JPA — для «стандартный слой данных». Остальные варианты банка не указаны в строке «Когда» таблицы сравнения источника.",
+      "text": "Согласно сравнению, Hibernate выбирают для случая «{0}», а Spring Data JPA — для случая «{1}».",
+      "blanks": [
+        "тонкий контроль, сложный ORM",
+        "стандартный слой данных"
+      ],
+      "bank": [
+        "тонкий контроль, сложный ORM",
+        "стандартный слой данных",
+        "ручное написание SQL",
+        "настройка SessionFactory",
+        "работа без JPA"
+      ]
+    },
+    {
+      "id": "q43-c13",
+      "type": "multi",
+      "facts": [
+        "q43-f02",
+        "q43-f03",
+        "q43-f05",
+        "q43-f06",
+        "q43-f07",
+        "q43-f08"
+      ],
+      "level": 2,
+      "prompt": "Что из перечисленного делает Spring Data JPA?",
+      "explain": "Spring Data JPA сканирует интерфейсы-репозитории, создаёт реализации, даёт CRUD без boilerplate, поддерживает `@Query`, пагинацию, сортировку, аудит и `Example`. Утверждение про запросы «только из native SQL» неверно: есть derived queries и JPQL.",
+      "options": [
+        "требует вручную реализовывать методы CRUD",
+        "сканирует интерфейсы-репозитории и создаёт реализации",
+        "поддерживает `@Query` (JPQL/native), пагинацию и сортировку",
+        "генерирует запросы только из native SQL",
+        "реализует CRUD без boilerplate",
+        "поддерживает аудит (`@CreatedDate`, `@LastModifiedDate`) и `Example`-запросы"
+      ],
+      "answer": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "q43-c14",
+      "type": "cloze",
+      "facts": [
+        "q43-f04"
+      ],
+      "level": 2,
+      "prompt": "Вставьте имя метода, которое источник приводит как пример генерации запроса из имени метода.",
+      "explain": "В источнике как пример генерации запроса из имени метода указан `findByLastNameAndAgeGreaterThan`. `findOlderThan` и `deactivateInactive` в примере репозитория помечены `@Query`, а `saveAndFlush` — метод `JpaRepository`, а не derived-запрос.",
+      "text": "Spring Data JPA генерирует запросы из имён методов, например `{0}`.",
+      "blanks": [
+        "findByLastNameAndAgeGreaterThan"
+      ],
+      "bank": [
+        "findByLastNameAndAgeGreaterThan",
+        "findOlderThan",
+        "deactivateInactive",
+        "saveAndFlush"
+      ]
+    },
+    {
+      "id": "q43-c15",
+      "type": "multi",
+      "facts": [
+        "q43-f04",
+        "q43-f09"
+      ],
+      "level": 2,
+      "prompt": "Какие утверждения о Spring Data JPA верны?",
+      "explain": "Spring Data JPA генерирует запросы из имён методов и интегрируется с транзакциями Spring. Он не заменяет Hibernate, поддерживает пагинацию и сортировку, а также работает с JPQL и native-запросами через `@Query`.",
+      "options": [
+        "генерирует запросы из имён методов",
+        "заменяет Hibernate собственной ORM-реализацией",
+        "интегрируется с транзакциями Spring",
+        "не поддерживает пагинацию и сортировку",
+        "работает только через native SQL без JPQL"
+      ],
+      "answer": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "q43-c16",
+      "type": "input",
+      "facts": [
+        "q43-f22"
+      ],
+      "level": 2,
+      "prompt": "Какой тип возвращает `ListCrudRepository` в современных версиях Spring Data JPA вместо `Iterable`?",
+      "explain": "В современных версиях `ListCrudRepository` возвращает `List`, а не `Iterable`.",
+      "accept": [
+        "List",
+        "List<T>",
+        "java.util.List",
+        "java.util.List<T>"
+      ]
+    },
+    {
+      "id": "q43-c17",
+      "type": "match",
+      "facts": [
+        "q43-f23",
+        "q43-f24",
+        "q43-f25",
+        "q43-f26",
+        "q43-f27"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте практическое правило Spring Data JPA и его содержание.",
+      "explain": "Интерфейс репозитория размещают в domain/data слое, транзакции — на сервисе, entity не возвращают в API, сложные выборки делают через `@Query`/DTO-проекции, а update/delete — через `@Modifying` + `@Transactional`.",
+      "pairs": [
+        [
+          "Где размещают интерфейс репозитория",
+          "в domain/data слое"
+        ],
+        [
+          "Что отвечает за транзакции",
+          "сервис"
+        ],
+        [
+          "Что не возвращают в API",
+          "entity"
+        ],
+        [
+          "Что используют для сложных выборок",
+          "`@Query`/DTO-проекции"
+        ],
+        [
+          "Что нужно для update/delete",
+          "`@Modifying` + `@Transactional`"
+        ]
+      ]
+    }
+  ]
+}

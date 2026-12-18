@@ -1,0 +1,329 @@
+{
+ "q": 46,
+ "cards": [
+  {
+   "id": "q46-c01",
+   "type": "choice4",
+   "facts": [
+    "q46-f01"
+   ],
+   "level": 1,
+   "prompt": "Как Docker Client взаимодействует с демоном Docker?",
+   "explain": "Клиент Docker отправляет команды демону `dockerd` через REST API/socket. Напрямую с `runc` клиент не работает, а YAML-файл и гипервизор к этому обмену не относятся.",
+   "options": [
+    "Через REST API/socket демону `dockerd`",
+    "Через OCI-спецификацию напрямую в `runc`",
+    "Через YAML-файл `compose.yaml`",
+    "Через гипервизор и гостевую ОС"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q46-c02",
+   "type": "cloze",
+   "facts": [
+    "q46-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании архитектуры Docker.",
+   "explain": "Docker построен по клиент-серверной схеме: CLI отправляет команды через REST API/socket демону `dockerd`. `containerd` — следующий уровень, а не тот, к кому CLI обращается напрямую.",
+   "text": "Docker — {0} платформа: CLI (`docker`) отправляет команды через {1} демону `{2}`.",
+   "blanks": [
+    "клиент-серверная",
+    "REST API/socket",
+    "dockerd"
+   ],
+   "bank": [
+    "клиент-серверная",
+    "REST API/socket",
+    "dockerd",
+    "декларативная",
+    "OCI-спецификация",
+    "containerd"
+   ]
+  },
+  {
+   "id": "q46-c03",
+   "type": "input",
+   "facts": [
+    "q46-f02"
+   ],
+   "level": 2,
+   "prompt": "Какой фоновый процесс Docker управляет образами, сетями, томами и через containerd запускает контейнеры?",
+   "explain": "Это dockerd (Docker Daemon): фоновый процесс с API управляет образами, контейнерами, сетями и томами, а запуск контейнеров делегирует через containerd.",
+   "accept": [
+    "dockerd",
+    "Docker Daemon",
+    "демон dockerd",
+    "Docker Daemon (dockerd)",
+    "демон Docker",
+    "Docker-демон"
+   ]
+  },
+  {
+   "id": "q46-c04",
+   "type": "cloze",
+   "facts": [
+    "q46-f04",
+    "q46-f17"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в шаге проверки образа при `docker run`.",
+   "explain": "Если локального образа нет, dockerd обращается в Registry и скачивает слои по digest. `DOCKER_HOST` задаёт адрес демона, а snapshot/rootfs готовит containerd позже.",
+   "text": "При `docker run` dockerd проверяет локальный образ; если его нет — обращается в {0}, аутентифицируется и скачивает слои (по {1}).",
+   "blanks": [
+    "Registry",
+    "digest"
+   ],
+   "bank": [
+    "Registry",
+    "digest",
+    "DOCKER_HOST",
+    "snapshot",
+    "capabilities"
+   ]
+  },
+  {
+   "id": "q46-c05",
+   "type": "match",
+   "facts": [
+    "q46-f03",
+    "q46-f05",
+    "q46-f06",
+    "q46-f07",
+    "q46-f08"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте компоненты платформы Docker с их ролями.",
+   "explain": "Docker Client — CLI/API-клиент, dockerd — фоновый демон с API и аутентификацией registry, containerd отвечает за lifecycle и snapshots, runc — низкоуровневый OCI-runtime, Registry хранит образы и digest’ы.",
+   "pairs": [
+    [
+     "Docker Client",
+     "CLI/API-клиент: `docker build`, `run`, `pull`, `push`; Unix socket/TCP"
+    ],
+    [
+     "Docker Daemon (dockerd)",
+     "фоновый процесс: API, образы/контейнеры/сети/тома, аутентификация registry"
+    ],
+    [
+     "containerd",
+     "высокоуровневый runtime: жизненный цикл контейнеров, образы, snapshots"
+    ],
+    [
+     "runc",
+     "низкоуровневый OCI-runtime: процесс, namespace, cgroups, mounts, capabilities"
+    ],
+    [
+     "Docker Registry",
+     "хранилище образов (Docker Hub, GHCR, ECR, Harbor); теги и digest’ы"
+    ]
+   ]
+  },
+  {
+   "id": "q46-c06",
+   "type": "match",
+   "facts": [
+    "q46-f09",
+    "q46-f10",
+    "q46-f11",
+    "q46-f12",
+    "q46-f13"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте объекты Docker с их определениями.",
+   "explain": "Image — неизменяемый шаблон из слоёв, Container — запущенный экземпляр с writable layer, Volume хранит данные вне контейнера, Network обеспечивает bridge/host/overlay/macvlan и DNS-имена, Compose управляет несколькими контейнерами декларативно.",
+   "pairs": [
+    [
+     "Image",
+     "неизменяемый шаблон из слоёв"
+    ],
+    [
+     "Container",
+     "запущенный экземпляр образа + writable layer"
+    ],
+    [
+     "Volume",
+     "постоянное хранилище вне контейнера"
+    ],
+    [
+     "Network",
+     "bridge/host/overlay/macvlan, DNS-имена контейнеров"
+    ],
+    [
+     "Compose",
+     "декларативное управление несколькими контейнерами"
+    ]
+   ]
+  },
+  {
+   "id": "q46-c07",
+   "type": "code_cloze",
+   "facts": [
+    "q46-f14"
+   ],
+   "level": 2,
+   "prompt": "Восстановите схему архитектуры Docker: вставьте пропущенные компоненты.",
+   "explain": "Команда идёт от docker CLI к dockerd (REST API), затем к containerd, runc и контейнеру; Registry соединён с dockerd стрелкой pull/push.",
+   "language": "text",
+   "code": "docker CLI → {0} (REST API) → {1} → runc → container\n                     ↓\n                Registry (pull/push)",
+   "blanks": [
+    "dockerd",
+    "containerd"
+   ],
+   "bank": [
+    "dockerd",
+    "containerd",
+    "runc",
+    "DOCKER_HOST",
+    "snapshot"
+   ]
+  },
+  {
+   "id": "q46-c08",
+   "type": "input",
+   "facts": [
+    "q46-f15"
+   ],
+   "level": 2,
+   "prompt": "Какой переменной окружения задаётся адрес удалённого демона Docker, если клиент запущен на другой машине?",
+   "explain": "Docker использует переменную `DOCKER_HOST`, чтобы клиент мог обращаться к демону на другой машине; демон при этом может быть локальным или удалённым.",
+   "accept": [
+    "DOCKER_HOST"
+   ]
+  },
+  {
+   "id": "q46-c09",
+   "type": "order",
+   "facts": [
+    "q46-f16",
+    "q46-f17",
+    "q46-f18",
+    "q46-f19",
+    "q46-f20",
+    "q46-f21",
+    "q46-f22"
+   ],
+   "level": 2,
+   "prompt": "Расставьте шаги, которые происходят при выполнении `docker run nginx:latest`.",
+   "explain": "Сначала CLI отправляет запрос, dockerd проверяет образ и при необходимости скачивает слои из Registry, containerd готовит snapshot и OCI-спеку, runc создаёт процесс, затем dockerd настраивает сеть и порты; после работы контейнер останавливается через SIGTERM/SIGKILL.",
+   "items": [
+    "CLI парсит команду и отправляет запрос демону (`POST /containers/create`, затем `/start`).",
+    "dockerd проверяет локальный образ; если нет — обращается в Registry, аутентифицируется и скачивает слои (по digest).",
+    "containerd создаёт snapshot/rootfs из слоёв и готовит OCI-спеку (namespaces, cgroups, mounts, env, cmd).",
+    "runc создаёт процесс: `clone` с namespace, применяет cgroups/limits, pivots root, запускает entrypoint/cmd.",
+    "dockerd подключает сеть (bridge/veth), пробрасывает порты (`-p`), монтирует volumes.",
+    "Контейнер работает; логи/статус идут через containerd/dockerd; CLI может подключиться (`logs`, `exec`).",
+    "При остановке — SIGTERM, затем SIGKILL; writable layer удаляется (если не volume)."
+   ]
+  },
+  {
+   "id": "q46-c10",
+   "type": "code_build",
+   "facts": [
+    "q46-f23"
+   ],
+   "level": 2,
+   "prompt": "Соберите блок команд для проверки Docker в порядке: версия, информация, образы, список всех контейнеров, запуск `web` из `nginx:latest`, логи, `exec`, остановка и удаление.",
+   "explain": "Команды идут в порядке примера: `version`, `info`, `images`, `ps -a`, запуск `nginx:latest` с портом и именем `web`, логи, `exec`, остановка и удаление. Варианты с переставленными портами и `rm -f` в этот блок не входят.",
+   "language": "bash",
+   "answer": [
+    "docker version\n",
+    "docker info\n",
+    "docker images\n",
+    "docker ps -a\n",
+    "docker run -d -p 8080:80 --name web nginx:latest\n",
+    "docker logs -f web\n",
+    "docker exec -it web sh\n",
+    "docker stop web && docker rm web"
+   ],
+   "extra": [
+    "docker run -d -p 80:8080 --name web nginx:latest\n",
+    "docker stop web && docker rm -f web"
+   ]
+  },
+  {
+   "id": "q46-c11",
+   "type": "choice4",
+   "facts": [
+    "q46-f24"
+   ],
+   "level": 1,
+   "prompt": "Что из перечисленного верно о роли Docker Client при `docker run`?",
+   "explain": "Docker Client только отправляет команды демону и ничего не запускает сам. Процесс создаёт runc, слои скачивает dockerd из registry, а snapshot/rootfs готовит containerd.",
+   "options": [
+    "Отправляет команду демону и сам контейнеры не запускает",
+    "Создаёт процесс контейнера через clone и namespace",
+    "Скачивает отсутствующие слои образа из registry по digest",
+    "Готовит snapshot/rootfs и OCI-спеку для запуска"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q46-c12",
+   "type": "multi",
+   "facts": [
+    "q46-f25",
+    "q46-f26",
+    "q46-f27",
+    "q46-f28"
+   ],
+   "level": 2,
+   "prompt": "Выберите все верные распределения ролей компонентов Docker.",
+   "explain": "dockerd — оркестратор верхнего уровня, containerd — менеджер lifecycle, runc — фактический создатель процесса, registry — источник образов. Менеджер lifecycle — не registry, а создатель процесса — не Docker Client.",
+   "options": [
+    "dockerd — оркестратор верхнего уровня",
+    "containerd — менеджер lifecycle",
+    "runc — фактический создатель процесса",
+    "registry — источник образов",
+    "registry — менеджер lifecycle контейнеров",
+    "Docker Client — фактический создатель процесса",
+    "dockerd — хранилище образов с тегами и digest’ами"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q46-c13",
+   "type": "input",
+   "facts": [
+    "q46-f24"
+   ],
+   "level": 2,
+   "prompt": "Какой компонент Docker при `docker run` только передаёт команду демону и сам ничего не запускает?",
+   "explain": "Docker Client (CLI) отправляет запрос демону через REST API/socket и ничего не запускает сам. Процесс создаёт runc, а dockerd и containerd обеспечивают управление и lifecycle.",
+   "accept": [
+    "Docker Client",
+    "Docker CLI",
+    "клиент Docker",
+    "Docker-клиент",
+    "CLI"
+   ]
+  },
+  {
+    "id": "q46-c14",
+    "type": "choice8",
+    "facts": [
+      "q46-f03",
+      "q46-f27"
+    ],
+    "level": 1,
+    "prompt": "Какой компонент Docker создаёт процесс контейнера с namespace, cgroups и mounts по OCI-спецификации?",
+    "options": [
+      "`Docker Client`",
+      "`dockerd`",
+      "`containerd`",
+      "`runc`",
+      "`Docker Registry`",
+      "`Image`",
+      "`Container`",
+      "`Volume`"
+    ],
+    "answer": 3,
+    "explain": "`runc` — низкоуровневый OCI-runtime, создающий процесс с namespace, cgroups и mounts. `containerd` управляет жизненным циклом и готовит OCI-спеку, `dockerd` — демон верхнего уровня, а Docker Client только отправляет команды."
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+  "q": 26,
+  "cards": [
+    {
+      "id": "q26-c01",
+      "type": "multi",
+      "facts": [
+        "q26-f01"
+      ],
+      "level": 2,
+      "prompt": "Какие из перечисленных подходов относятся к основным подходам к web-архитектуре?",
+      "explain": "В список подходов входят монолит, MVC, SOA и Serverless (а также слоистая, микросервисы, SPA + REST, гибрид); peer-to-peer, event sourcing, plugin architecture и batch ETL в него не входят.",
+      "options": [
+        "peer-to-peer",
+        "монолит",
+        "event sourcing",
+        "MVC",
+        "plugin architecture",
+        "SOA",
+        "batch ETL",
+        "Serverless"
+      ],
+      "answer": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "q26-c02",
+      "type": "truefalse",
+      "facts": [
+        "q26-f01"
+      ],
+      "level": 1,
+      "prompt": "К основным подходам к web-архитектуре относятся монолит, слоистая (Layered), MVC, SOA, микросервисы, SPA + REST, Serverless и гибрид.",
+      "explain": "Верно: это полный перечень подходов, приведённый в материале.",
+      "answer": true
+    },
+    {
+      "id": "q26-c03",
+      "type": "match",
+      "facts": [
+        "q26-f02",
+        "q26-f03",
+        "q26-f04",
+        "q26-f05"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте подходы к web-архитектуре с их сутью.",
+      "explain": "Монолит — одно приложение и один деплой; слоистая — presentation → business → persistence; MVC разделяет модель, представление и контроллер; SOA — сервисы с контрактами SOAP/REST.",
+      "pairs": [
+        [
+          "Монолит",
+          "одно приложение, один деплой"
+        ],
+        [
+          "Слоистая (Layered)",
+          "presentation → business → persistence"
+        ],
+        [
+          "MVC",
+          "разделение модели, представления, контроллера"
+        ],
+        [
+          "SOA",
+          "сервисы с контрактами (SOAP/REST)"
+        ]
+      ]
+    },
+    {
+      "id": "q26-c04",
+      "type": "match",
+      "facts": [
+        "q26-f06",
+        "q26-f07",
+        "q26-f08",
+        "q26-f09"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте подходы к web-архитектуре с их сутью.",
+      "explain": "Микросервисы — независимые сервисы со своим деплоем и БД; SPA + REST — отдельный frontend и JSON API; Serverless — функции по запросу; гибрид — SSR + API.",
+      "pairs": [
+        [
+          "Микросервисы",
+          "независимые сервисы, свой деплой и БД"
+        ],
+        [
+          "SPA + REST",
+          "frontend отдельно, JSON API"
+        ],
+        [
+          "Serverless",
+          "функции по запросу"
+        ],
+        [
+          "Гибрид",
+          "SSR + API"
+        ]
+      ]
+    },
+    {
+      "id": "q26-c05",
+      "type": "order",
+      "facts": [
+        "q26-f10"
+      ],
+      "level": 2,
+      "prompt": "Расставьте слои типичного web-приложения в правильном порядке.",
+      "explain": "Порядок слоёв: контроллеры/сервлеты → сервисы (бизнес-логика) → репозитории/DAO → БД.",
+      "items": [
+        "контроллеры/сервлеты",
+        "сервисы (бизнес-логика)",
+        "репозитории/DAO",
+        "БД"
+      ]
+    },
+    {
+      "id": "q26-c06",
+      "type": "multi",
+      "facts": [
+        "q26-f11"
+      ],
+      "level": 2,
+      "prompt": "Какие компоненты, помимо слоёв, включает типичное web-приложение?",
+      "explain": "В источнике перечислены DTO, валидация, безопасность, логирование и кэш; остальные варианты в этом списке отсутствуют.",
+      "options": [
+        "CI/CD",
+        "DTO",
+        "балансировщик",
+        "валидация",
+        "IndexedDB",
+        "безопасность",
+        "очередь сообщений",
+        "логирование"
+      ],
+      "answer": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "q26-c07",
+      "type": "choice4",
+      "facts": [
+        "q26-f12"
+      ],
+      "level": 1,
+      "prompt": "Кем и как часто создаются объекты `HttpServletRequest` и `HttpServletResponse`?",
+      "explain": "Оба объекта создаёт контейнер на каждый запрос. Сервлет не создаёт их сам, а браузер лишь отправляет HTTP-запрос.",
+      "options": [
+        "контейнером один раз при старте сервлета",
+        "сервлетом при вызове doGet или doPost",
+        "браузером и отправляются серверу в заголовках",
+        "контейнером на каждый запрос"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "q26-c08",
+      "type": "input",
+      "facts": [
+        "q26-f12"
+      ],
+      "level": 2,
+      "prompt": "Кто создаёт объекты `HttpServletRequest` и `HttpServletResponse` на каждый запрос?",
+      "explain": "Оба объекта создаются контейнером на каждый запрос.",
+      "accept": [
+        "контейнер",
+        "контейнер сервлетов",
+        "сервлет-контейнер",
+        "сервлетный контейнер"
+      ]
+    },
+    {
+      "id": "q26-c09",
+      "type": "match",
+      "facts": [
+        "q26-f13",
+        "q26-f14",
+        "q26-f15",
+        "q26-f16",
+        "q26-f18"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте данные `HttpServletRequest` с методами для их получения.",
+      "explain": "Метод, URI и протокол дают getMethod/getRequestURI/getProtocol; заголовки — getHeader/getHeaders/getContentType; параметры — getParameter/getParameterValues/getParameterMap; тело — getInputStream/getReader; сессия — getSession/getSession(false).",
+      "pairs": [
+        [
+          "метод, URI, протокол",
+          "getMethod(), getRequestURI(), getProtocol()"
+        ],
+        [
+          "заголовки",
+          "getHeader, getHeaders, getContentType"
+        ],
+        [
+          "параметры",
+          "getParameter, getParameterValues, getParameterMap"
+        ],
+        [
+          "тело",
+          "getInputStream, getReader"
+        ],
+        [
+          "сессия",
+          "getSession, getSession(false)"
+        ]
+      ]
+    },
+    {
+      "id": "q26-c10",
+      "type": "multi",
+      "facts": [
+        "q26-f17",
+        "q26-f19",
+        "q26-f20"
+      ],
+      "level": 2,
+      "prompt": "Что из перечисленного относится к `HttpServletRequest`?",
+      "explain": "В запросе доступны cookies (getCookies), атрибуты (setAttribute/getAttribute) и path/query параметры с getContextPath/getServletPath. Статус, редирект и getWriter относятся к HttpServletResponse.",
+      "options": [
+        "статус (`setStatus`, `sendError`)",
+        "cookies (`getCookies`)",
+        "редирект (`sendRedirect`)",
+        "атрибуты (`setAttribute`, `getAttribute`)",
+        "запись текста (`getWriter`)",
+        "path/query параметры, `getContextPath`, `getServletPath`"
+      ],
+      "answer": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "q26-c11",
+      "type": "code_build",
+      "facts": [
+        "q26-f21"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример работы с `HttpServletRequest` из фрагментов в порядке, как в примере источника.",
+      "explain": "Сначала читаются параметр name и массив tag, затем заголовок Authorization, сессия без создания (getSession(false)) и в конце устанавливается атрибут user.",
+      "answer": [
+        "String name = request.getParameter(\"name\");\n",
+        "String[] tags = request.getParameterValues(\"tag\");\n",
+        "String auth = request.getHeader(\"Authorization\");\n",
+        "HttpSession session = request.getSession(false);\n",
+        "request.setAttribute(\"user\", user);"
+      ],
+      "extra": [
+        "String auth = response.getHeader(\"Authorization\");\n",
+        "HttpSession session = request.getSession(true);\n"
+      ]
+    },
+    {
+      "id": "q26-c12",
+      "type": "match",
+      "facts": [
+        "q26-f22",
+        "q26-f23",
+        "q26-f24",
+        "q26-f25",
+        "q26-f26"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте возможности `HttpServletResponse` с методами.",
+      "explain": "Статус задают setStatus/sendError, заголовки — setHeader/addHeader/setContentType, тело — getWriter для текста и getOutputStream для бинарных данных, cookies — addCookie, редирект — sendRedirect.",
+      "pairs": [
+        [
+          "статус",
+          "setStatus, sendError"
+        ],
+        [
+          "заголовки",
+          "setHeader, addHeader, setContentType"
+        ],
+        [
+          "тело",
+          "getWriter для текста, getOutputStream для бинарных данных"
+        ],
+        [
+          "cookies",
+          "addCookie"
+        ],
+        [
+          "редирект",
+          "sendRedirect"
+        ]
+      ]
+    },
+    {
+      "id": "q26-c13",
+      "type": "code_input",
+      "facts": [
+        "q26-f27"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Какой метод `HttpServletResponse` (имя без скобок) отвечает за буферизацию ответа?",
+      "explain": "В списке возможностей HttpServletResponse буферизация представлена методом flushBuffer.",
+      "accept": [
+        "flushBuffer",
+        "response.flushBuffer()"
+      ]
+    },
+    {
+      "id": "q26-c14",
+      "type": "code_cloze",
+      "facts": [
+        "q26-f28",
+        "q26-f22",
+        "q26-f23",
+        "q26-f24"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуски в примере формирования ответа из источника.",
+      "explain": "Устанавливается Content-Type application/json в UTF-8, статус SC_OK и через getWriter записывается JSON-тело с экранированными кавычками: {\\\"ok\\\":true}.",
+      "code": "response.setContentType(\"{0}\");\nresponse.setStatus(HttpServletResponse.{1});\nresponse.getWriter().write(\"{2}\");",
+      "blanks": [
+        "application/json; charset=UTF-8",
+        "SC_OK",
+        "{\\\"ok\\\":true}"
+      ],
+      "bank": [
+        "application/json; charset=UTF-8",
+        "SC_OK",
+        "{\\\"ok\\\":true}",
+        "text/html; charset=UTF-8",
+        "SC_NOT_FOUND",
+        "{\\\"status\\\":\\\"error\\\"}",
+        "SC_BAD_REQUEST"
+      ]
+    },
+    {
+      "id": "q26-c15",
+      "type": "order",
+      "facts": [
+        "q26-f29"
+      ],
+      "level": 2,
+      "prompt": "Расставьте шаги жизненного цикла HTTP-запроса в сервлетном контейнере.",
+      "explain": "Контейнер принимает TCP-соединение, парсит HTTP, создаёт Request/Response, передаёт их сервлету/фильтру, сериализует ответ и закрывает или переиспользует соединение (keep-alive).",
+      "items": [
+        "Контейнер принимает TCP-соединение",
+        "Контейнер парсит HTTP",
+        "Контейнер создаёт Request/Response",
+        "Передача сервлету или фильтру",
+        "Сериализация ответа",
+        "Закрытие или переиспользование соединения (keep-alive)"
+      ]
+    },
+    {
+      "id": "q26-c16",
+      "type": "truefalse",
+      "facts": [
+        "q26-f30"
+      ],
+      "level": 1,
+      "prompt": "Атрибуты request живут в рамках одного запроса, session — между запросами, application (context) — всё время жизни приложения.",
+      "explain": "Верно: это три разных времени жизни данных, перечисленные в источнике.",
+      "answer": true
+    },
+    {
+      "id": "q26-c17",
+      "type": "cloze",
+      "facts": [
+        "q26-f30"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании времени жизни данных.",
+      "explain": "Атрибуты request действуют только в рамках одного запроса, session — между запросами, application (context) — всё время жизни приложения.",
+      "text": "Атрибуты request живут только в рамках {0}; session — {1}; application (context) — {2}.",
+      "blanks": [
+        "одного запроса",
+        "между запросами",
+        "всё время жизни приложения"
+      ],
+      "bank": [
+        "одного запроса",
+        "между запросами",
+        "всё время жизни приложения",
+        "одного соединения",
+        "одного сеанса браузера",
+        "до закрытия текущего соединения",
+        "одного потока"
+      ]
+    }
+  ]
+}

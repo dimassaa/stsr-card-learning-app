@@ -1,0 +1,143 @@
+{
+ "q": 39,
+ "facts": [
+  {
+   "id": "q39-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Spring Boot автоматически настраивает Spring MVC: `DispatcherServlet`, Jackson, `ViewResolver`, статические ресурсы, embedded Tomcat, обработку ошибок."
+  },
+  {
+   "id": "q39-f02",
+   "type": "list",
+   "text": "Авторегистрация `DispatcherServlet` на `/`."
+  },
+  {
+   "id": "q39-f03",
+   "type": "list",
+   "text": "`InternalResourceViewResolver`/`ThymeleafViewResolver` (по зависимости)."
+  },
+  {
+   "id": "q39-f04",
+   "type": "list",
+   "text": "`MappingJackson2HttpMessageConverter` для JSON."
+  },
+  {
+   "id": "q39-f05",
+   "type": "list",
+   "text": "Статические ресурсы из `classpath:/static`, `/public`, `/resources`, `/META-INF/resources`."
+  },
+  {
+   "id": "q39-f06",
+   "type": "list",
+   "text": "Embedded Tomcat/Jetty/Undertow."
+  },
+  {
+   "id": "q39-f07",
+   "type": "list",
+   "text": "`BasicErrorController` и `/error`."
+  },
+  {
+   "id": "q39-f08",
+   "type": "list",
+   "text": "Конфигурация через `spring.mvc.*`, `spring.web.*`."
+  },
+  {
+   "id": "q39-f09",
+   "type": "definition",
+   "key": true,
+   "text": "`@EnableWebMvc` не нужен (Boot делает сам); при его добавлении автоконфигурация MVC отключается."
+  },
+  {
+   "id": "q39-f10",
+   "type": "sequence",
+   "text": "Шаг 1: `DispatcherServlet` принимает HTTP-запрос (front controller)."
+  },
+  {
+   "id": "q39-f11",
+   "type": "sequence",
+   "text": "Шаг 2: `HandlerMapping` находит handler (метод контроллера) по URL, методу, заголовкам."
+  },
+  {
+   "id": "q39-f12",
+   "type": "sequence",
+   "text": "Шаг 3: `HandlerAdapter` вызывает метод, преобразует параметры (`@RequestParam`, `@PathVariable`, `@RequestBody`)."
+  },
+  {
+   "id": "q39-f13",
+   "type": "sequence",
+   "text": "Шаг 4: Controller выполняет бизнес-логику через сервисы и возвращает имя view (`String`) + `Model`."
+  },
+  {
+   "id": "q39-f14",
+   "type": "sequence",
+   "text": "Шаг 4 (вариант): Controller возвращает `ModelAndView`."
+  },
+  {
+   "id": "q39-f15",
+   "type": "sequence",
+   "text": "Шаг 4 (вариант): Controller возвращает `ResponseEntity`/объект (`@ResponseBody`)."
+  },
+  {
+   "id": "q39-f16",
+   "type": "sequence",
+   "text": "Шаг 5: `ViewResolver` по имени находит view (JSP/Thymeleaf)."
+  },
+  {
+   "id": "q39-f17",
+   "type": "sequence",
+   "text": "Шаг 6: View рендерит HTML; для REST — `HttpMessageConverter` (Jackson) пишет JSON."
+  },
+  {
+   "id": "q39-f18",
+   "type": "sequence",
+   "text": "Шаг 7: `HandlerInterceptor` — pre/post обработка (после контроллера, после view)."
+  },
+  {
+   "id": "q39-f19",
+   "type": "sequence",
+   "text": "Шаг 8: `Filter` — до/после `DispatcherServlet`."
+  },
+  {
+   "id": "q39-f20",
+   "type": "sequence",
+   "text": "Шаг 9: Ответ уходит клиенту."
+  },
+  {
+   "id": "q39-f21",
+   "type": "code",
+   "text": "Пример REST-контроллера в контексте MVC:\n```java\n@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<UserDto> get(@PathVariable Long id) {\n        return ResponseEntity.ok(service.findDto(id));\n    }\n\n    @PostMapping\n    public ResponseEntity<UserDto> create(@Valid @RequestBody UserDto dto) {\n        UserDto created = service.create(dto);\n        return ResponseEntity.status(HttpStatus.CREATED).body(created);\n    }\n}\n```"
+  },
+  {
+   "id": "q39-f22",
+   "type": "list",
+   "text": "Root context — сервисы, репозитории, инфраструктура (создаётся `ContextLoaderListener`/Boot)."
+  },
+  {
+   "id": "q39-f23",
+   "type": "list",
+   "text": "Child context `DispatcherServlet` — контроллеры, `HandlerMapping`, `ViewResolver`, `HandlerAdapter`."
+  },
+  {
+   "id": "q39-f24",
+   "type": "comparison",
+   "key": true,
+   "text": "Дочерний context видит родительские бины; родитель не видит дочерние."
+  },
+  {
+   "id": "q39-f25",
+   "type": "comparison",
+   "text": "Spring MVC — блокирующий, сервлетный, один поток на запрос."
+  },
+  {
+   "id": "q39-f26",
+   "type": "comparison",
+   "text": "Spring WebFlux — реактивный, неблокирующий, Netty, `Mono`/`Flux`."
+  },
+  {
+   "id": "q39-f27",
+   "type": "comparison",
+   "text": "Для обычных CRUD-приложений MVC проще."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+  "q": 20,
+  "facts": [
+    {
+      "id": "q20-f01",
+      "type": "definition",
+      "key": true,
+      "text": "В JPA связь имеет владельца (owning side) — сторону, которая определяет, как связь хранится в БД: содержит @JoinColumn (внешний ключ) или @JoinTable."
+    },
+    {
+      "id": "q20-f02",
+      "type": "definition",
+      "key": true,
+      "text": "Inverse side — сторона связи с атрибутом mappedBy = \"имяПоляНаВладельце\"; она только читает связь и не обновляет внешний ключ."
+    },
+    {
+      "id": "q20-f03",
+      "type": "definition",
+      "key": false,
+      "text": "Двунаправленная связь должна синхронизироваться в коде: изменения добавляют в обе коллекции."
+    },
+    {
+      "id": "q20-f04",
+      "type": "code",
+      "key": false,
+      "text": "Пример владельца связи @ManyToOne:\n```java\n@Entity\nclass Book {\n    @Id private Long id;\n\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"author_id\", nullable = false)\n    private Author author;\n}\n```"
+    },
+    {
+      "id": "q20-f05",
+      "type": "other",
+      "key": false,
+      "text": "В примере @ManyToOne с @JoinColumn(name = \"author_id\", nullable = false) в таблице book появляется колонка author_id — внешний ключ."
+    },
+    {
+      "id": "q20-f06",
+      "type": "code",
+      "key": false,
+      "text": "Пример обратной стороны @OneToMany сущности Author:\n```java\n@Entity\nclass Author {\n    @Id private Long id;\n\n    @OneToMany(mappedBy = \"author\", cascade = CascadeType.ALL, orphanRemoval = true)\n    private List<Book> books = new ArrayList<>();\n}\n```"
+    },
+    {
+      "id": "q20-f07",
+      "type": "other",
+      "key": false,
+      "text": "mappedBy = \"author\" в @OneToMany означает: внешний ключ хранится в поле Book.author, а сторона Author не владеет связью."
+    },
+    {
+      "id": "q20-f08",
+      "type": "other",
+      "key": false,
+      "text": "Без mappedBy Hibernate создаст третью таблицу для односторонней @OneToMany."
+    },
+    {
+      "id": "q20-f09",
+      "type": "code",
+      "key": false,
+      "text": "Пример связи @OneToOne с владельцем Author и обратной стороной Book:\n```java\n@Entity\nclass Author {\n    @Id private Long id;\n\n    @OneToOne\n    @JoinColumn(name = \"book_id\", unique = true)\n    private Book book; // владелец\n}\n\n@Entity\nclass Book {\n    @Id private Long id;\n\n    @OneToOne(mappedBy = \"book\")\n    private Author author; // обратная сторона\n}\n```"
+    },
+    {
+      "id": "q20-f10",
+      "type": "other",
+      "key": false,
+      "text": "В примере @OneToOne владелец Author содержит @JoinColumn(name = \"book_id\", unique = true): FK book_id находится в таблице author с уникальным индексом, а обратная сторона Book указывает mappedBy = \"book\"."
+    },
+    {
+      "id": "q20-f11",
+      "type": "code",
+      "key": false,
+      "text": "Пример связи @ManyToMany с промежуточной таблицей author_book:\n```java\n@Entity\nclass Author {\n    @Id private Long id;\n\n    @ManyToMany\n    @JoinTable(\n        name = \"author_book\",\n        joinColumns = @JoinColumn(name = \"author_id\"),\n        inverseJoinColumns = @JoinColumn(name = \"book_id\")\n    )\n    private Set<Book> books = new HashSet<>(); // владелец\n}\n\n@Entity\nclass Book {\n    @Id private Long id;\n\n    @ManyToMany(mappedBy = \"books\")\n    private Set<Author> authors = new HashSet<>(); // обратная сторона\n}\n```"
+    },
+    {
+      "id": "q20-f12",
+      "type": "other",
+      "key": true,
+      "text": "Для @ManyToMany создаётся промежуточная таблица author_book(author_id, book_id) с составным PK/FK; владелец — Author, а Book только читает связь через mappedBy = \"books\"."
+    },
+    {
+      "id": "q20-f13",
+      "type": "classification",
+      "key": false,
+      "text": "@ManyToOne: внешний ключ в таблице «многие», аннотация @JoinColumn."
+    },
+    {
+      "id": "q20-f14",
+      "type": "classification",
+      "key": false,
+      "text": "@OneToMany: внешний ключ в таблице «многие», mappedBy на «одной» стороне."
+    },
+    {
+      "id": "q20-f15",
+      "type": "classification",
+      "key": false,
+      "text": "@OneToOne: внешний ключ в одной из таблиц, @JoinColumn + unique, mappedBy на обратной стороне."
+    },
+    {
+      "id": "q20-f16",
+      "type": "classification",
+      "key": false,
+      "text": "@ManyToMany: внешний ключ в промежуточной таблице, @JoinTable у владельца, mappedBy у обратной."
+    },
+    {
+      "id": "q20-f17",
+      "type": "other",
+      "key": false,
+      "text": "Типичная ошибка: забыть mappedBy → лишняя таблица/колонка."
+    },
+    {
+      "id": "q20-f18",
+      "type": "other",
+      "key": false,
+      "text": "Типичная ошибка: обновлять только inverse-сторону → FK не меняется."
+    },
+    {
+      "id": "q20-f19",
+      "type": "other",
+      "key": false,
+      "text": "Типичная ошибка: CascadeType.REMOVE на @ManyToMany → удаление связанных сущностей."
+    },
+    {
+      "id": "q20-f20",
+      "type": "other",
+      "key": false,
+      "text": "Типичная ошибка: EAGER на коллекциях → N+1/декартово произведение."
+    }
+  ]
+}

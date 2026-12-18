@@ -1,0 +1,119 @@
+{
+ "q": 7,
+ "facts": [
+  {
+   "id": "q07-f01",
+   "type": "comparison",
+   "key": true,
+   "text": "XML — расширяемый, строгий, схемный формат; JSON — компактный, человекочитаемый и нативный для JavaScript, поэтому стал основным форматом REST-API."
+  },
+  {
+   "id": "q07-f02",
+   "type": "definition",
+   "key": true,
+   "text": "Маршаллинг — преобразование объектной модели в формат представления (XML/JSON) с учётом правил отображения полей, типов, вложенности; обратный процесс — unmarshalling (демаршаллинг)."
+  },
+  {
+   "id": "q07-f03",
+   "type": "list",
+   "key": true,
+   "text": "Переход XML → JSON произошёл с распространением REST и SPA: JSON легче парсится в JavaScript, меньше по размеру, проще в отладке."
+  },
+  {
+   "id": "q07-f04",
+   "type": "list",
+   "key": false,
+   "text": "XML остаётся там, где нужны схемы, пространства имён, подпись/шифрование, сложные документы (SOAP, BPMN, XHTML, конфигурации)."
+  },
+  {
+   "id": "q07-f05",
+   "type": "comparison",
+   "key": false,
+   "text": "Синтаксис: XML — теги, атрибуты, пространства имён; JSON — объекты `{}`, массивы `[]`, пары ключ-значение."
+  },
+  {
+   "id": "q07-f06",
+   "type": "comparison",
+   "key": false,
+   "text": "Объём: XML больше, JSON компактнее."
+  },
+  {
+   "id": "q07-f07",
+   "type": "comparison",
+   "key": false,
+   "text": "Схема: XML — XSD, DTD; JSON — JSON Schema, OpenAPI (не встроена)."
+  },
+  {
+   "id": "q07-f08",
+   "type": "comparison",
+   "key": false,
+   "text": "Типы: XML — всё текст, нужна схема; JSON — числа, строки, boolean, null, массивы, объекты."
+  },
+  {
+   "id": "q07-f09",
+   "type": "comparison",
+   "key": false,
+   "text": "Читаемость: XML ниже, JSON выше."
+  },
+  {
+   "id": "q07-f10",
+   "type": "comparison",
+   "key": false,
+   "text": "Применение: XML — SOAP, конфиги, документы, legacy; JSON — REST, AJAX, NoSQL, конфиги, обмен."
+  },
+  {
+   "id": "q07-f11",
+   "type": "comparison",
+   "key": false,
+   "text": "Валидация: XML — строгая через XSD; JSON — зависит от схемы/кода."
+  },
+  {
+   "id": "q07-f12",
+   "type": "sequence",
+   "key": false,
+   "text": "Этап 1 маршаллинга: выбрать формат и библиотеку."
+  },
+  {
+   "id": "q07-f13",
+   "type": "sequence",
+   "key": false,
+   "text": "Этап 2 маршаллинга: настроить отображение (аннотации/конфигурация)."
+  },
+  {
+   "id": "q07-f14",
+   "type": "sequence",
+   "key": false,
+   "text": "Этап 3 маршаллинга: сериализовать объект."
+  },
+  {
+   "id": "q07-f15",
+   "type": "sequence",
+   "key": false,
+   "text": "Этап 4 маршаллинга: при необходимости — валидировать и передать."
+  },
+  {
+   "id": "q07-f16",
+   "type": "sequence",
+   "key": false,
+   "text": "Этап 5 маршаллинга: на принимающей стороне — десериализовать в объект."
+  },
+  {
+   "id": "q07-f17",
+   "type": "code",
+   "key": false,
+   "text": "Пример объекта → JSON через Gson:\n```java\nclass User {\n    private String firstName;\n    private String lastName;\n    private int age;\n    // конструкторы, геттеры/сеттеры\n}\n\nUser user = new User(\"Peter\", \"Flemming\", 30);\nGson gson = new Gson();\nString json = gson.toJson(user);\n// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\",\"age\":30}\n\nUser restored = gson.fromJson(json, User.class);\n```"
+  },
+  {
+   "id": "q07-f18",
+   "type": "code",
+   "key": false,
+   "text": "Пример объекта → XML через JAXB:\n```java\n@XmlRootElement(name = \"user\")\n@XmlAccessorType(XmlAccessType.FIELD)\nclass User {\n    @XmlAttribute private int id;\n    private String firstName;\n    private String lastName;\n    // конструктор по умолчанию, геттеры/сеттеры\n}\n\nJAXBContext ctx = JAXBContext.newInstance(User.class);\nMarshaller marshaller = ctx.createMarshaller();\nmarshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);\nmarshaller.marshal(user, new File(\"user.xml\"));\n```"
+  },
+  {
+   "id": "q07-f19",
+   "type": "code",
+   "key": false,
+   "text": "Результат маршаллинга JAXB в XML:\n```xml\n<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<user id=\"1\">\n    <firstName>Peter</firstName>\n    <lastName>Flemming</lastName>\n</user>\n```"
+  }
+ ]
+}

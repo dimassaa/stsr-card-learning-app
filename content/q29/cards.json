@@ -1,0 +1,215 @@
+{
+ "q": 29,
+ "cards": [
+  {"id": "q29-c01", "type": "choice4", "facts": ["q29-f01"], "level": 1,
+   "prompt": "Что такое JSP (JavaServer Pages)?",
+   "explain": "JSP — текстовый шаблон с HTML и Java-вставками, который контейнер компилирует в сервлет. Вариант про CSS/JS-фреймворк — это Bootstrap, про набор тегов — JSTL, про естественные HTML-шаблоны — Thymeleaf.",
+   "options": ["Текстовый шаблон с HTML и Java-вставками, компилируемый в сервлет", "CSS/JS-фреймворк адаптивной вёрстки с сеткой из 12 колонок и утилитами", "Набор стандартных тегов, заменяющих scriptlets в JSP", "Серверный шаблонизатор естественных HTML-шаблонов"],
+   "answer": 0},
+
+  {"id": "q29-c02", "type": "cloze", "facts": ["q29-f01", "q29-f02"], "level": 2,
+   "prompt": "Заполните определение и назначение JSP.",
+   "explain": "JSP — текстовый шаблон с HTML и Java-вставками, компилируемый контейнером в сервлет; его назначение — отделить представление от логики.",
+   "text": "JSP — текстовый шаблон с HTML и Java-вставками, который контейнер компилирует в {0}; назначение JSP — отделить {1} от {2}.",
+   "blanks": ["сервлет", "представление", "логики"],
+   "bank": ["сервлет", "представление", "логики", "фильтр", "сессию", "контроллер"]},
+
+  {"id": "q29-c03", "type": "input", "facts": ["q29-f16"], "level": 2,
+   "prompt": "Как называется набор стандартных тегов JSP, заменяющий scriptlets?",
+   "explain": "Это JSTL — JSP Standard Tag Library, набор тегов вместо scriptlets.",
+   "accept": ["JSTL", "JSP Standard Tag Library"]},
+
+  {"id": "q29-c04", "type": "choice4", "facts": ["q29-f16"], "level": 1,
+   "prompt": "Как расшифровывается аббревиатура JSTL?",
+   "explain": "JSTL расшифровывается как JSP Standard Tag Library — стандартная библиотека тегов JSP вместо scriptlets. Остальные варианты не соответствуют источнику.",
+   "options": ["JSP Standard Tag Library", "Java Servlet Template Language", "JavaScript Tag Library", "Jakarta Server Template Layer"],
+   "answer": 0},
+
+  {"id": "q29-c05", "type": "match", "facts": ["q29-f07", "q29-f08", "q29-f09", "q29-f10"], "level": 2,
+   "prompt": "Сопоставьте элементы JSP с их синтаксисом.",
+   "explain": "Директивы записываются как `<%@ page %>`/`<%@ include %>`, scriptlet — `<% ... %>` (устаревший), выражение — `<%= ... %>`, комментарий — `<%-- ... --%>`.",
+   "pairs": [
+    ["Директива page", "<%@ page %>"],
+    ["Scriptlet (устаревший)", "<% ... %>"],
+    ["Выражение", "<%= ... %>"],
+    ["Комментарий", "<%-- ... --%>"],
+    ["Директива include", "<%@ include %>"]
+   ]},
+
+  {"id": "q29-c06", "type": "cloze", "facts": ["q29-f11"], "level": 2,
+   "prompt": "Восстановите список implicit objects JSP.",
+   "explain": "В список implicit objects JSP входят request, response, session, application, out, pageContext, config, page, exception.",
+   "text": "Implicit objects JSP: `request`, `response`, `{0}`, `application`, `out`, `{1}`, `config`, `page`, `exception`.",
+   "blanks": ["session", "pageContext"],
+   "bank": ["session", "pageContext", "Filter", "DispatcherServlet", "ViewResolver"]},
+
+  {"id": "q29-c07", "type": "code_build", "facts": ["q29-f03"], "level": 2,
+   "prompt": "Соберите сервлет `UserServlet` для `/users`: положить список пользователей в атрибут `users` и сделать forward на `/WEB-INF/views/users.jsp`.",
+   "explain": "`@WebServlet(\"/users\")` привязывает сервлет к URL; в `doGet` данные кладутся в request через `setAttribute`, затем `getRequestDispatcher(...).forward(req, resp)` передаёт запрос JSP.",
+   "language": "java",
+   "answer": [
+    "@WebServlet(\"/users\")\npublic class UserServlet extends HttpServlet {\n",
+    "    protected void doGet(HttpServletRequest req, HttpServletResponse resp)\n            throws ServletException, IOException {\n",
+    "        req.setAttribute(\"users\", userService.findAll());\n",
+    "        req.getRequestDispatcher(\"/WEB-INF/views/users.jsp\").forward(req, resp);\n",
+    "    }\n}"
+   ],
+   "extra": [
+    "    protected void doPost(HttpServletRequest req, HttpServletResponse resp)\n            throws ServletException, IOException {\n",
+    "        resp.sendRedirect(req.getContextPath() + \"/users\");\n",
+    "        req.setAttribute(\"user\", userService.findById(id));\n"
+   ]},
+
+  {"id": "q29-c08", "type": "cloze", "facts": ["q29-f04", "q29-f05", "q29-f06"], "level": 2,
+   "prompt": "Заполните ключевые моменты связки сервлет → JSP.",
+   "explain": "Данные передаются через атрибуты request (до конца запроса) или session; `forward` сохраняет request; JSP размещают в WEB-INF, чтобы её нельзя было открыть напрямую.",
+   "text": "Данные из сервлета передаются через атрибуты {0} (живут до конца запроса) или {1}; вызов {2} сохраняет request; JSP размещают в {3}, чтобы её нельзя было открыть напрямую.",
+   "blanks": ["request", "session", "forward", "WEB-INF"],
+   "bank": ["request", "session", "forward", "WEB-INF", "response", "redirect", "META-INF", "cookie"]},
+
+  {"id": "q29-c09", "type": "code_cloze", "facts": ["q29-f12"], "level": 2,
+   "prompt": "Заполните пропуски в JSP-странице с JSTL (Jakarta JSTL 3).",
+   "explain": "Подключение core-библиотеки JSTL задаёт URI `jakarta.tags.core`, а `c:forEach` перебирает коллекцию из атрибута `users`, переданного сервлетом.",
+   "language": "jsp",
+   "code": "<%@ page contentType=\"text/html;charset=UTF-8\" %>\n<%@ taglib prefix=\"c\" uri=\"{0}\" %>\n<html>\n<body>\n  <h1>Пользователи</h1>\n  <c:forEach var=\"u\" items=\"${{1}}\">\n    <p>${u.name} — ${u.email}</p>\n  </c:forEach>\n</body>\n</html>",
+   "blanks": ["jakarta.tags.core", "users"],
+   "bank": ["jakarta.tags.core", "users", "jakarta.tags.fmt", "orders", "http://java.sun.com/jsp/jstl/core"]},
+
+  {"id": "q29-c10", "type": "multi", "facts": ["q29-f13", "q29-f14"], "level": 2,
+   "prompt": "Какие пункты относятся к плюсам JSP по источнику? Выберите все верные варианты.",
+   "explain": "Плюсы JSP: простота, прямой доступ к Java, проверенная технология. Остальные варианты — минусы JSP из источника.",
+   "options": ["простота", "прямой доступ к Java", "проверенная технология", "смешение логики и разметки", "сложность поддержки", "ошибки компиляции", "устаревание"],
+   "answer": [0, 1, 2]},
+
+  {"id": "q29-c11", "type": "truefalse", "facts": ["q29-f15"], "level": 1,
+   "prompt": "В Spring Boot JSP поддерживается в embedded Tomcat «из коробки» так же удобно, как Thymeleaf.",
+   "explain": "Неверно: в Spring Boot JSP требует WAR и не поддерживается в embedded Tomcat «из коробки» так же удобно, как Thymeleaf.",
+   "answer": false},
+
+  {"id": "q29-c12", "type": "cloze", "facts": ["q29-f15"], "level": 2,
+   "prompt": "Заполните ограничение JSP в Spring Boot.",
+   "explain": "В Spring Boot JSP требует WAR и не поддерживается в embedded Tomcat «из коробки» так же удобно, как Thymeleaf.",
+   "text": "В Spring Boot JSP требует {0} и не поддерживается в embedded Tomcat «из коробки» так же удобно, как {1}.",
+   "blanks": ["WAR", "Thymeleaf"],
+   "bank": ["WAR", "Thymeleaf", "JAR", "Bootstrap", "JSTL", "Servlet"]},
+
+  {"id": "q29-c13", "type": "code_cloze", "facts": ["q29-f21", "q29-f22"], "level": 2,
+   "prompt": "Заполните URI подключения библиотек JSTL в Jakarta JSTL 3.",
+   "explain": "В Jakarta JSTL 3 core подключается по URI `jakarta.tags.core`, а fmt — по `jakarta.tags.fmt`; старый URI `http://java.sun.com/jsp/jstl/core` относится к JSTL 1.2.",
+   "language": "jsp",
+   "code": "<%@ taglib prefix=\"c\" uri=\"{0}\" %>\n<%@ taglib prefix=\"fmt\" uri=\"{1}\" %>",
+   "blanks": ["jakarta.tags.core", "jakarta.tags.fmt"],
+   "bank": ["jakarta.tags.core", "jakarta.tags.fmt", "http://java.sun.com/jsp/jstl/core", "jakarta.tags.fn", "jakarta.tags.sql", "jakarta.tags.xml"]},
+
+  {"id": "q29-c14", "type": "sort", "facts": ["q29-f17", "q29-f18", "q29-f19", "q29-f20"], "level": 2,
+   "prompt": "Разложите описания по библиотекам JSTL.",
+   "explain": "core содержит теги c:if, c:choose, c:forEach, c:set, c:url, c:out; fmt отвечает за форматирование и i18n; fn — строковые функции; sql и xml редки и не рекомендуются.",
+   "groups": ["core", "fmt", "fn", "sql/xml"],
+   "items": [
+    ["`c:if`, `c:choose`, `c:forEach`, `c:set`, `c:url`, `c:out`", 0],
+    ["форматирование, i18n", 1],
+    ["строковые функции", 2],
+    ["редко используются, не рекомендуются", 3]
+   ]},
+
+  {"id": "q29-c15", "type": "multi", "facts": ["q29-f17"], "level": 2,
+   "prompt": "Какие теги входят в библиотеку JSTL core? Выберите все верные варианты.",
+   "explain": "В core входят c:if, c:choose, c:forEach, c:out (а также c:set и c:url). fmt:formatDate, fn:length, sql:query и xml:parse относятся к другим библиотекам.",
+   "options": ["c:if", "c:choose", "c:forEach", "c:out", "fmt:formatDate", "fn:length", "sql:query", "xml:parse"],
+   "answer": [0, 1, 2, 3]},
+
+  {"id": "q29-c16", "type": "choice4", "facts": ["q29-f22"], "level": 1,
+   "prompt": "Какой URI использовался для подключения core в старых проектах JSTL 1.2?",
+   "explain": "В старых проектах JSTL 1.2 URI выглядит как `http://java.sun.com/jsp/jstl/core`; в Jakarta JSTL 3 core подключается по `jakarta.tags.core`, а остальные URI в вариантах относятся к другим библиотекам JSTL.",
+   "options": ["http://java.sun.com/jsp/jstl/core", "http://java.sun.com/jsp/jstl/fmt", "http://java.sun.com/jsp/jstl/sql", "http://java.sun.com/jsp/jstl/xml"],
+   "answer": 0},
+
+  {"id": "q29-c17", "type": "truefalse", "facts": ["q29-f23"], "level": 1,
+   "prompt": "`c:out` экранирует HTML и защищает от XSS, а EL `${...}` удобен для доступа к атрибутам.",
+   "explain": "Верно: по источнику `c:out` экранирует HTML — защита от XSS, а выражение EL `${...}` удобно для доступа к атрибутам.",
+   "answer": true},
+
+  {"id": "q29-c18", "type": "cloze", "facts": ["q29-f23"], "level": 2,
+   "prompt": "Заполните про экранирование и EL в JSP.",
+   "explain": "Тег `c:out` экранирует HTML (защита от XSS), а EL `${...}` предназначен для доступа к атрибутам.",
+   "text": "Тег {0} экранирует HTML — защита от XSS; EL {1} удобен для доступа к атрибутам.",
+   "blanks": ["c:out", "${...}"],
+   "bank": ["c:out", "${...}", "c:forEach", "<%= ... %>", "th:text"]},
+
+  {"id": "q29-c19", "type": "choice4", "facts": ["q29-f24"], "level": 1,
+   "prompt": "Что такое Bootstrap по источнику?",
+   "explain": "Bootstrap — CSS/JS-фреймворк для адаптивной вёрстки: сетка из 12 колонок, компоненты и утилиты. Он не шаблонизатор; остальные варианты описывают Thymeleaf, JSTL и JSP.",
+   "options": ["CSS/JS-фреймворк для адаптивной вёрстки с сеткой из 12 колонок", "Серверный шаблонизатор естественных HTML-шаблонов для Spring", "Набор тегов JSTL для замены scriptlets в JSP-страницах", "Текстовый шаблон HTML с Java-вставками, компилируемый в сервлет"],
+   "answer": 0},
+
+  {"id": "q29-c20", "type": "cloze", "facts": ["q29-f24", "q29-f25"], "level": 2,
+   "prompt": "Заполните описание Bootstrap.",
+   "explain": "Сетка Bootstrap состоит из 12 колонок; сам Bootstrap — только оформление, а не шаблонизатор; подключается через CDN или локальные файлы.",
+   "text": "Bootstrap — CSS/JS-фреймворк для адаптивной вёрстки: сетка ({0} колонок), компоненты (navbar, cards, modal, forms), утилиты. Подключается через CDN или локальные файлы и является только {1}, а не шаблонизатором.",
+   "blanks": ["12", "оформлением"],
+   "bank": ["12", "оформлением", "16", "3", "языком программирования", "базой данных"]},
+
+  {"id": "q29-c21", "type": "code_build", "facts": ["q29-f26"], "level": 2,
+   "prompt": "Соберите HTML-фрагмент с подключением Bootstrap 5.3.3 и сеткой из двух колонок `col-md-6`.",
+   "explain": "Сначала подключается CSS Bootstrap, затем контейнер `container`, внутри него строка `row` и две колонки `col-md-6` с текстом.",
+   "language": "html",
+   "answer": [
+    "<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n",
+    "<div class=\"container\">\n",
+    "  <div class=\"row\">\n",
+    "    <div class=\"col-md-6\">Левая колонка</div>\n",
+    "    <div class=\"col-md-6\">Правая колонка</div>\n",
+    "  </div>\n</div>"
+   ],
+   "extra": [
+    "  <div class=\"col-md-4\">Центральная колонка</div>\n",
+    "  <div class=\"col-md-12\">Баннер</div>\n"
+   ]},
+
+  {"id": "q29-c22", "type": "truefalse", "facts": ["q29-f27"], "level": 1,
+   "prompt": "Thymeleaf — серверный шаблонизатор, работающий с обычным HTML; шаблон можно открыть в браузере.",
+   "explain": "Верно: Thymeleaf — серверный шаблонизатор, который работает с обычным HTML, поэтому шаблон можно открыть в браузере.",
+   "answer": true},
+
+  {"id": "q29-c23", "type": "code_cloze", "facts": ["q29-f27", "q29-f28"], "level": 2,
+   "prompt": "Заполните пропуски в Thymeleaf-таблице.",
+   "explain": "`th:each` перебирает коллекцию `users` в переменной `u`, а `th:text` выводит имя и email с автоматическим экранированием.",
+   "language": "html",
+   "code": "<table>\n  <tr th:each=\"{0}\">\n    <td th:text=\"{1}\">Имя</td>\n    <td th:text=\"{2}\">Email</td>\n  </tr>\n</table>",
+   "blanks": ["u : ${users}", "${u.name}", "${u.email}"],
+   "bank": ["u : ${users}", "${u.name}", "${u.email}", "v : ${users}", "${u.login}", "u : ${orders}", "${users}"]},
+
+  {"id": "q29-c24", "type": "cloze", "facts": ["q29-f29"], "level": 2,
+   "prompt": "Восстановите список атрибутов Thymeleaf `th:*` в порядке источника.",
+   "explain": "Thymeleaf использует атрибуты th:text, th:utext (без экранирования — осторожно), th:each, th:if, th:href, th:action, th:object, th:field.",
+   "text": "Атрибуты Thymeleaf `th:*`: `th:text`, `th:utext` (без экранирования — осторожно), `{0}`, `{1}`, `{2}`, `{3}`, `th:object`, `th:field`.",
+   "blanks": ["th:each", "th:if", "th:href", "th:action"],
+   "bank": ["th:each", "th:if", "th:href", "th:action", "th:src", "th:value", "th:block"]},
+
+  {"id": "q29-c25", "type": "cloze", "facts": ["q29-f30", "q29-f31", "q29-f32"], "level": 2,
+   "prompt": "Заполните особенности интеграции и безопасности Thymeleaf.",
+   "explain": "Thymeleaf интегрируется со Spring через SpringTemplateEngine и th:field, автоматически экранирует данные (защита от XSS), рекомендуется в Spring Boot, а шаблоны лежат в src/main/resources/templates.",
+   "text": "Thymeleaf интегрируется со Spring (`{0}`, `th:field` для форм), автоматически экранирует данные — защита от {1} — и рекомендуется в Spring Boot; шаблоны размещаются в {2}.",
+   "blanks": ["SpringTemplateEngine", "XSS", "src/main/resources/templates"],
+   "bank": ["SpringTemplateEngine", "XSS", "src/main/resources/templates", "JspTemplateEngine", "CSRF", "WEB-INF", "src/main/webapp"]},
+
+  {"id": "q29-c26", "type": "choice4", "facts": ["q29-f33"], "level": 1,
+   "prompt": "Чем Thymeleaf отличается от JSP по источнику?",
+   "explain": "JSP компилируется в сервлет и требует контейнера, а Thymeleaf — чистый HTML-шаблон, удобнее для Spring Boot и дизайнеров. Остальные варианты меняют местами свойства или приписывают неверные ограничения.",
+   "options": ["JSP компилируется в сервлет и требует контейнера, Thymeleaf — чистый HTML-шаблон", "JSP — чистый HTML-шаблон, Thymeleaf компилируется в сервлет и требует контейнера", "JSP работает только со Spring, Thymeleaf — только с сервлетами", "Thymeleaf не поддерживает экранирование, JSP экранирует HTML через c:out"],
+   "answer": 0},
+
+  {"id": "q29-c27", "type": "cloze", "facts": ["q29-f33"], "level": 2,
+   "prompt": "Заполните сравнение JSP и Thymeleaf.",
+   "explain": "JSP компилируется в сервлет и требует контейнера; Thymeleaf — чистый HTML-шаблон, удобнее для Spring Boot и дизайнеров.",
+   "text": "JSP компилируется в {0} и требует {1}; Thymeleaf — чистый {2}-шаблон, удобнее для Spring Boot и {3}.",
+   "blanks": ["сервлет", "контейнера", "HTML", "дизайнеров"],
+   "bank": ["сервлет", "контейнера", "HTML", "дизайнеров", "шаблонизатор", "JSTL", "scriptlet"]},
+
+  {"id": "q29-c28", "type": "code_input", "facts": ["q29-f03"], "level": 2,
+   "prompt": "Напишите аннотацию Jakarta Servlet, привязывающую сервлет к пути `/users`.",
+   "explain": "В примере сервлета используется `@WebServlet(\"/users\")` — этой аннотацией класс `UserServlet` привязывается к URL `/users`.",
+   "language": "java",
+   "accept": ["@WebServlet(\"/users\")", "@WebServlet(value = \"/users\")", "@WebServlet(urlPatterns = \"/users\")", "@WebServlet(value=\"/users\")", "@WebServlet(urlPatterns=\"/users\")", "@WebServlet(urlPatterns = {\"/users\"})", "@WebServlet(urlPatterns={\"/users\"})"]}
+ ]
+}

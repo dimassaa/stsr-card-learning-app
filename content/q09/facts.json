@@ -1,0 +1,149 @@
+{
+ "q": 9,
+ "facts": [
+  {
+   "id": "q09-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Jackson — основная JSON-библиотека в Java/Spring: `ObjectMapper` преобразует объекты в JSON и обратно, поддерживает аннотации, дерево `JsonNode`, streaming, модули для дат."
+  },
+  {
+   "id": "q09-f02",
+   "type": "definition",
+   "key": true,
+   "text": "В Spring Boot Jackson настроен по умолчанию и автоматически сериализует ответы `@RestController`."
+  },
+  {
+   "id": "q09-f03",
+   "type": "code",
+   "key": false,
+   "text": "Maven-зависимость Jackson:\n```xml\n<dependency>\n  <groupId>com.fasterxml.jackson.core</groupId>\n  <artifactId>jackson-databind</artifactId>\n  <version>2.17.1</version>\n</dependency>\n```"
+  },
+  {
+   "id": "q09-f04",
+   "type": "code",
+   "key": true,
+   "text": "Базовое использование ObjectMapper:\n```java\nObjectMapper mapper = new ObjectMapper();\n\nUser user = new User(\"Peter\", \"Flemming\");\nString json = mapper.writeValueAsString(user);\n// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\"}\n\nUser restored = mapper.readValue(json, User.class);\n```"
+  },
+  {
+   "id": "q09-f05",
+   "type": "list",
+   "key": false,
+   "text": "Метод Jackson для чтения/записи файлов и потоков: `writeValue(File, obj)`."
+  },
+  {
+   "id": "q09-f06",
+   "type": "list",
+   "key": false,
+   "text": "Метод Jackson для чтения/записи файлов и потоков: `readValue(File, Class)`."
+  },
+  {
+   "id": "q09-f07",
+   "type": "list",
+   "key": false,
+   "text": "Метод Jackson для чтения/записи файлов и потоков: `writeValueAsBytes`."
+  },
+  {
+   "id": "q09-f08",
+   "type": "list",
+   "key": false,
+   "text": "Метод Jackson для чтения/записи файлов и потоков: `readTree`."
+  },
+  {
+   "id": "q09-f09",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonProperty(\"surname\")` — переименовать поле."
+  },
+  {
+   "id": "q09-f10",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonIgnore` — исключить поле."
+  },
+  {
+   "id": "q09-f11",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonInclude(NON_NULL)` — не выводить null."
+  },
+  {
+   "id": "q09-f12",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonPropertyOrder(alphabetic = true)` — порядок полей."
+  },
+  {
+   "id": "q09-f13",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonCreator` + `@JsonProperty` — конструктор для десериализации."
+  },
+  {
+   "id": "q09-f14",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonFormat(pattern = \"yyyy-MM-dd\")` — формат даты."
+  },
+  {
+   "id": "q09-f15",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonIgnoreProperties(ignoreUnknown = true)` — игнорировать лишние поля."
+  },
+  {
+   "id": "q09-f16",
+   "type": "list",
+   "key": false,
+   "text": "Аннотация Jackson `@JsonSerialize` / `@JsonDeserialize` — кастомные сериализаторы."
+  },
+  {
+   "id": "q09-f17",
+   "type": "code",
+   "key": false,
+   "text": "Пример аннотаций Jackson:\n```java\nclass User {\n    private String firstName;\n\n    @JsonProperty(\"surname\")\n    private String lastName;\n\n    @JsonIgnore\n    private String password;\n\n    @JsonInclude(JsonInclude.Include.NON_NULL)\n    private String middleName;\n}\n```"
+  },
+  {
+   "id": "q09-f18",
+   "type": "code",
+   "key": false,
+   "text": "Дерево JsonNode и streaming JsonGenerator в Jackson:\n```java\nJsonNode root = mapper.readTree(json);\nString name = root.get(\"firstName\").asText();\n\ntry (JsonGenerator gen = mapper.getFactory().createGenerator(System.out)) {\n    gen.writeStartObject();\n    gen.writeStringField(\"name\", \"Ivan\");\n    gen.writeEndObject();\n}\n```"
+  },
+  {
+   "id": "q09-f19",
+   "type": "definition",
+   "key": false,
+   "text": "Streaming API (`JsonParser`/`JsonGenerator`) не строит объектную модель — эффективен для больших документов."
+  },
+  {
+   "id": "q09-f20",
+   "type": "code",
+   "key": false,
+   "text": "Spring-контроллер с автоматической сериализацией Jackson:\n```java\n@RestController\npublic class UserController {\n    @GetMapping(\"/users/{id}\")\n    public User getUser(@PathVariable long id) {\n        return userService.findById(id); // Jackson сериализует автоматически\n    }\n}\n```"
+  },
+  {
+   "id": "q09-f21",
+   "type": "list",
+   "key": false,
+   "text": "Spring Boot использует Jackson через `MappingJackson2HttpMessageConverter`; настройки — в `application.yml` (`spring.jackson.*`) или через `ObjectMapper` bean."
+  },
+  {
+   "id": "q09-f22",
+   "type": "list",
+   "key": false,
+   "text": "Для дат Java 8 подключается `JavaTimeModule`; в Spring Boot он регистрируется автоматически."
+  },
+  {
+   "id": "q09-f23",
+   "type": "comparison",
+   "key": false,
+   "text": "Gson проще и меньше, Jackson мощнее (аннотации, дерево, модули, streaming) и лучше интегрирован со Spring."
+  },
+  {
+   "id": "q09-f24",
+   "type": "list",
+   "key": false,
+   "text": "Для новых Spring-проектов обычно выбирают Jackson."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "ch01", "title": "Сборка и Maven", "questions": [1, 2]},
+  {"id": "ch02", "title": "Персистенция, DAO и JDBC", "questions": [3, 4, 5, 6]},
+  {"id": "ch03", "title": "XML, JSON, Gson, Jackson, JAXB", "questions": [7, 8, 9, 10]},
+  {"id": "ch04", "title": "Git и GitHub", "questions": [11, 12, 13, 14, 15]},
+  {"id": "ch05", "title": "JPA и Hibernate", "questions": [16, 17, 18, 19, 20, 21, 22]},
+  {"id": "ch06", "title": "Web-основы: HTTP, сервлеты, Request/Response, cookies", "questions": [23, 25, 26, 27]},
+  {"id": "ch07", "title": "MVC, JSP, фильтры и REST", "questions": [28, 29, 30, 31, 32]},
+  {"id": "ch08", "title": "Spring Core: контекст, IoC/DI, бины", "questions": [33, 34, 35, 36, 37]},
+  {"id": "ch09", "title": "Spring Boot и Spring MVC", "questions": [38, 39, 40, 41, 42]},
+  {"id": "ch10", "title": "Spring Data и Spring Security", "questions": [43, 44]},
+  {"id": "ch11", "title": "Docker и контейнеризация", "questions": [45, 46, 47, 48]},
+  {"id": "ch12", "title": "Паттерны проектирования и ООП", "questions": [24, 49, 50]}
+]

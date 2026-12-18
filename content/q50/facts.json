@@ -1,0 +1,149 @@
+{
+  "q": 50,
+  "facts": [
+    {
+      "id": "q50-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Полиморфизм (греч. «много форм») — один и тот же вызов может вести себя по-разному в зависимости от фактического типа объекта."
+    },
+    {
+      "id": "q50-f02",
+      "type": "classification",
+      "key": false,
+      "text": "Перегрузка (overloading): определяется при компиляции, механизм — разные сигнатуры методов, пример — `print(int)`, `print(String)`."
+    },
+    {
+      "id": "q50-f03",
+      "type": "classification",
+      "key": false,
+      "text": "Переопределение (overriding): определяется в runtime, механизм — динамическая диспетчеризация, пример — `Animal.speak()` → `Dog.speak()`."
+    },
+    {
+      "id": "q50-f04",
+      "type": "classification",
+      "key": false,
+      "text": "Параметрический полиморфизм: определяется при компиляции, механизм — generics, пример — `List<T>`."
+    },
+    {
+      "id": "q50-f05",
+      "type": "classification",
+      "key": false,
+      "text": "Полиморфизм через интерфейс: определяется в runtime, механизм — реализация интерфейса, пример — `PaymentMethod.pay()`."
+    },
+    {
+      "id": "q50-f06",
+      "type": "code",
+      "key": true,
+      "text": "Пример runtime-полиморфизма:\n```java\ninterface Animal {\n    String speak();\n}\n\nclass Dog implements Animal {\n    public String speak() { return \"Woof\"; }\n}\n\nclass Cat implements Animal {\n    public String speak() { return \"Meow\"; }\n}\n\npublic class Zoo {\n    public static void main(String[] args) {\n        List<Animal> animals = List.of(new Dog(), new Cat());\n        for (Animal a : animals) {\n            System.out.println(a.speak()); // dynamic dispatch\n        }\n    }\n}\n```"
+    },
+    {
+      "id": "q50-f07",
+      "type": "other",
+      "key": false,
+      "text": "Компилятор видит `Animal.speak()`, а JVM выбирает реализацию по фактическому классу объекта (vtable/itable)."
+    },
+    {
+      "id": "q50-f08",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — где: overloading в одном классе/иерархии, overriding в подклассе."
+    },
+    {
+      "id": "q50-f09",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — сигнатура: при overloading разная (параметры), при overriding та же."
+    },
+    {
+      "id": "q50-f10",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — выбор: у overloading compile-time, у overriding runtime."
+    },
+    {
+      "id": "q50-f11",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — возврат: при overloading может отличаться, при overriding ковариантный."
+    },
+    {
+      "id": "q50-f12",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — модификаторы: у overloading прочерк; при overriding нельзя сузить доступ, `final`/`static`/`private` не переопределяются."
+    },
+    {
+      "id": "q50-f13",
+      "type": "comparison",
+      "key": false,
+      "text": "Overloading vs overriding — аннотация: у overloading прочерк, при overriding `@Override`."
+    },
+    {
+      "id": "q50-f14",
+      "type": "code",
+      "key": false,
+      "text": "Пример перегрузки методов в классе `Printer`:\n```java\nclass Printer {\n    void print(int x) { System.out.println(\"int \" + x); }\n    void print(String s) { System.out.println(\"String \" + s); }\n}\n```"
+    },
+    {
+      "id": "q50-f15",
+      "type": "other",
+      "key": false,
+      "text": "Upcasting: `Animal a = new Dog();` — безопасно."
+    },
+    {
+      "id": "q50-f16",
+      "type": "other",
+      "key": false,
+      "text": "Downcasting: `Dog d = (Dog) a;` — требует проверки (`instanceof`), иначе `ClassCastException`."
+    },
+    {
+      "id": "q50-f17",
+      "type": "other",
+      "key": false,
+      "text": "Абстрактный класс даёт частичную реализацию; интерфейс — контракт (с default-методами)."
+    },
+    {
+      "id": "q50-f18",
+      "type": "definition",
+      "key": false,
+      "text": "LSP (Liskov): подкласс должен быть заменяем базовым без нарушения контракта; нарушения — изменение постусловий, выброс непредусмотренных исключений, ослабление инвариантов."
+    },
+    {
+      "id": "q50-f19",
+      "type": "list",
+      "key": false,
+      "text": "Расширяемость: новый тип — новый класс, клиент не меняется (OCP)."
+    },
+    {
+      "id": "q50-f20",
+      "type": "list",
+      "key": false,
+      "text": "Слабая связанность: код зависит от интерфейса."
+    },
+    {
+      "id": "q50-f21",
+      "type": "list",
+      "key": false,
+      "text": "Тестируемость: можно подставлять mock-реализации."
+    },
+    {
+      "id": "q50-f22",
+      "type": "list",
+      "key": false,
+      "text": "Паттерны, применяющие полиморфизм: Strategy, Factory, Template Method, Visitor, DI."
+    },
+    {
+      "id": "q50-f23",
+      "type": "list",
+      "key": false,
+      "text": "Полиморфная коллекция: `List<Animal>` обрабатывает разные типы единообразно."
+    },
+    {
+      "id": "q50-f24",
+      "type": "list",
+      "key": false,
+      "text": "Ограничения: чрезмерная иерархия усложняет; полиморфизм не заменяет композицию; злоупотребление `instanceof` — признак нарушения LSP/OCP."
+    }
+  ]
+}

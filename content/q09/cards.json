@@ -1,0 +1,429 @@
+{
+ "q": 9,
+ "cards": [
+  {
+   "id": "q09-c01",
+   "type": "choice4",
+   "facts": [
+    "q09-f01"
+   ],
+   "level": 1,
+   "prompt": "Какая библиотека названа основной JSON-библиотекой в Java/Spring?",
+   "explain": "Jackson назван основной JSON-библиотекой в Java/Spring. Gson — альтернатива, а JAXB работает с XML.",
+   "options": [
+    "Jackson",
+    "Gson",
+    "JAXB",
+    "XStream"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q09-c02",
+   "type": "multi",
+   "facts": [
+    "q09-f01"
+   ],
+   "level": 2,
+   "prompt": "Что из перечисленного названо возможностью Jackson?",
+   "explain": "Jackson через `ObjectMapper` преобразует объекты в JSON и обратно, поддерживает аннотации, дерево `JsonNode` и streaming. XSD-валидация и генерация классов xjc относятся к JAXB.",
+   "options": [
+    "Преобразование объектов в JSON и обратно через `ObjectMapper`",
+    "Аннотации",
+    "Дерево `JsonNode`",
+    "Streaming",
+    "XSD-валидация",
+    "Генерация классов xjc"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q09-c03",
+   "type": "choice4",
+   "facts": [
+    "q09-f02"
+   ],
+   "level": 1,
+   "prompt": "Как Jackson используется в Spring Boot по умолчанию?",
+   "explain": "В Spring Boot Jackson настроен по умолчанию и автоматически сериализует ответы `@RestController`. Ручной вызов `writeValueAsString` для каждого ответа не требуется.",
+   "options": [
+    "автоматически сериализует ответы `@RestController`",
+    "требует ручного вызова `writeValueAsString` для каждого ответа",
+    "подключается только через XML-дескриптор `web.xml`",
+    "заменяет JAXB при разборе XSD-схем"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q09-c04",
+   "type": "truefalse",
+   "facts": [
+    "q09-f02",
+    "q09-f21"
+   ],
+   "level": 1,
+   "prompt": "В Spring Boot Jackson через `MappingJackson2HttpMessageConverter` автоматически сериализует ответы `@RestController`.",
+   "explain": "Spring Boot использует Jackson через `MappingJackson2HttpMessageConverter`: он настроен по умолчанию и автоматически сериализует ответы `@RestController`.",
+   "answer": true
+  },
+  {
+   "id": "q09-c05",
+   "type": "cloze",
+   "facts": [
+    "q09-f02",
+    "q09-f21",
+    "q09-f22"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о настройке Jackson в Spring.",
+   "explain": "В Spring Boot Jackson настроен по умолчанию, работает через `MappingJackson2HttpMessageConverter`, настраивается в `application.yml` или `ObjectMapper` bean, а `JavaTimeModule` для дат Java 8 регистрируется автоматически.",
+   "text": "В Spring Boot Jackson настроен по умолчанию и автоматически сериализует ответы `@RestController`; Spring Boot использует его через `{0}`; настройки задаются в `application.yml` (`spring.jackson.*`) или через `{1}` bean; для дат Java 8 подключается `{2}`, в Boot он регистрируется {3}.",
+   "blanks": [
+    "MappingJackson2HttpMessageConverter",
+    "ObjectMapper",
+    "JavaTimeModule",
+    "автоматически"
+   ],
+   "bank": [
+    "MappingJackson2HttpMessageConverter",
+    "ObjectMapper",
+    "JavaTimeModule",
+    "автоматически",
+    "вручную",
+    "JAXBContext",
+    "GsonBuilder",
+    "XmlMapper",
+    "только явно"
+   ]
+  },
+  {
+   "id": "q09-c06",
+   "type": "code_build",
+   "facts": [
+    "q09-f03"
+   ],
+   "level": 2,
+   "prompt": "Соберите XML-зависимость Maven для библиотеки Jackson из примера.",
+   "explain": "Зависимость Jackson использует группу `com.fasterxml.jackson.core`, артефакт `jackson-databind` и версию `2.17.1`. Лишние фрагменты — координаты Gson.",
+   "language": "xml",
+   "answer": [
+    "<dependency>\n",
+    "  <groupId>com.fasterxml.jackson.core</groupId>\n",
+    "  <artifactId>jackson-databind</artifactId>\n",
+    "  <version>2.17.1</version>\n",
+    "</dependency>"
+   ],
+   "extra": [
+    "  <groupId>com.google.code.gson</groupId>\n",
+    "  <artifactId>gson</artifactId>\n",
+    "  <version>2.11.0</version>\n"
+   ]
+  },
+  {
+   "id": "q09-c07",
+   "type": "code_build",
+   "facts": [
+    "q09-f04"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример Jackson `ObjectMapper` из источника: сериализация и десериализация объекта `User`.",
+   "explain": "Код создаёт `ObjectMapper` и объект `User`, затем `writeValueAsString(user)` даёт JSON, а `readValue(json, User.class)` восстанавливает объект. Лишние фрагменты меняют методы или аргументы вызова.",
+   "language": "java",
+   "answer": [
+    "ObjectMapper mapper = new ObjectMapper();\n\n",
+    "User user = new User(\"Peter\", \"Flemming\");\n",
+    "String json = mapper.writeValueAsString(user);\n",
+    "// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\"}\n\n",
+    "User restored = mapper.readValue(json, User.class);"
+   ],
+   "alt": [
+    [
+     "User user = new User(\"Peter\", \"Flemming\");\n",
+     "ObjectMapper mapper = new ObjectMapper();\n\n",
+     "String json = mapper.writeValueAsString(user);\n",
+     "// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\"}\n\n",
+     "User restored = mapper.readValue(json, User.class);"
+    ]
+   ],
+   "extra": [
+    "User user = mapper.readValue(json, User.class);\n",
+    "String json = mapper.writeValueAsString(mapper);\n"
+   ]
+  },
+  {
+   "id": "q09-c08",
+   "type": "code_cloze",
+   "facts": [
+    "q09-f04"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере сериализации и десериализации Jackson.",
+   "explain": "`mapper.writeValueAsString(user)` сериализует объект, а `mapper.readValue(json, User.class)` десериализует JSON в класс `User`. `writeValueAsBytes` возвращает байты, а не строку.",
+   "language": "java",
+   "code": "ObjectMapper mapper = new ObjectMapper();\n\nUser user = new User(\"Peter\", \"Flemming\");\nString json = mapper.{0}(user);\n// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\"}\n\nUser restored = mapper.{1}(json, {2});",
+   "blanks": [
+    "writeValueAsString",
+    "readValue",
+    "User.class"
+   ],
+   "bank": [
+    "writeValueAsString",
+    "readValue",
+    "User.class",
+    "writeValueAsBytes",
+    "toJson",
+    "fromJson",
+    "String.class",
+    "Object.class"
+   ]
+  },
+  {
+   "id": "q09-c09",
+   "type": "multi",
+   "facts": [
+    "q09-f05",
+    "q09-f06",
+    "q09-f07",
+    "q09-f08"
+   ],
+   "level": 2,
+   "prompt": "Какие методы Jackson перечислены для чтения/записи файлов и потоков?",
+   "explain": "В источнике указаны `writeValue(File, obj)`, `readValue(File, Class)`, `writeValueAsBytes` и `readTree`. `toJson`/`fromJson` принадлежат Gson, а `createMarshaller`/`unmarshal` — JAXB.",
+   "options": [
+    "`writeValue(File, obj)`",
+    "`readValue(File, Class)`",
+    "`writeValueAsBytes`",
+    "`readTree`",
+    "`toJson()`",
+    "`fromJson()`",
+    "`createMarshaller()`",
+    "`unmarshal()`"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q09-c10",
+   "type": "match",
+   "facts": [
+    "q09-f09",
+    "q09-f10",
+    "q09-f11",
+    "q09-f13"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации Jackson и их назначение.",
+   "explain": "`@JsonProperty` переименовывает поле, `@JsonIgnore` исключает его, `@JsonInclude(NON_NULL)` не выводит null, а `@JsonCreator` с `@JsonProperty` задаёт конструктор для десериализации.",
+   "pairs": [
+    [
+     "`@JsonProperty(\"surname\")`",
+     "переименовать поле"
+    ],
+    [
+     "`@JsonIgnore`",
+     "исключить поле"
+    ],
+    [
+     "`@JsonInclude(NON_NULL)`",
+     "не выводить null"
+    ],
+    [
+     "`@JsonCreator` + `@JsonProperty`",
+     "конструктор для десериализации"
+    ]
+   ],
+   "extra": [
+    "формат даты"
+   ]
+  },
+  {
+   "id": "q09-c11",
+   "type": "match",
+   "facts": [
+    "q09-f12",
+    "q09-f14",
+    "q09-f15",
+    "q09-f16"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации Jackson и их назначение.",
+   "explain": "`@JsonPropertyOrder` задаёт порядок полей, `@JsonFormat` — формат даты, `@JsonIgnoreProperties` игнорирует лишние поля, а `@JsonSerialize`/`@JsonDeserialize` задают кастомные сериализаторы.",
+   "pairs": [
+    [
+     "`@JsonPropertyOrder(alphabetic = true)`",
+     "порядок полей"
+    ],
+    [
+     "`@JsonFormat(pattern = \"yyyy-MM-dd\")`",
+     "формат даты"
+    ],
+    [
+     "`@JsonIgnoreProperties(ignoreUnknown = true)`",
+     "игнорировать лишние поля"
+    ],
+    [
+     "`@JsonSerialize` / `@JsonDeserialize`",
+     "кастомные сериализаторы"
+    ]
+   ],
+   "extra": [
+    "переименовать поле"
+   ]
+  },
+  {
+   "id": "q09-c12",
+   "type": "code_cloze",
+   "facts": [
+    "q09-f17"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере аннотаций Jackson.",
+   "explain": "`@JsonProperty(\"surname\")` переименовывает `lastName`, `@JsonIgnore` исключает `password`, а `@JsonInclude(JsonInclude.Include.NON_NULL)` скрывает null-значения. Аннотации Gson и формат даты здесь не используются.",
+   "language": "java",
+   "code": "class User {\n    private String firstName;\n\n    {0}\n    private String lastName;\n\n    {1}\n    private String password;\n\n    {2}\n    private String middleName;\n}",
+   "blanks": [
+    "@JsonProperty(\"surname\")",
+    "@JsonIgnore",
+    "@JsonInclude(JsonInclude.Include.NON_NULL)"
+   ],
+   "bank": [
+    "@JsonProperty(\"surname\")",
+    "@JsonIgnore",
+    "@JsonInclude(JsonInclude.Include.NON_NULL)",
+    "@SerializedName(\"surname\")",
+    "@Expose",
+    "@JsonFormat(pattern = \"yyyy-MM-dd\")",
+    "@JsonIgnoreProperties(ignoreUnknown = true)"
+   ]
+  },
+  {
+   "id": "q09-c13",
+   "type": "code_build",
+   "facts": [
+    "q09-f18"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример работы Jackson с деревом `JsonNode` и streaming через `JsonGenerator`.",
+   "explain": "`mapper.readTree(json)` строит дерево и позволяет получить поле через `get(...).asText()`, а `JsonGenerator` записывает объект событиями от `writeStartObject` до `writeEndObject`. Лишние фрагменты подменяют имена полей и значений.",
+   "language": "java",
+   "answer": [
+    "JsonNode root = mapper.readTree(json);\n",
+    "String name = root.get(\"firstName\").asText();\n\n",
+    "try (JsonGenerator gen = mapper.getFactory().createGenerator(System.out)) {\n",
+    "    gen.writeStartObject();\n",
+    "    gen.writeStringField(\"name\", \"Ivan\");\n",
+    "    gen.writeEndObject();\n",
+    "}"
+   ],
+   "extra": [
+    "    gen.writeStringField(\"city\", \"Minsk\");\n",
+    "String name = root.get(\"lastName\").asText();\n"
+   ]
+  },
+  {
+   "id": "q09-c14",
+   "type": "cloze",
+   "facts": [
+    "q09-f19"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о Streaming API Jackson.",
+   "explain": "Streaming API (`JsonParser`/`JsonGenerator`) обрабатывает события без построения объектной модели, поэтому эффективен для больших документов. DOM-дерево и XSD-схема — другие подходы.",
+   "text": "`Streaming API` (`JsonParser`/`JsonGenerator`) не строит {0} и эффективен для {1}.",
+   "blanks": [
+    "объектную модель",
+    "больших документов"
+   ],
+   "bank": [
+    "объектную модель",
+    "больших документов",
+    "небольших файлов",
+    "REST-контроллер",
+    "аннотацию"
+   ]
+  },
+  {
+   "id": "q09-c15",
+   "type": "code_cloze",
+   "facts": [
+    "q09-f20"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в Spring-контроллере, ответы которого сериализует Jackson.",
+   "explain": "`@RestController` делает класс REST-контроллером, `@GetMapping(\"/users/{id}\")` связывает метод с GET-запросом, а `@PathVariable` привязывает `id` из пути. `@Controller` и `@RequestBody` решают другие задачи.",
+   "language": "java",
+   "code": "{0}\npublic class UserController {\n    {1}\n    public User getUser({2} long id) {\n        return userService.findById(id); // Jackson сериализует автоматически\n    }\n}",
+   "blanks": [
+    "@RestController",
+    "@GetMapping(\"/users/{id}\")",
+    "@PathVariable"
+   ],
+   "bank": [
+    "@RestController",
+    "@GetMapping(\"/users/{id}\")",
+    "@PathVariable",
+    "@Controller",
+    "@RequestMapping(\"/users\")",
+    "@RequestBody",
+    "@ResponseBody"
+   ]
+  },
+  {
+   "id": "q09-c16",
+   "type": "multi",
+   "facts": [
+    "q09-f23",
+    "q09-f24"
+   ],
+   "level": 2,
+   "prompt": "Какие утверждения о сравнении Gson и Jackson соответствуют источнику?",
+   "explain": "Gson проще и меньше, Jackson мощнее (аннотации, дерево, модули, streaming) и лучше интегрирован со Spring; для новых Spring-проектов обычно берут Jackson. Обратные утверждения противоречат источнику.",
+   "options": [
+    "Gson проще и меньше",
+    "Jackson мощнее: аннотации, дерево, модули, streaming",
+    "Jackson лучше интегрирован со Spring",
+    "Для новых Spring-проектов обычно выбирают Jackson",
+    "Gson лучше интегрирован со Spring",
+    "Jackson проще и меньше Gson",
+    "Gson не поддерживает аннотации"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q09-c17",
+   "type": "choice8",
+   "facts": [
+    "q09-f10",
+    "q09-f17"
+   ],
+   "level": 1,
+   "prompt": "Какая аннотация Jackson исключает помеченное поле из JSON?",
+   "options": [
+    "`@JsonProperty(\"surname\")`",
+    "`@JsonIgnore`",
+    "`@JsonInclude(JsonInclude.Include.NON_NULL)`",
+    "`@JsonPropertyOrder(alphabetic = true)`",
+    "`@JsonCreator`",
+    "`@JsonFormat(pattern = \"yyyy-MM-dd\")`",
+    "`@JsonIgnoreProperties(ignoreUnknown = true)`",
+    "`@JsonSerialize`"
+   ],
+   "answer": 1,
+   "explain": "`@JsonIgnore` полностью исключает помеченное поле (в примере — `password`) из JSON. `@JsonInclude(JsonInclude.Include.NON_NULL)` лишь не выводит null-значения, `@JsonIgnoreProperties(ignoreUnknown = true)` игнорирует лишние поля при чтении, а `@JsonProperty` переименовывает поле."
+  }
+ ]
+}

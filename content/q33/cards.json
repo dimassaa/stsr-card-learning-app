@@ -1,0 +1,514 @@
+{
+ "q": 33,
+ "cards": [
+  {
+   "id": "q33-c01",
+   "type": "choice4",
+   "facts": [
+    "q33-f01"
+   ],
+   "level": 1,
+   "prompt": "Как в источнике определяется Spring?",
+   "explain": "Spring — IoC/DI-фреймворк и экосистема для Java. Остальные варианты называют другие инструменты (ORM, сервер приложений, сборщик), а не Spring.",
+   "options": [
+    "IoC/DI-фреймворк и экосистема для Java",
+    "ORM-библиотека для работы с JDBC",
+    "Сервер приложений Java EE с контейнером сервлетов",
+    "Сборщик проектов с жизненным циклом Maven"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q33-c02",
+   "type": "cloze",
+   "facts": [
+    "q33-f01",
+    "q33-f02"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании Spring.",
+   "explain": "Spring — IoC/DI-фреймворк, и его контейнер создаёт объекты и внедряет зависимости. «ORM», «MVVM», «сериализует» и «компилирует» не соответствуют определению из источника.",
+   "text": "Spring — {0}-фреймворк и экосистема для Java: контейнер создаёт объекты и {1} зависимости.",
+   "blanks": [
+    "IoC/DI",
+    "внедряет"
+   ],
+   "bank": [
+    "IoC/DI",
+    "внедряет",
+    "ORM",
+    "сериализует",
+    "MVVM",
+    "компилирует"
+   ]
+  },
+  {
+   "id": "q33-c03",
+   "type": "multi",
+   "facts": [
+    "q33-f03"
+   ],
+   "level": 2,
+   "prompt": "Какие из перечисленных компонентов входят в модульность Spring по источнику?",
+   "explain": "В список модульности входят Spring Core, MVC, Data JPA, Security, Transaction, AOP, Test и Boot. JMS и Kafka перечислены в разделе интеграции, а не модульности.",
+   "options": [
+    "Spring Core",
+    "Spring MVC",
+    "Spring Data JPA",
+    "Spring Security",
+    "JMS",
+    "Kafka"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q33-c04",
+   "type": "sort",
+   "facts": [
+    "q33-f03",
+    "q33-f04"
+   ],
+   "level": 2,
+   "prompt": "Разложите возможности Spring по группам согласно источнику.",
+   "explain": "Spring Core, MVC, Transaction и Boot перечислены как модульность; JDBC/JPA, JMS, Kafka и REST — как интеграция. Security в источнике есть в обоих списках, поэтому взят только однозначный элемент.",
+   "groups": [
+    "Модульность Spring",
+    "Интеграция Spring"
+   ],
+   "items": [
+    [
+     "Spring Core",
+     0
+    ],
+    [
+     "Spring MVC",
+     0
+    ],
+    [
+     "Transaction",
+     0
+    ],
+    [
+     "Spring Boot",
+     0
+    ],
+    [
+     "JDBC/JPA",
+     1
+    ],
+    [
+     "JMS",
+     1
+    ],
+    [
+     "Kafka",
+     1
+    ],
+    [
+     "REST",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q33-c05",
+   "type": "cloze",
+   "facts": [
+    "q33-f05",
+    "q33-f06"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о назначении Spring.",
+   "explain": "Spring уменьшает boilerplate, даёт декларативные транзакции и конфигурацию, а тестируемость обеспечивает подменой зависимостей, `@SpringBootTest` и `mock`. `@RestController` относится к web, а «наследования», «сериализации» и JUnit не подходят к пропускам.",
+   "text": "Spring упрощает enterprise-код: меньше {0}, декларативные {1} и конфигурация. Тестируемость обеспечивается подменой зависимостей, аннотацией {2} и {3}.",
+   "blanks": [
+    "boilerplate",
+    "транзакции",
+    "@SpringBootTest",
+    "mock"
+   ],
+   "bank": [
+    "boilerplate",
+    "транзакции",
+    "@SpringBootTest",
+    "mock",
+    "наследования",
+    "JUnit",
+    "@RestController",
+    "сериализации"
+   ]
+  },
+  {
+   "id": "q33-c06",
+   "type": "choice4",
+   "facts": [
+    "q33-f07"
+   ],
+   "level": 1,
+   "prompt": "Что такое ApplicationContext?",
+   "explain": "ApplicationContext — центральный интерфейс IoC-контейнера, расширяющий BeanFactory. Остальные варианты описывают другие элементы (доступ к БД, web-аннотацию, сборку).",
+   "options": [
+    "центральный интерфейс IoC-контейнера Spring",
+    "интерфейс доступа к реляционной БД поверх JDBC",
+    "аннотация Spring для регистрации web-контроллера",
+    "утилитарный класс для сборки Maven-проектов"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q33-c07",
+   "type": "multi",
+   "facts": [
+    "q33-f07",
+    "q33-f08",
+    "q33-f12",
+    "q33-f13",
+    "q33-f14"
+   ],
+   "level": 2,
+   "prompt": "Что из перечисленного входит в обязанности ApplicationContext?",
+   "explain": "ApplicationContext читает конфигурацию, публикует события, даёт доступ к ресурсам/Environment/MessageSource и создаёт AOP-прокси. Ленивая инициализация с минимумом возможностей — характеристика BeanFactory, а компиляция JSP к обязанностям контейнера не относится.",
+   "options": [
+    "чтение конфигурации (аннотации, XML, Java-конфиг)",
+    "публикация событий через ApplicationEventPublisher",
+    "доступ к ресурсам, Environment и MessageSource",
+    "создание AOP-прокси для транзакций и безопасности",
+    "ленивая инициализация с минимумом возможностей",
+    "компиляция JSP-страниц в сервлеты веб-контейнером"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q33-c08",
+   "type": "cloze",
+   "facts": [
+    "q33-f09",
+    "q33-f10",
+    "q33-f11"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о работе ApplicationContext с бинами.",
+   "explain": "ApplicationContext создаёт и регистрирует бины, внедряет зависимости и управляет scope и жизненным циклом. «Удаляет» и «компилирует» не описывают эти обязанности.",
+   "text": "ApplicationContext {0} и регистрирует бины, {1} зависимости и управляет {2} и жизненным циклом.",
+   "blanks": [
+    "создаёт",
+    "внедряет",
+    "scope"
+   ],
+   "bank": [
+    "создаёт",
+    "внедряет",
+    "scope",
+    "удаляет",
+    "компилирует",
+    "сессии"
+   ]
+  },
+  {
+   "id": "q33-c09",
+   "type": "cloze",
+   "facts": [
+    "q33-f15",
+    "q33-f16"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о реализациях ApplicationContext.",
+   "explain": "В источнике перечислены ClassPathXmlApplicationContext и GenericApplicationContext, а для Spring Boot — AnnotationConfigServletWebServerApplicationContext. BeanFactory, ApplicationEventPublisher, MessageSource и Environment не являются реализациями ApplicationContext из списка.",
+   "text": "Реализации `ApplicationContext`: `AnnotationConfigApplicationContext`, `{0}`, `GenericApplicationContext`; в Spring Boot — `{1}` (или reactive).",
+   "blanks": [
+    "ClassPathXmlApplicationContext",
+    "AnnotationConfigServletWebServerApplicationContext"
+   ],
+   "bank": [
+    "ClassPathXmlApplicationContext",
+    "AnnotationConfigServletWebServerApplicationContext",
+    "BeanFactory",
+    "ApplicationEventPublisher",
+    "MessageSource",
+    "Environment"
+   ]
+  },
+  {
+   "id": "q33-c10",
+   "type": "code_build",
+   "facts": [
+    "q33-f22"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример объявления бинов через `@Configuration` и `@Bean` из источника.",
+   "explain": "Сначала идёт `@Configuration` и объявление класса, затем два `@Bean`-метода: `clock()` и `userService(UserRepository repo)`. Лишние фрагменты содержат неверную аннотацию класса и вызов конструктора без аргумента.",
+   "language": "java",
+   "answer": [
+    "@Configuration\npublic class AppConfig {\n",
+    "    @Bean\n    public Clock clock() {\n        return Clock.systemUTC();\n    }\n",
+    "\n    @Bean\n    public UserService userService(UserRepository repo) {\n        return new UserService(repo);\n    }\n",
+    "}"
+   ],
+   "extra": [
+    "@Component\npublic class AppConfig {\n",
+    "    @Bean\n    public UserService userService(UserRepository repo) {\n        return new UserService();\n    }\n"
+   ]
+  },
+  {
+   "id": "q33-c11",
+   "type": "code_cloze",
+   "facts": [
+    "q33-f21"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере объявления бина-компонента.",
+   "explain": "Класс-бин помечен `@Component`, а поле объявлено `final`, чтобы зависимость задавалась только через конструктор. `@Autowired`, `@Bean` и `@Override` не ставятся на объявление класса, а `void` не может стоять на месте модификатора поля.",
+   "language": "java",
+   "code": "{0}\npublic class UserService {\n    private {1} UserRepository repository;\n    public UserService(UserRepository repository) {\n        this.repository = repository;\n    }\n}",
+   "blanks": [
+    "@Component",
+    "final"
+   ],
+   "bank": [
+    "@Component",
+    "final",
+    "@Autowired",
+    "@Bean",
+    "@Override",
+    "void"
+   ]
+  },
+  {
+   "id": "q33-c12",
+   "type": "code_cloze",
+   "facts": [
+    "q33-f17"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере получения контекста и бина.",
+   "explain": "Контекст создаётся через `AnnotationConfigApplicationContext(AppConfig.class)`, а бин извлекается методом `getBean`. `ClassPathXmlApplicationContext` и другие методы в этом примере не используются.",
+   "language": "java",
+   "code": "ApplicationContext ctx =\n    new {0}(AppConfig.class);\nUserService service = ctx.{1}(UserService.class);",
+   "blanks": [
+    "AnnotationConfigApplicationContext",
+    "getBean"
+   ],
+   "bank": [
+    "AnnotationConfigApplicationContext",
+    "getBean",
+    "ClassPathXmlApplicationContext",
+    "getResource",
+    "loadBean"
+   ]
+  },
+  {
+   "id": "q33-c13",
+   "type": "match",
+   "facts": [
+    "q33-f23",
+    "q33-f24",
+    "q33-f25",
+    "q33-f26"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте стереотипы Spring с их назначением по источнику.",
+   "explain": "`@Component` — общий стереотип, `@Service` — бизнес-логика, `@Repository` — доступ к данным с трансляцией исключений, `@Controller`/`@RestController` — web.",
+   "pairs": [
+    [
+     "@Component",
+     "общий стереотип"
+    ],
+    [
+     "@Service",
+     "бизнес-логика"
+    ],
+    [
+     "@Repository",
+     "доступ к данным (+ трансляция исключений)"
+    ],
+    [
+     "@Controller / @RestController",
+     "web"
+    ]
+   ]
+  },
+  {
+   "id": "q33-c14",
+   "type": "truefalse",
+   "facts": [
+    "q33-f18",
+    "q33-f19"
+   ],
+   "level": 1,
+   "prompt": "BeanFactory выполняет eager-инициализацию singleton-бинов, а ApplicationContext — ленивую.",
+   "explain": "Неверно: по источнику BeanFactory использует ленивую инициализацию и имеет минимум возможностей, а ApplicationContext — eager-инициализацию singleton-бинов, события, i18n, AOP и интеграцию.",
+   "answer": false
+  },
+  {
+   "id": "q33-c15",
+   "type": "cloze",
+   "facts": [
+    "q33-f18",
+    "q33-f19"
+   ],
+   "level": 2,
+   "prompt": "Сравните BeanFactory и ApplicationContext, заполнив пропуски.",
+   "explain": "BeanFactory — ленивая инициализация и минимум возможностей; ApplicationContext — eager-инициализация singleton-бинов, события, i18n, AOP и интеграция. «Прототипная», «частичная» и «ручная» не описывают различие из источника.",
+   "text": "`BeanFactory` — {0} инициализация и минимум возможностей; `ApplicationContext` — {1}-инициализация singleton-бинов, события, i18n, AOP и интеграция.",
+   "blanks": [
+    "ленивая",
+    "eager"
+   ],
+   "bank": [
+    "ленивая",
+    "eager",
+    "прототипная",
+    "частичная",
+    "ручная"
+   ]
+  },
+  {
+   "id": "q33-c16",
+   "type": "choice4",
+   "facts": [
+    "q33-f27"
+   ],
+   "level": 1,
+   "prompt": "Какое имя по умолчанию получит бин класса `UserService`?",
+   "explain": "По источнику имя бина по умолчанию — имя класса с маленькой буквы: `userService`. Варианты с подчёркиванием, перестановкой слов или лишним суффиксом не соответствуют этому правилу.",
+   "options": [
+    "userService",
+    "user_service",
+    "serviceUser",
+    "UserServiceBean"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q33-c17",
+   "type": "cloze",
+   "facts": [
+    "q33-f27",
+    "q33-f28"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о правилах именования бинов по источнику.",
+   "explain": "По умолчанию имя берётся из имени класса с маленькой буквы (`userService`), а явно имя задают через `@Component(\"svc\")`. «Большой», `UserRepository`, `clock` и `@Service` не подходят: `clock` в источнике — пример имени для `@Bean`, а не для `@Component`.",
+   "text": "По умолчанию имя бина — имя класса с {0} буквы (`UserService` → `userService`); в примере источника имя задают явно через `@Component(\"{1}\")`.",
+   "blanks": [
+    "маленькой",
+    "svc"
+   ],
+   "bank": [
+    "маленькой",
+    "svc",
+    "большой",
+    "UserRepository",
+    "clock",
+    "@Service"
+   ]
+  },
+  {
+   "id": "q33-c18",
+   "type": "code_input",
+   "facts": [
+    "q33-f28"
+   ],
+   "level": 2,
+   "prompt": "Напишите аннотацию из примера источника, которая задаёт компоненту имя `svc`.",
+   "explain": "В источнике явное имя компонента задаётся так: `@Component(\"svc\")`. Аннотация `@Bean` используется в `@Configuration`-классе, а не на компоненте.",
+   "language": "java",
+   "accept": [
+    "@Component(\"svc\")",
+    "@Component( \"svc\" )",
+    "@Component (\"svc\")",
+    "@Component(value = \"svc\")",
+    "@Component(value=\"svc\")",
+    "@Component( value = \"svc\" )",
+    "@Component( value=\"svc\" )",
+    "@Component (value = \"svc\")"
+   ]
+  },
+  {
+   "id": "q33-c19",
+   "type": "choice4",
+   "facts": [
+    "q33-f20"
+   ],
+   "level": 1,
+   "prompt": "Что такое Spring Bean по источнику?",
+   "explain": "Spring Bean — объект, который создан, собран и управляется контейнером, а не через `new` в бизнес-коде. Остальные варианты описывают сущность БД, XML-файл и неверное утверждение про синглтон через `new`.",
+   "options": [
+    "объект, созданный, собранный и управляемый контейнером",
+    "класс с аннотацией @Entity для доступа к таблице БД",
+    "XML-файл с описанием свойств подключения к БД",
+    "исключительно синглтон, создаваемый вручную через оператор new"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q33-c20",
+   "type": "input",
+   "facts": [
+    "q33-f20"
+   ],
+   "level": 2,
+   "prompt": "Как называется объект, который создан, собран и управляется Spring-контейнером?",
+   "explain": "По источнику такой объект называется Spring Bean (бин); он управляется контейнером, а не создаётся через `new` в бизнес-коде.",
+   "accept": [
+    "бин",
+    "bean",
+    "Spring Bean"
+   ]
+  },
+  {
+   "id": "q33-c21",
+   "type": "multi",
+   "facts": [
+    "q33-f29"
+   ],
+   "level": 2,
+   "prompt": "Какие способы получения бина перечислены в источнике?",
+   "explain": "В источнике указаны инъекция в конструктор/поле/сеттер, `ApplicationContext.getBean` и `@Qualifier` при неоднозначности. Создание через `new` в бизнес-коде противоречит понятию бина, а MessageSource не является способом получения бина.",
+   "options": [
+    "инъекция в конструктор, поле или сеттер",
+    "вызов ApplicationContext.getBean",
+    "@Qualifier при неоднозначности",
+    "создание через оператор new в бизнес-коде",
+    "чтение значения из MessageSource"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q33-c22",
+   "type": "choice8",
+   "facts": [
+    "q33-f25",
+    "q33-f23"
+   ],
+   "level": 1,
+   "prompt": "Какая аннотация-стереотип Spring помечает класс доступа к данным и обеспечивает трансляцию исключений?",
+   "options": [
+    "`@Component`",
+    "`@Service`",
+    "`@Repository`",
+    "`@Controller`",
+    "`@RestController`",
+    "`@Configuration`",
+    "`@Bean`",
+    "`@Qualifier`"
+   ],
+   "answer": 2,
+   "explain": "`@Repository` — стереотип доступа к данным с трансляцией исключений. `@Service` — бизнес-логика, `@Component` — общий стереотип, `@Controller`/`@RestController` — web, а `@Configuration`/`@Bean`/`@Qualifier` отвечают за конфигурацию и выбор бинов."
+  }
+ ]
+}

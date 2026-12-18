@@ -1,0 +1,257 @@
+{
+  "q": 44,
+  "facts": [
+    {
+      "id": "q44-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Spring Security — фреймворк аутентификации (кто пользователь) и авторизации (что ему можно)."
+    },
+    {
+      "id": "q44-f02",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Security работает как цепочка фильтров вокруг запросов."
+    },
+    {
+      "id": "q44-f03",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Security хранит аутентификацию в `SecurityContext`."
+    },
+    {
+      "id": "q44-f04",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security использует `UserDetailsService`."
+    },
+    {
+      "id": "q44-f05",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security использует `PasswordEncoder`."
+    },
+    {
+      "id": "q44-f06",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security использует роли/полномочия."
+    },
+    {
+      "id": "q44-f07",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает form login."
+    },
+    {
+      "id": "q44-f08",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает HTTP Basic."
+    },
+    {
+      "id": "q44-f09",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает JWT."
+    },
+    {
+      "id": "q44-f10",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает OAuth2."
+    },
+    {
+      "id": "q44-f11",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает method security (`@PreAuthorize`)."
+    },
+    {
+      "id": "q44-f12",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает CSRF/CORS."
+    },
+    {
+      "id": "q44-f13",
+      "type": "list",
+      "key": false,
+      "text": "Spring Security поддерживает сессии."
+    },
+    {
+      "id": "q44-f14",
+      "type": "definition",
+      "key": true,
+      "text": "Authentication — установление личности (логин/пароль, токен, сертификат)."
+    },
+    {
+      "id": "q44-f15",
+      "type": "definition",
+      "key": true,
+      "text": "Authorization — проверка прав на операцию/ресурс."
+    },
+    {
+      "id": "q44-f16",
+      "type": "definition",
+      "key": false,
+      "text": "Principal — текущий пользователь."
+    },
+    {
+      "id": "q44-f17",
+      "type": "definition",
+      "key": false,
+      "text": "GrantedAuthority — право (`ROLE_ADMIN`, `READ_USERS`)."
+    },
+    {
+      "id": "q44-f18",
+      "type": "definition",
+      "key": false,
+      "text": "SecurityContextHolder — хранит `Authentication` для текущего потока."
+    },
+    {
+      "id": "q44-f19",
+      "type": "definition",
+      "key": false,
+      "text": "FilterChain — цепочка security-фильтров до `DispatcherServlet`."
+    },
+    {
+      "id": "q44-f20",
+      "type": "code",
+      "key": false,
+      "text": "Базовая конфигурация Spring Security (Spring Boot 3):\n```java\n@Configuration\n@EnableWebSecurity\n@EnableMethodSecurity\npublic class SecurityConfig {\n\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        http\n            .csrf(csrf -> csrf.disable()) // для stateless API; для форм оставить\n            .authorizeHttpRequests(auth -> auth\n                .requestMatchers(\"/\", \"/login\", \"/css/**\", \"/js/**\").permitAll()\n                .requestMatchers(\"/admin/**\").hasRole(\"ADMIN\")\n                .requestMatchers(HttpMethod.GET, \"/api/users/**\").hasAnyRole(\"USER\", \"ADMIN\")\n                .anyRequest().authenticated()\n            )\n            .formLogin(form -> form.loginPage(\"/login\").permitAll())\n            .logout(logout -> logout.logoutSuccessUrl(\"/\"))\n            .httpBasic(Customizer.withDefaults());\n        return http.build();\n    }\n\n    @Bean\n    public UserDetailsService userDetailsService(PasswordEncoder encoder) {\n        UserDetails user = User.withUsername(\"user\")\n            .password(encoder.encode(\"password\"))\n            .roles(\"USER\")\n            .build();\n        UserDetails admin = User.withUsername(\"admin\")\n            .password(encoder.encode(\"admin\"))\n            .roles(\"ADMIN\")\n            .build();\n        return new InMemoryUserDetailsManager(user, admin);\n    }\n\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n}\n```"
+    },
+    {
+      "id": "q44-f21",
+      "type": "code",
+      "key": false,
+      "text": "Аутентификация из БД через JpaUserDetailsService:\n```java\n@Service\npublic class JpaUserDetailsService implements UserDetailsService {\n    private final UserRepository repository;\n\n    @Override\n    public UserDetails loadUserByUsername(String username) {\n        User user = repository.findByUsername(username)\n            .orElseThrow(() -> new UsernameNotFoundException(username));\n        return org.springframework.security.core.userdetails.User\n            .withUsername(user.getUsername())\n            .password(user.getPasswordHash())\n            .roles(user.getRole())\n            .build();\n    }\n}\n```"
+    },
+    {
+      "id": "q44-f22",
+      "type": "code",
+      "key": false,
+      "text": "Авторизация на методах:\n```java\n@PreAuthorize(\"hasRole('ADMIN')\")\npublic void deleteUser(Long id) { ... }\n\n@PreAuthorize(\"#userId == authentication.principal.id or hasRole('ADMIN')\")\npublic UserDto getProfile(Long userId) { ... }\n\n@PostAuthorize(\"returnObject.owner == authentication.name\")\npublic Document getDocument(Long id) { ... }\n```"
+    },
+    {
+      "id": "q44-f23",
+      "type": "other",
+      "key": false,
+      "text": "`@Secured(\"ROLE_ADMIN\")` — проще."
+    },
+    {
+      "id": "q44-f24",
+      "type": "other",
+      "key": false,
+      "text": "`@RolesAllowed` — JSR-250."
+    },
+    {
+      "id": "q44-f25",
+      "type": "other",
+      "key": false,
+      "text": "`@PreAuthorize`/`@PostAuthorize` — SpEL, гибко."
+    },
+    {
+      "id": "q44-f26",
+      "type": "sequence",
+      "key": false,
+      "text": "Клиент получает токен при логине."
+    },
+    {
+      "id": "q44-f27",
+      "type": "sequence",
+      "key": false,
+      "text": "Каждый запрос содержит `Authorization: Bearer <token>`."
+    },
+    {
+      "id": "q44-f28",
+      "type": "sequence",
+      "key": false,
+      "text": "Фильтр валидирует подпись/срок и устанавливает `Authentication`."
+    },
+    {
+      "id": "q44-f29",
+      "type": "sequence",
+      "key": false,
+      "text": "Сессия не создаётся (`SessionCreationPolicy.STATELESS`)."
+    },
+    {
+      "id": "q44-f30",
+      "type": "list",
+      "key": false,
+      "text": "Для JWT применяют refresh-токены."
+    },
+    {
+      "id": "q44-f31",
+      "type": "list",
+      "key": false,
+      "text": "Для JWT применяют отзыв токенов."
+    },
+    {
+      "id": "q44-f32",
+      "type": "list",
+      "key": false,
+      "text": "Для JWT применяют blacklist."
+    },
+    {
+      "id": "q44-f33",
+      "type": "other",
+      "key": false,
+      "text": "CSRF — для cookie-сессий; для stateless JWT обычно отключают, но нужна правильная политика."
+    },
+    {
+      "id": "q44-f34",
+      "type": "other",
+      "key": false,
+      "text": "CORS — настроить явно."
+    },
+    {
+      "id": "q44-f35",
+      "type": "other",
+      "key": false,
+      "text": "Пароли — BCrypt/Argon2, никогда не хранить открыто."
+    },
+    {
+      "id": "q44-f36",
+      "type": "other",
+      "key": false,
+      "text": "HTTPS, `Secure`/`HttpOnly` cookies."
+    },
+    {
+      "id": "q44-f37",
+      "type": "other",
+      "key": false,
+      "text": "Метод-уровневая защита — не полагаться только на URL."
+    },
+    {
+      "id": "q44-f38",
+      "type": "other",
+      "key": false,
+      "text": "Принцип наименьших привилегий."
+    },
+    {
+      "id": "q44-f39",
+      "type": "other",
+      "key": false,
+      "text": "Аудит."
+    },
+    {
+      "id": "q44-f40",
+      "type": "other",
+      "key": false,
+      "text": "Логирование."
+    },
+    {
+      "id": "q44-f41",
+      "type": "comparison",
+      "key": false,
+      "text": "Роль — групповой префикс `ROLE_`; authority — конкретное право."
+    },
+    {
+      "id": "q44-f42",
+      "type": "comparison",
+      "key": false,
+      "text": "`hasRole(\"ADMIN\")` ожидает `ROLE_ADMIN`; `hasAuthority(\"READ_USERS\")` — точное имя."
+    }
+  ]
+}

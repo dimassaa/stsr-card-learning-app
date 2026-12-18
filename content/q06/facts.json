@@ -1,0 +1,173 @@
+{
+ "q": 6,
+ "facts": [
+  {
+   "id": "q06-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Управление персистентностью обеспечивает согласованное сохранение объектов и их состояние между БД и приложением: идентичность, кэш, ленивую загрузку, каскады, транзакции."
+  },
+  {
+   "id": "q06-f02",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: сохранять состояние объектов между запусками приложения."
+  },
+  {
+   "id": "q06-f03",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: поддерживать идентичность (один объект ↔ одна строка)."
+  },
+  {
+   "id": "q06-f04",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: обеспечивать согласованность при параллельном доступе."
+  },
+  {
+   "id": "q06-f05",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: скрывать детали SQL/БД за API (ORM)."
+  },
+  {
+   "id": "q06-f06",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: управлять жизненным циклом объектов: transient → persistent → detached → removed."
+  },
+  {
+   "id": "q06-f07",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: кэшировать, откладывать запись (dirty checking, flush), лениво загружать связи."
+  },
+  {
+   "id": "q06-f08",
+   "type": "list",
+   "key": false,
+   "text": "Цель управления персистентностью: управлять транзакциями и откатами."
+  },
+  {
+   "id": "q06-f09",
+   "type": "definition",
+   "key": true,
+   "text": "Транзакция — логическая единица работы: либо все операции применяются, либо ни одна."
+  },
+  {
+   "id": "q06-f10",
+   "type": "definition",
+   "key": false,
+   "text": "ACID: Atomicity, Consistency, Isolation, Durability."
+  },
+  {
+   "id": "q06-f11",
+   "type": "other",
+   "key": false,
+   "text": "По умолчанию Connection в JDBC работает в autocommit: каждый SQL фиксируется сразу."
+  },
+  {
+   "id": "q06-f12",
+   "type": "list",
+   "key": true,
+   "text": "Способы управления транзакциями в JDBC: setAutoCommit(false), commit(), rollback(), setSavepoint()."
+  },
+  {
+   "id": "q06-f13",
+   "type": "sequence",
+   "key": false,
+   "text": "Для транзакции отключают autocommit через setAutoCommit(false)."
+  },
+  {
+   "id": "q06-f14",
+   "type": "sequence",
+   "key": false,
+   "text": "commit() фиксирует транзакцию."
+  },
+  {
+   "id": "q06-f15",
+   "type": "sequence",
+   "key": false,
+   "text": "rollback() откатывает транзакцию."
+  },
+  {
+   "id": "q06-f16",
+   "type": "sequence",
+   "key": false,
+   "text": "Точки сохранения задаются методом setSavepoint()."
+  },
+  {
+   "id": "q06-f17",
+   "type": "code",
+   "key": false,
+   "text": "Пример управления транзакцией в JDBC:\n```java\nConnection connection = DriverManager.getConnection(url, user, password);\ntry {\n    connection.setAutoCommit(false);\n\n    try (PreparedStatement ps = connection.prepareStatement(\n            \"UPDATE accounts SET balance = balance - ? WHERE id = ?\")) {\n        ps.setBigDecimal(1, amount);\n        ps.setLong(2, fromId);\n        ps.executeUpdate();\n    }\n\n    try (PreparedStatement ps = connection.prepareStatement(\n            \"UPDATE accounts SET balance = balance + ? WHERE id = ?\")) {\n        ps.setBigDecimal(1, amount);\n        ps.setLong(2, toId);\n        ps.executeUpdate();\n    }\n\n    connection.commit();\n} catch (SQLException e) {\n    connection.rollback();\n    throw e;\n} finally {\n    connection.setAutoCommit(true);\n    connection.close();\n}\n```"
+  },
+  {
+   "id": "q06-f18",
+   "type": "code",
+   "key": false,
+   "text": "Пример использования точки сохранения (savepoint):\n```java\nSavepoint sp = connection.setSavepoint(\"beforeInsert\");\ntry {\n    // несколько операций\n} catch (SQLException e) {\n    connection.rollback(sp); // откат только части транзакции\n}\n```"
+  },
+  {
+   "id": "q06-f19",
+   "type": "list",
+   "key": false,
+   "text": "Уровень изоляции JDBC: READ_UNCOMMITTED."
+  },
+  {
+   "id": "q06-f20",
+   "type": "list",
+   "key": false,
+   "text": "Уровень изоляции JDBC: READ_COMMITTED."
+  },
+  {
+   "id": "q06-f21",
+   "type": "list",
+   "key": false,
+   "text": "Уровень изоляции JDBC: REPEATABLE_READ."
+  },
+  {
+   "id": "q06-f22",
+   "type": "list",
+   "key": false,
+   "text": "Уровень изоляции JDBC: SERIALIZABLE."
+  },
+  {
+   "id": "q06-f23",
+   "type": "other",
+   "key": false,
+   "text": "Уровни изоляции устанавливаются методом setTransactionIsolation()."
+  },
+  {
+   "id": "q06-f24",
+   "type": "other",
+   "key": false,
+   "text": "Более высокий уровень изоляции — меньше аномалий, но больше блокировок."
+  },
+  {
+   "id": "q06-f25",
+   "type": "other",
+   "key": false,
+   "text": "Распределённые транзакции: JTA + XA-ресурсы (в Java EE)."
+  },
+  {
+   "id": "q06-f26",
+   "type": "other",
+   "key": false,
+   "text": "В Spring распределёнными транзакциями управляет JtaTransactionManager."
+  },
+  {
+   "id": "q06-f27",
+   "type": "other",
+   "key": false,
+   "text": "Соединения нужно брать из пула (DataSource), а не открывать на каждый запрос."
+  },
+  {
+   "id": "q06-f28",
+   "type": "other",
+   "key": false,
+   "text": "Транзакция должна быть как можно короче."
+  }
+ ]
+}

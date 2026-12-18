@@ -1,0 +1,408 @@
+{
+  "q": 22,
+  "cards": [
+    {
+      "id": "q22-c01",
+      "type": "choice4",
+      "facts": [
+        "q22-f01"
+      ],
+      "level": 1,
+      "prompt": "Чем является Hibernate по отношению к JPA?",
+      "explain": "Hibernate — самая популярная реализация JPA (ORM для Java). JPA лишь задаёт спецификацию, а не СУБД или язык описания таблиц.",
+      "options": [
+        "Самой популярной реализацией JPA (ORM для Java)",
+        "Спецификацией JPA, задающей только контракт",
+        "Встроенной СУБД для хранения Java-объектов",
+        "Языком описания таблиц предметной области"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q22-c02",
+      "type": "input",
+      "facts": [
+        "q22-f01"
+      ],
+      "level": 2,
+      "prompt": "Какой стандарт (спецификацию) реализует Hibernate как ORM для Java? (аббревиатура)",
+      "explain": "Hibernate — самая популярная реализация JPA; JPA задаёт спецификацию, а Hibernate — реализацию.",
+      "accept": [
+        "JPA"
+      ]
+    },
+    {
+      "id": "q22-c03",
+      "type": "truefalse",
+      "facts": [
+        "q22-f02"
+      ],
+      "level": 1,
+      "prompt": "JPA — это спецификация (что должно быть), а Hibernate — реализация (как это работает).",
+      "explain": "Верно: источник противопоставляет JPA как спецификацию и Hibernate как реализацию с собственными возможностями.",
+      "answer": true
+    },
+    {
+      "id": "q22-c04",
+      "type": "cloze",
+      "facts": [
+        "q22-f02",
+        "q22-f03"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании ролей спецификации и реализации ORM.",
+      "explain": "JPA — спецификация (что должно быть), Hibernate — реализация (как это работает) с собственными возможностями: HQL, Session, Criteria, кэш, @BatchSize, фильтры.",
+      "text": "{0} — спецификация (что должно быть), а {1} — реализация (как это работает) с собственными возможностями: HQL, Session, Criteria, кэш, @BatchSize, фильтры.",
+      "blanks": [
+        "JPA",
+        "Hibernate"
+      ],
+      "bank": [
+        "JPA",
+        "Hibernate",
+        "EntityManager",
+        "SessionFactory",
+        "JDBC",
+        "SQL"
+      ]
+    },
+    {
+      "id": "q22-c05",
+      "type": "cloze",
+      "facts": [
+        "q22-f04"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании режимов работы Hibernate.",
+      "explain": "Hibernate может работать напрямую через native API или как провайдер JPA через EntityManager.",
+      "text": "Hibernate может работать напрямую через {0} API или как провайдер JPA через {1}.",
+      "blanks": [
+        "native",
+        "EntityManager"
+      ],
+      "bank": [
+        "native",
+        "EntityManager",
+        "SessionFactory",
+        "JDBC",
+        "Criteria",
+        "Configuration"
+      ]
+    },
+    {
+      "id": "q22-c06",
+      "type": "match",
+      "facts": [
+        "q22-f05",
+        "q22-f07",
+        "q22-f08",
+        "q22-f09",
+        "q22-f10"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте компоненты Hibernate с их назначением согласно таблице источника.",
+      "explain": "Configuration читает конфигурацию и строит SessionFactory; SessionFactory — тяжёлая потокобезопасная фабрика с кэшем 2-го уровня; Transaction управляет begin/commit/rollback; Query/TypedQuery выполняет HQL/JPQL; Criteria строит запросы программно.",
+      "pairs": [
+        [
+          "Configuration",
+          "читает hibernate.cfg.xml, аннотации, настройки; строит SessionFactory"
+        ],
+        [
+          "SessionFactory",
+          "тяжёлая потокобезопасная фабрика; одна на БД/приложение; кэш 2-го уровня"
+        ],
+        [
+          "Transaction",
+          "управление транзакцией (begin, commit, rollback)"
+        ],
+        [
+          "Query / TypedQuery",
+          "выполнение HQL/JPQL, параметры, пагинация"
+        ],
+        [
+          "Criteria",
+          "программное построение запросов"
+        ]
+      ]
+    },
+    {
+      "id": "q22-c07",
+      "type": "match",
+      "facts": [
+        "q22-f06",
+        "q22-f11",
+        "q22-f12",
+        "q22-f13",
+        "q22-f24"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте оставшиеся компоненты и кэш Hibernate с их назначением.",
+      "explain": "Session — единица работы с CRUD, кэшем 1-го уровня и транзакцией, не потокобезопасна; ConnectionProvider выдаёт JDBC-соединения; TransactionFactory создаёт транзакции JDBC/JTA; Dialect учитывает СУБД; кэш бывает 1-го уровня, 2-го уровня и query cache.",
+      "pairs": [
+        [
+          "Session",
+          "единица работы: CRUD, кэш 1-го уровня, транзакция; не потокобезопасна"
+        ],
+        [
+          "ConnectionProvider",
+          "выдача JDBC-соединений (пул)"
+        ],
+        [
+          "TransactionFactory",
+          "создание транзакций (JDBC/JTA)"
+        ],
+        [
+          "Dialect",
+          "особенности конкретной СУБД"
+        ],
+        [
+          "Кэш",
+          "1-й уровень (Session), 2-й уровень, query cache"
+        ]
+      ]
+    },
+    {
+      "id": "q22-c08",
+      "type": "choice4",
+      "facts": [
+        "q22-f06"
+      ],
+      "level": 1,
+      "prompt": "Что характеризует Session в Hibernate?",
+      "explain": "Session — единица работы: CRUD, кэш 1-го уровня, транзакция; не потокобезопасна. Потокобезопасная фабрика с кэшем 2-го уровня — это SessionFactory.",
+      "options": [
+        "Единица работы: CRUD, кэш 1-го уровня, транзакция",
+        "Потокобезопасная фабрика с кэшем 2-го уровня",
+        "Управление только begin/commit/rollback",
+        "Программное построение запросов"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q22-c09",
+      "type": "choice4",
+      "facts": [
+        "q22-f14"
+      ],
+      "level": 1,
+      "prompt": "Чем оперирует HQL?",
+      "explain": "HQL работает с именами сущностей и полей, а не таблиц/колонок; SQL оперирует таблицами и колонками, а native-запросы идут через createNativeQuery.",
+      "options": [
+        "Именами сущностей и их полей, а не таблиц и колонок",
+        "Именами таблиц и колонок, а не сущностей и полей",
+        "Нативными SQL-запросами через createNativeQuery",
+        "Именами колонок таблиц и внешних ключей"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q22-c10",
+      "type": "input",
+      "facts": [
+        "q22-f14"
+      ],
+      "level": 2,
+      "prompt": "Язык запросов Hibernate, работающий с именами сущностей и полей, называется ... (аббревиатура)",
+      "explain": "Это HQL — расширение Hibernate, работающее с именами сущностей и полей; стандарт JPA — это JPQL.",
+      "accept": [
+        "HQL"
+      ]
+    },
+    {
+      "id": "q22-c11",
+      "type": "cloze",
+      "facts": [
+        "q22-f17",
+        "q22-f18"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании параметров и пагинации в HQL.",
+      "explain": "Именованные параметры :name безопаснее конкатенации, позиционные ?1 тоже поддерживаются, а пагинация выполняется через setFirstResult и setMaxResults.",
+      "text": "В HQL именованные параметры ({0}) безопаснее конкатенации, позиционные ({1}) тоже поддерживаются; для пагинации используются {2} и setMaxResults.",
+      "blanks": [
+        ":name",
+        "?1",
+        "setFirstResult"
+      ],
+      "bank": [
+        ":name",
+        "?1",
+        "setFirstResult",
+        "setParameter",
+        "#name",
+        "createQuery",
+        "executeUpdate"
+      ]
+    },
+    {
+      "id": "q22-c12",
+      "type": "code_build",
+      "facts": [
+        "q22-f16"
+      ],
+      "level": 2,
+      "prompt": "Соберите HQL-запрос с именованным параметром и пагинацией из примера.",
+      "explain": "Сначала формируется строка HQL с :min, затем createQuery, setParameter(\"min\", 2000), setFirstResult(0), setMaxResults(10) и list().",
+      "language": "java",
+      "answer": [
+        "String hql = \"from Developer d where d.salary > :min order by d.name\";\n",
+        "List<Developer> list = session.createQuery(hql, Developer.class)\n",
+        "    .setParameter(\"min\", 2000)\n",
+        "    .setFirstResult(0)\n",
+        "    .setMaxResults(10)\n",
+        "    .list();"
+      ],
+      "extra": [
+        "    .setMaxResults(20)\n",
+        "    .setParameter(\"min\", 1000)\n"
+      ]
+    },
+    {
+      "id": "q22-c13",
+      "type": "code_cloze",
+      "facts": [
+        "q22-f16",
+        "q22-f18"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в примере HQL-запроса из источника: значение именованного параметра и размер страницы.",
+      "explain": "setParameter(\"min\", 2000) задаёт значение параметра :min, а setMaxResults(10) ограничивает выборку десятью строками.",
+      "language": "java",
+      "code": "String hql = \"from Developer d where d.salary > :min order by d.name\";\nList<Developer> list = session.createQuery(hql, Developer.class)\n    .setParameter(\"min\", {0})\n    .setFirstResult(0)\n    .setMaxResults({1})\n    .list();",
+      "blanks": [
+        "2000",
+        "10"
+      ],
+      "bank": [
+        "2000",
+        "10",
+        "0",
+        "100",
+        "\"Java\"",
+        "20"
+      ]
+    },
+    {
+      "id": "q22-c14",
+      "type": "code_build",
+      "facts": [
+        "q22-f19"
+      ],
+      "level": 2,
+      "prompt": "Соберите примеры HQL: проекция, join fetch, агрегат и bulk update.",
+      "explain": "В примере четыре блока: проекция select d.name, d.salary; join fetch для устранения N+1; агрегат count(d); bulk update с setParameter(\"s\", \"Java\") и executeUpdate().",
+      "language": "java",
+      "answer": [
+        "// выборка полей (проекция)\nList<Object[]> rows = session.createQuery(\n    \"select d.name, d.salary from Developer d\", Object.class).list();\n\n",
+        "// join fetch — решает N+1\nList<Author> authors = session.createQuery(\n    \"select distinct a from Author a join fetch a.books\", Author.class).list();\n\n",
+        "// агрегаты\nLong count = session.createQuery(\n    \"select count(d) from Developer d\", Long.class).getSingleResult();\n\n",
+        "// update/delete (bulk)\nint updated = session.createQuery(\n    \"update Developer d set d.salary = d.salary * 1.1 where d.specialty = :s\")\n    .setParameter(\"s\", \"Java\")\n    .executeUpdate();"
+      ],
+      "extra": [
+        "// удаление записей\nint deleted = session.createQuery(\n    \"delete from Developer d where d.id = :id\")\n    .executeUpdate();\n",
+        "// пагинация\nList<Developer> page = session.createQuery(\n    \"from Developer d\", Developer.class)\n    .setMaxResults(10).list();\n"
+      ]
+    },
+    {
+      "id": "q22-c15",
+      "type": "sort",
+      "facts": [
+        "q22-f20",
+        "q22-f21"
+      ],
+      "level": 2,
+      "prompt": "Разложите характеристики языков запросов HQL и SQL по группам согласно источнику.",
+      "explain": "HQL использует имена классов/полей, автоматические join по связям и переносим; SQL — имена таблиц/колонок, полный контроль и native-запросы через createNativeQuery.",
+      "groups": [
+        "HQL",
+        "SQL"
+      ],
+      "items": [
+        [
+          "Имена классов и полей",
+          0
+        ],
+        [
+          "Автоматический join по связям",
+          0
+        ],
+        [
+          "Переносимость между СУБД",
+          0
+        ],
+        [
+          "Имена таблиц и колонок",
+          1
+        ],
+        [
+          "Полный контроль над запросом",
+          1
+        ],
+        [
+          "Native-запросы через createNativeQuery",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q22-c16",
+      "type": "cloze",
+      "facts": [
+        "q22-f22"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в сравнении JPQL и HQL.",
+      "explain": "JPQL — стандарт JPA, а HQL — расширение Hibernate с дополнительными функциями, insert ... select, @BatchSize и т.п.",
+      "text": "JPQL — {0} JPA, а HQL — {1} Hibernate (дополнительные функции, insert ... select, @BatchSize и т.п.).",
+      "blanks": [
+        "стандарт",
+        "расширение"
+      ],
+      "bank": [
+        "стандарт",
+        "расширение",
+        "реализация",
+        "SQL",
+        "HQL",
+        "диалект"
+      ]
+    },
+    {
+      "id": "q22-c17",
+      "type": "input",
+      "facts": [
+        "q22-f23"
+      ],
+      "level": 2,
+      "prompt": "Какой язык запросов предпочитают в JPA-коде? (аббревиатура)",
+      "explain": "В JPA-коде предпочитают JPQL, так как это стандарт JPA, а HQL — расширение Hibernate.",
+      "accept": [
+        "JPQL"
+      ]
+    },
+    {
+      "id": "q22-c18",
+      "type": "multi",
+      "facts": [
+        "q22-f15"
+      ],
+      "level": 2,
+      "prompt": "Что поддерживает HQL согласно источнику?",
+      "explain": "HQL поддерживает параметры, join fetch, агрегаты, update/delete. Прямое управление именами таблиц и колонок и нативные запросы через createNativeQuery — особенности SQL, а не HQL.",
+      "options": [
+        "Параметры",
+        "join fetch",
+        "Агрегаты",
+        "update/delete",
+        "Прямое управление именами таблиц и колонок",
+        "Нативные SQL-запросы через createNativeQuery"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

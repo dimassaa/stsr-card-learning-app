@@ -1,0 +1,153 @@
+{
+ "q": 15,
+ "facts": [
+  {
+   "id": "q15-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Назначение `.gitignore` — не показывать в `git status` и не добавлять в коммиты файлы, которые не должны попадать в репозиторий: артефакты сборки, IDE-файлы, логи, временные файлы, секреты, зависимости."
+  },
+  {
+   "id": "q15-f02",
+   "type": "code",
+   "text": "Пример `.gitignore`:\n```gitignore\n# build\ntarget/\nbuild/\nout/\n*.class\n*.jar\n\n# IDE\n.idea/\n*.iml\n.vscode/\n\n# OS\n.DS_Store\nThumbs.db\n\n# secrets/local\n.env\napplication-local.yml\n\n# logs\n*.log\nlogs/\n\n# negation: не игнорировать важный файл\n!README.md\n```"
+  },
+  {
+   "id": "q15-f03",
+   "type": "definition",
+   "text": "`#` — комментарий."
+  },
+  {
+   "id": "q15-f04",
+   "type": "definition",
+   "text": "`*` — любые символы."
+  },
+  {
+   "id": "q15-f05",
+   "type": "definition",
+   "text": "`**` — любая вложенность."
+  },
+  {
+   "id": "q15-f06",
+   "type": "definition",
+   "text": "`?` — один символ."
+  },
+  {
+   "id": "q15-f07",
+   "type": "definition",
+   "text": "`[abc]` — набор."
+  },
+  {
+   "id": "q15-f08",
+   "type": "definition",
+   "text": "`/` в начале — от корня."
+  },
+  {
+   "id": "q15-f09",
+   "type": "definition",
+   "text": "`/` в конце — только каталог."
+  },
+  {
+   "id": "q15-f10",
+   "type": "definition",
+   "text": "`!` — исключение."
+  },
+  {
+   "id": "q15-f11",
+   "type": "definition",
+   "key": true,
+   "text": "`.gitignore` не действует на уже отслеживаемые файлы — нужно `git rm --cached <file>`."
+  },
+  {
+   "id": "q15-f12",
+   "type": "definition",
+   "text": "Локальные исключения — `.git/info/exclude`; глобальные — `core.excludesFile` (`~/.config/git/ignore`)."
+  },
+  {
+   "id": "q15-f13",
+   "type": "definition",
+   "text": "`.gitignore` — не средство защиты секретов; секреты не должны попадать в историю вообще."
+  },
+  {
+   "id": "q15-f14",
+   "type": "code",
+   "text": "Команды просмотра истории и изменений:\n```bash\ngit log --oneline --graph --decorate --all\ngit log --stat\ngit log -p -- src/App.java\ngit show <commit>\ngit diff                 # рабочая директория vs индекс\ngit diff --staged        # индекс vs HEAD\ngit diff HEAD~1 HEAD     # между коммитами\ngit blame src/App.java   # кто и когда менял строки\ngit reflog               # все перемещения HEAD\n```"
+  },
+  {
+   "id": "q15-f15",
+   "type": "other",
+   "text": "`git diff` — рабочая директория vs индекс."
+  },
+  {
+   "id": "q15-f16",
+   "type": "other",
+   "text": "`git diff --staged` — индекс vs HEAD."
+  },
+  {
+   "id": "q15-f17",
+   "type": "other",
+   "text": "`git diff HEAD~1 HEAD` — между коммитами."
+  },
+  {
+   "id": "q15-f18",
+   "type": "other",
+   "text": "`git blame src/App.java` — кто и когда менял строки."
+  },
+  {
+   "id": "q15-f19",
+   "type": "other",
+   "text": "`git reflog` — все перемещения HEAD."
+  },
+  {
+   "id": "q15-f20",
+   "type": "other",
+   "text": "Отменить правки в файле — `git restore <file>` (или `git checkout -- <file>`); рабочая копия берётся из индекса."
+  },
+  {
+   "id": "q15-f21",
+   "type": "other",
+   "text": "Убрать из индекса — `git restore --staged <file>`; файл остаётся изменённым, но не staged."
+  },
+  {
+   "id": "q15-f22",
+   "type": "other",
+   "text": "Изменить последний коммит — `git commit --amend`; переписывает последний коммит."
+  },
+  {
+   "id": "q15-f23",
+   "type": "other",
+   "text": "Отменить коммит, сохранив изменения — `git reset --soft HEAD~1`; HEAD назад, изменения в индексе."
+  },
+  {
+   "id": "q15-f24",
+   "type": "other",
+   "text": "Отменить коммит, оставив изменения в рабочей копии — `git reset --mixed HEAD~1`; HEAD назад, изменения не staged."
+  },
+  {
+   "id": "q15-f25",
+   "type": "other",
+   "text": "Полностью отменить коммит и изменения — `git reset --hard HEAD~1`; опасно: потеря изменений."
+  },
+  {
+   "id": "q15-f26",
+   "type": "other",
+   "text": "Безопасно отменить опубликованный коммит — `git revert <commit>`; создаёт новый коммит с обратными изменениями."
+  },
+  {
+   "id": "q15-f27",
+   "type": "other",
+   "text": "Удалить untracked-файлы — `git clean -fd`; опасно: удаляет безвозвратно."
+  },
+  {
+   "id": "q15-f28",
+   "type": "other",
+   "text": "Спрятать изменения — `git stash` / `git stash pop`; временное хранилище."
+  },
+  {
+   "id": "q15-f29",
+   "type": "other",
+   "key": true,
+   "text": "Правило: `reset --hard` и `clean -fd` — только когда точно уверен; для общих ветвей — `revert`; потерянные коммиты можно найти через `git reflog`."
+  }
+ ]
+}

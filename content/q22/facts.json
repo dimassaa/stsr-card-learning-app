@@ -1,0 +1,149 @@
+{
+  "q": 22,
+  "facts": [
+    {
+      "id": "q22-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Hibernate — самая популярная реализация JPA (ORM для Java)."
+    },
+    {
+      "id": "q22-f02",
+      "type": "definition",
+      "key": false,
+      "text": "JPA — спецификация (что должно быть), а Hibernate — реализация (как это работает)."
+    },
+    {
+      "id": "q22-f03",
+      "type": "list",
+      "key": false,
+      "text": "Hibernate добавляет собственные возможности: HQL, Session, Criteria, кэш, @BatchSize, фильтры."
+    },
+    {
+      "id": "q22-f04",
+      "type": "other",
+      "key": false,
+      "text": "Hibernate может работать напрямую (native API) или как провайдер JPA (EntityManager)."
+    },
+    {
+      "id": "q22-f05",
+      "type": "other",
+      "key": false,
+      "text": "Configuration читает hibernate.cfg.xml, аннотации, настройки и строит SessionFactory."
+    },
+    {
+      "id": "q22-f06",
+      "type": "definition",
+      "key": true,
+      "text": "Session — единица работы: CRUD, кэш 1-го уровня, транзакция; не потокобезопасна."
+    },
+    {
+      "id": "q22-f07",
+      "type": "other",
+      "key": false,
+      "text": "SessionFactory — тяжёлая потокобезопасная фабрика, одна на БД/приложение; хранит кэш 2-го уровня."
+    },
+    {
+      "id": "q22-f08",
+      "type": "other",
+      "key": false,
+      "text": "Transaction управляет транзакцией: begin, commit, rollback."
+    },
+    {
+      "id": "q22-f09",
+      "type": "other",
+      "key": false,
+      "text": "Query / TypedQuery выполняет HQL/JPQL, поддерживает параметры и пагинацию."
+    },
+    {
+      "id": "q22-f10",
+      "type": "other",
+      "key": false,
+      "text": "Criteria — программное построение запросов."
+    },
+    {
+      "id": "q22-f11",
+      "type": "other",
+      "key": false,
+      "text": "ConnectionProvider выдаёт JDBC-соединения (пул)."
+    },
+    {
+      "id": "q22-f12",
+      "type": "other",
+      "key": false,
+      "text": "TransactionFactory создаёт транзакции (JDBC/JTA)."
+    },
+    {
+      "id": "q22-f13",
+      "type": "other",
+      "key": false,
+      "text": "Dialect учитывает особенности конкретной СУБД."
+    },
+    {
+      "id": "q22-f14",
+      "type": "definition",
+      "key": true,
+      "text": "HQL — объектно-ориентированный язык запросов: работает с именами сущностей и полей, а не таблиц/колонок."
+    },
+    {
+      "id": "q22-f15",
+      "type": "list",
+      "key": false,
+      "text": "HQL поддерживает параметры, join fetch, агрегаты, update/delete."
+    },
+    {
+      "id": "q22-f16",
+      "type": "code",
+      "key": false,
+      "text": "Пример HQL-запроса с параметрами и пагинацией:\n```java\nString hql = \"from Developer d where d.salary > :min order by d.name\";\nList<Developer> list = session.createQuery(hql, Developer.class)\n    .setParameter(\"min\", 2000)\n    .setFirstResult(0)\n    .setMaxResults(10)\n    .list();\n```"
+    },
+    {
+      "id": "q22-f17",
+      "type": "other",
+      "key": false,
+      "text": "Именованные параметры (:name) в HQL безопаснее конкатенации; позиционные (?1) тоже поддерживаются."
+    },
+    {
+      "id": "q22-f18",
+      "type": "other",
+      "key": false,
+      "text": "Для пагинации в HQL используются setFirstResult и setMaxResults."
+    },
+    {
+      "id": "q22-f19",
+      "type": "code",
+      "key": false,
+      "text": "Примеры HQL: проекция, join fetch, агрегаты и bulk update/delete:\n```java\n// выборка полей (проекция)\nList<Object[]> rows = session.createQuery(\n    \"select d.name, d.salary from Developer d\", Object.class).list();\n\n// join fetch — решает N+1\nList<Author> authors = session.createQuery(\n    \"select distinct a from Author a join fetch a.books\", Author.class).list();\n\n// агрегаты\nLong count = session.createQuery(\n    \"select count(d) from Developer d\", Long.class).getSingleResult();\n\n// update/delete (bulk)\nint updated = session.createQuery(\n    \"update Developer d set d.salary = d.salary * 1.1 where d.specialty = :s\")\n    .setParameter(\"s\", \"Java\")\n    .executeUpdate();\n```"
+    },
+    {
+      "id": "q22-f20",
+      "type": "comparison",
+      "key": false,
+      "text": "HQL: имена классов/полей, автоматический join по связям, переносимость между СУБД."
+    },
+    {
+      "id": "q22-f21",
+      "type": "comparison",
+      "key": false,
+      "text": "SQL оперирует именами таблиц/колонок, даёт полный контроль; native-запросы выполняются через createNativeQuery."
+    },
+    {
+      "id": "q22-f22",
+      "type": "comparison",
+      "key": false,
+      "text": "JPQL — стандарт JPA; HQL — расширение Hibernate (дополнительные функции, insert ... select, @BatchSize и т.п.)."
+    },
+    {
+      "id": "q22-f23",
+      "type": "other",
+      "key": false,
+      "text": "В JPA-коде предпочитают JPQL."
+    },
+    {
+      "id": "q22-f24",
+      "type": "other",
+      "key": false,
+      "text": "Кэш Hibernate бывает 1-го уровня (Session), 2-го уровня и query cache."
+    }
+  ]
+}

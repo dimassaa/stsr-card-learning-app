@@ -1,0 +1,143 @@
+{
+  "q": 18,
+  "facts": [
+    {
+      "id": "q18-f01",
+      "type": "classification",
+      "key": false,
+      "text": "Состояние сущности Transient/New: объект создан через `new`, не связан с БД; переход `persist()` → managed."
+    },
+    {
+      "id": "q18-f02",
+      "type": "classification",
+      "key": false,
+      "text": "Состояние сущности Managed/Persistent: находится в persistence context, изменения отслеживаются; `remove()` → removed, `detach()`/`clear()`/закрытие EM → detached."
+    },
+    {
+      "id": "q18-f03",
+      "type": "classification",
+      "key": false,
+      "text": "Состояние сущности Detached: есть ID, но не управляется контекстом; `merge()` → managed."
+    },
+    {
+      "id": "q18-f04",
+      "type": "classification",
+      "key": false,
+      "text": "Состояние сущности Removed: помечен на удаление; `flush()`/commit → удалён из БД."
+    },
+    {
+      "id": "q18-f05",
+      "type": "definition",
+      "key": true,
+      "text": "Dirty checking: Hibernate сравнивает состояние managed-объекта со снимком и при `flush()`/commit генерирует `UPDATE`."
+    },
+    {
+      "id": "q18-f06",
+      "type": "definition",
+      "key": false,
+      "text": "Flush — синхронизация контекста с БД (не commit)."
+    },
+    {
+      "id": "q18-f07",
+      "type": "code",
+      "key": false,
+      "text": "Пример переходов состояний сущности:\n```java\nDeveloper d = new Developer();          // transient\nem.persist(d);                          // managed\nd.setSalary(3000);                      // dirty, UPDATE при flush\nem.detach(d);                           // detached\nDeveloper merged = em.merge(d);         // снова managed\nem.remove(merged);                      // removed\n```"
+    },
+    {
+      "id": "q18-f08",
+      "type": "list",
+      "key": false,
+      "text": "ACID включает Atomicity, Consistency, Isolation, Durability."
+    },
+    {
+      "id": "q18-f09",
+      "type": "code",
+      "key": false,
+      "text": "Пример программного управления транзакцией:\n```java\nEntityTransaction tx = em.getTransaction();\ntry {\n    tx.begin();\n    em.persist(d);\n    tx.commit();\n} catch (RuntimeException e) {\n    if (tx.isActive()) tx.rollback();\n    throw e;\n}\n```"
+    },
+    {
+      "id": "q18-f10",
+      "type": "code",
+      "key": false,
+      "text": "Пример декларативной транзакции Spring:\n```java\n@Service\npublic class DeveloperService {\n    @Transactional\n    public void hire(Developer d) {\n        repository.save(d);\n        // commit при успехе, rollback при RuntimeException\n    }\n}\n```"
+    },
+    {
+      "id": "q18-f11",
+      "type": "other",
+      "key": true,
+      "text": "`@Transactional` работает через прокси: на public-методах; вызов изнутри того же класса не перехватывается."
+    },
+    {
+      "id": "q18-f12",
+      "type": "list",
+      "key": false,
+      "text": "Настройки `@Transactional`: `readOnly`, `propagation`, `isolation`, `rollbackFor`, `timeout`."
+    },
+    {
+      "id": "q18-f13",
+      "type": "other",
+      "key": false,
+      "text": "Оптимистическая блокировка (`@Version`) — проверка версии при обновлении."
+    },
+    {
+      "id": "q18-f14",
+      "type": "other",
+      "key": false,
+      "text": "Пессимистическая блокировка (`LockModeType.PESSIMISTIC_WRITE`) — блокировка строки."
+    },
+    {
+      "id": "q18-f15",
+      "type": "definition",
+      "key": true,
+      "text": "POJO — обычный Java-класс без наследования от фреймворковых классов: приватные поля, геттеры/сеттеры, конструктор по умолчанию, без бизнес-логики."
+    },
+    {
+      "id": "q18-f16",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: аннотация `@Entity`, класс не `final` (проксирование)."
+    },
+    {
+      "id": "q18-f17",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: публичный/защищённый конструктор без аргументов."
+    },
+    {
+      "id": "q18-f18",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: поля приватные, не `final`."
+    },
+    {
+      "id": "q18-f19",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: `@Id` — первичный ключ."
+    },
+    {
+      "id": "q18-f20",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: `@Table`, `@Column` — при необходимости."
+    },
+    {
+      "id": "q18-f21",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: корректные `equals`/`hashCode` (по бизнес-ключу или ID)."
+    },
+    {
+      "id": "q18-f22",
+      "type": "list",
+      "key": false,
+      "text": "Требование к Entity: желательно `implements Serializable` (для detached/передачи)."
+    },
+    {
+      "id": "q18-f23",
+      "type": "code",
+      "key": false,
+      "text": "Пример Entity-класса:\n```java\n@Entity\n@Table(name = \"developers\")\npublic class Developer {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(name = \"first_name\", nullable = false, length = 50)\n    private String firstName;\n\n    private String specialty;\n    private int salary;\n\n    public Developer() {}\n    // геттеры/сеттеры\n}\n```"
+    }
+  ]
+}

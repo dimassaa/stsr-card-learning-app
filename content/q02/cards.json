@@ -1,0 +1,279 @@
+{
+  "q": 2,
+  "cards": [
+    {
+      "id": "q02-c01",
+      "type": "choice4",
+      "facts": ["q02-f01"],
+      "level": 1,
+      "prompt": "Что представляет собой `pom.xml` в проекте Maven?",
+      "options": [
+        "корневой манифест проекта: координаты, зависимости, плагины, свойства, профили",
+        "скрипт сборки с императивной последовательностью команд и списком целей",
+        "шаблон структуры нового проекта с каталогами и базовыми файлами",
+        "локальный репозиторий артефактов в каталоге `~/.m2/repository` для сборки"
+      ],
+      "answer": 0,
+      "explain": "`pom.xml` — корневой манифест проекта: координаты, зависимости, плагины, свойства, профили. Ближайший неверный вариант про шаблон структуры описывает архетип, а не POM."
+    },
+    {
+      "id": "q02-c02",
+      "type": "input",
+      "facts": ["q02-f01"],
+      "level": 2,
+      "prompt": "Как называется корневой XML-манифест проекта Maven, содержащий координаты, зависимости и плагины?",
+      "accept": ["pom.xml", "pom"],
+      "explain": "Корневой манифест проекта Maven — `pom.xml`; в нём задаются координаты, зависимости, плагины, свойства и профили."
+    },
+    {
+      "id": "q02-c03",
+      "type": "truefalse",
+      "facts": ["q02-f03", "q02-f36"],
+      "level": 1,
+      "prompt": "Архетип Maven — это готовый плагин, который выполняет компиляцию и упаковку проекта.",
+      "answer": false,
+      "explain": "Архетип — стандартный шаблон структуры проекта (web, Swing, multi-module, Spring Boot): Maven создаёт каталоги и базовые файлы. Компиляцию и упаковку выполняют плагины."
+    },
+    {
+      "id": "q02-c04",
+      "type": "code_build",
+      "facts": ["q02-f04"],
+      "level": 2,
+      "prompt": "Соберите учебный пример `pom.xml` из фрагментов в правильном порядке.",
+      "language": "xml",
+      "answer": [
+        "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n  <modelVersion>4.0.0</modelVersion>\n\n",
+        "  <groupId>by.bsuir</groupId>\n  <artifactId>demo-app</artifactId>\n  <version>1.0.0-SNAPSHOT</version>\n  <packaging>jar</packaging> <!-- jar, war, ear, pom -->\n\n",
+        "  <properties>\n    <java.version>17</java.version>\n    <maven.compiler.source>${java.version}</maven.compiler.source>\n    <maven.compiler.target>${java.version}</maven.compiler.target>\n  </properties>\n\n",
+        "  <dependencies>\n    <dependency>\n      <groupId>org.hibernate.orm</groupId>\n      <artifactId>hibernate-core</artifactId>\n      <version>6.5.2.Final</version>\n      <scope>compile</scope>\n    </dependency>\n  </dependencies>\n\n",
+        "  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <version>3.13.0</version>\n      </plugin>\n    </plugins>\n  </build>\n",
+        "</project>"
+      ],
+      "extra": [
+        "<plugin>\n  <groupId>org.apache.maven.plugins</groupId>\n  <artifactId>maven-surefire-plugin</artifactId>\n  <version>3.2.5</version>\n  <executions>\n    <execution>\n      <phase>test</phase>\n      <goals><goal>test</goal></goals>\n    </execution>\n  </executions>\n</plugin>",
+        "  <dependencies>\n    <dependency>\n      <groupId>org.hibernate.orm</groupId>\n      <artifactId>hibernate-core</artifactId>\n      <version>6.5.2.Final</version>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>"
+      ],
+      "explain": "Порядок фрагментов соответствует примеру из источника: корневой тег с `modelVersion`, затем координаты проекта, `properties`, `dependencies`, `build` с плагином и закрывающий `</project>`. Лишние фрагменты — привязка surefire к фазе `test` и блок `dependencies` со scope `test` — в этот пример не входят."
+    },
+    {
+      "id": "q02-c05",
+      "type": "code_cloze",
+      "facts": ["q02-f04"],
+      "level": 2,
+      "prompt": "Восстановите значения из учебного примера `pom.xml` по банку.",
+      "language": "xml",
+      "code": "  <groupId>{0}</groupId>\n  <artifactId>{1}</artifactId>\n  <version>{2}</version>\n  <packaging>{3}</packaging> <!-- jar, war, ear, pom -->\n\n  <properties>\n    <java.version>17</java.version>\n    <maven.compiler.source>${java.version}</maven.compiler.source>\n    <maven.compiler.target>${java.version}</maven.compiler.target>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>org.hibernate.orm</groupId>\n      <artifactId>hibernate-core</artifactId>\n      <version>6.5.2.Final</version>\n      <scope>{4}</scope>\n    </dependency>\n  </dependencies>",
+      "blanks": ["by.bsuir", "demo-app", "1.0.0-SNAPSHOT", "jar", "compile"],
+      "bank": ["by.bsuir", "demo-app", "1.0.0-SNAPSHOT", "jar", "compile", "demo", "1.0.0", "war", "test", "runtime"],
+      "explain": "В примере pom.xml: groupId `by.bsuir`, artifactId `demo-app`, версия `1.0.0-SNAPSHOT`, упаковка `jar` и scope `compile` у hibernate-core. Значения `demo` (из команды архетипа), `1.0.0`, `war`, `test` и `runtime` в этом примере не используются."
+    },
+    {
+      "id": "q02-c06",
+      "type": "match",
+      "facts": ["q02-f05", "q02-f06", "q02-f07"],
+      "level": 2,
+      "prompt": "Сопоставьте ключевые элементы `pom.xml` с их назначением.",
+      "pairs": [
+        ["`parent`", "наследование настроек"],
+        ["`dependencyManagement`", "версии зависимостей без подключения"],
+        ["`modules`", "multi-module (несколько модулей)"]
+      ],
+      "explain": "`parent` задаёт наследование настроек, `dependencyManagement` управляет версиями без подключения зависимости, `modules` описывает multi-module проект."
+    },
+    {
+      "id": "q02-c07",
+      "type": "sort",
+      "facts": ["q02-f08", "q02-f09", "q02-f10", "q02-f11", "q02-f12", "q02-f13", "q02-f14", "q02-f15"],
+      "level": 2,
+      "prompt": "Разложите элементы по группам: ключевые элементы `pom.xml` или значения scope зависимости.",
+      "groups": ["Ключевые элементы pom.xml", "Scope зависимости"],
+      "items": [
+        ["`repositories`", 0],
+        ["`profiles`", 0],
+        ["`distributionManagement`", 0],
+        ["`compile`", 1],
+        ["`provided`", 1],
+        ["`runtime`", 1],
+        ["`test`", 1],
+        ["`system`", 1]
+      ],
+      "explain": "К ключевым элементам pom.xml источник относит `repositories`, `profiles`, `distributionManagement` (а также `parent`, `dependencyManagement`, `modules`). Значения scope зависимости: `compile`, `provided`, `runtime`, `test`, `system`."
+    },
+    {
+      "id": "q02-c08",
+      "type": "match",
+      "facts": ["q02-f11", "q02-f12", "q02-f13", "q02-f14", "q02-f15"],
+      "level": 2,
+      "prompt": "Сопоставьте scope зависимости Maven с его описанием.",
+      "pairs": [
+        ["`compile`", "по умолчанию"],
+        ["`provided`", "есть у контейнера"],
+        ["`runtime`", "нужна при запуске"],
+        ["`test`", "для тестов"],
+        ["`system`", "устаревший, избегать"]
+      ],
+      "explain": "`compile` — scope по умолчанию; `provided` есть у контейнера; `runtime` нужна при запуске; `test` — для тестов; `system` устарел и его следует избегать."
+    },
+    {
+      "id": "q02-c09",
+      "type": "cloze",
+      "facts": ["q02-f29"],
+      "level": 2,
+      "prompt": "Восстановите последовательность фаз из лекции по пропускам.",
+      "text": "В лекции перечисляют 9 фаз: `clean → {0} → compile → test → {1} → verify → install → {2} → deploy`.",
+      "blanks": ["validate", "package", "site"],
+      "bank": ["validate", "package", "site", "initialize", "pre-clean", "process-classes"],
+      "explain": "Лекционная последовательность из 9 фаз: clean → validate → compile → test → package → verify → install → site → deploy. `initialize`, `pre-clean` и `process-classes` — фазы из спецификации, но не из этого списка."
+    },
+    {
+      "id": "q02-c10",
+      "type": "match",
+      "facts": ["q02-f30", "q02-f31", "q02-f32", "q02-f33"],
+      "level": 2,
+      "prompt": "Сопоставьте три независимых жизненных цикла Maven по спецификации с их фазами.",
+      "pairs": [
+        ["clean", "`pre-clean`, `clean`, `post-clean`"],
+        ["default", "`validate`, `initialize`, `generate-sources`, `process-sources`, `generate-resources`, `process-resources`, `compile`, `process-classes`, `generate-test-sources`, `process-test-sources`, `generate-test-resources`, `process-test-resources`, `test-compile`, `process-test-classes`, `test`, `prepare-package`, `package`, `pre-integration-test`, `integration-test`, `post-integration-test`, `verify`, `install`, `deploy`"],
+        ["site", "`pre-site`, `site`, `post-site`, `site-deploy`"]
+      ],
+      "extra": ["`clean → validate → compile → test → package → verify → install → site → deploy`"],
+      "explain": "По спецификации три цикла независимы: clean (`pre-clean`, `clean`, `post-clean`), default (23 фазы от `validate` до `deploy`) и site (`pre-site`, `site`, `post-site`, `site-deploy`). Лишняя цепочка — это 9 фаз из лекции, а не отдельный цикл."
+    },
+    {
+      "id": "q02-c11",
+      "type": "multi",
+      "facts": ["q02-f34", "q02-f35"],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о фазах и целях (goals) Maven.",
+      "options": [
+        "Запуск `mvn package` автоматически выполняет предыдущие фазы, включая `validate`, `compile` и `test`.",
+        "У фазы есть цели (goals): стандартные и добавляемые плагинами.",
+        "Запуск `mvn package` выполняет только одноимённую фазу, а остальные нужно вызывать отдельными командами.",
+        "Плагины не добавляют к фазам собственные цели: у фазы есть только стандартные цели.",
+        "Фазы жизненного цикла выполняются параллельно и независимо друг от друга."
+      ],
+      "answer": [0, 1],
+      "explain": "Фазы выполняются последовательно, поэтому `mvn package` автоматически проходит `validate`, `compile`, `test` и другие предыдущие фазы; у фазы есть стандартные цели и цели, добавляемые плагинами. Утверждения про выполнение только `package` и про параллельные фазы противоречат последовательному выполнению, а тезис о только стандартных целях — возможности плагинов добавлять цели."
+    },
+    {
+      "id": "q02-c12",
+      "type": "input",
+      "facts": ["q02-f03", "q02-f36"],
+      "level": 2,
+      "prompt": "Как в Maven называется стандартный шаблон структуры проекта (web, Swing, multi-module, Spring Boot)?",
+      "accept": ["архетип", "archetype"],
+      "explain": "Архетип — стандартный шаблон структуры проекта; Maven создаёт по нему каталоги и базовые файлы. Это не плагин: плагин — единица функциональности с mojo (goal)."
+    },
+    {
+      "id": "q02-c13",
+      "type": "code_cloze",
+      "facts": ["q02-f37"],
+      "level": 2,
+      "prompt": "Восстановите пропуски в примере команды создания проекта из архетипа.",
+      "language": "bash",
+      "code": "mvn archetype:generate -DgroupId={0} -DartifactId={1} \\\n  -DarchetypeArtifactId={2} -DinteractiveMode=false",
+      "blanks": ["by.bsuir", "demo", "maven-archetype-quickstart"],
+      "bank": ["by.bsuir", "demo", "maven-archetype-quickstart", "demo-app", "app", "true"],
+      "explain": "В команде из источника: `-DgroupId=by.bsuir`, `-DartifactId=demo`, `-DarchetypeArtifactId=maven-archetype-quickstart`; режим `-DinteractiveMode=false` отключает интерактивность."
+    },
+    {
+      "id": "q02-c14",
+      "type": "code_cloze",
+      "facts": ["q02-f39"],
+      "level": 2,
+      "prompt": "Заполните пропуски в примере привязки плагина Maven к фазе.",
+      "language": "xml",
+      "code": "<plugin>\n  <groupId>{0}</groupId>\n  <artifactId>{1}</artifactId>\n  <version>{2}</version>\n  <executions>\n    <execution>\n      <phase>test</phase>\n      <goals><goal>test</goal></goals>\n    </execution>\n  </executions>\n</plugin>",
+      "blanks": ["org.apache.maven.plugins", "maven-surefire-plugin", "3.2.5"],
+      "bank": ["org.apache.maven.plugins", "maven-surefire-plugin", "3.2.5", "org.hibernate.orm", "maven-compiler-plugin", "3.13.0"],
+      "explain": "Плагин `maven-surefire-plugin` из группы `org.apache.maven.plugins` версии `3.2.5` привязывается к фазе `test` с целью `test`. `org.hibernate.orm`, `maven-compiler-plugin` и `3.13.0` — координаты других элементов примера `pom.xml`, а не этого плагина."
+    },
+    {
+      "id": "q02-c15",
+      "type": "multi",
+      "facts": ["q02-f38", "q02-f41"],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о плагинах Maven.",
+      "options": [
+        "Плагин — единица функциональности Maven, содержит mojo (goal) и привязывается к фазе.",
+        "Плагины превращают абстрактные фазы в реальные действия.",
+        "«Жизненный цикл» Maven — это фазы + привязанные к ним цели.",
+        "Плагин содержит фазы жизненного цикла и привязывается к цели.",
+        "mojo — один из независимых жизненных циклов Maven."
+      ],
+      "answer": [0, 1, 2],
+      "explain": "Плагин — единица функциональности Maven: он содержит mojo (goal) и привязывается к фазе; плагины превращают абстрактные фазы в реальные действия, поэтому жизненный цикл — это фазы плюс привязанные цели. Вариант с обратной привязкой неверен: не плагин привязывается к цели, а цель плагина — к фазе; mojo — это goal, а не жизненный цикл."
+    },
+    {
+      "id": "q02-c16",
+      "type": "multi",
+      "facts": ["q02-f40"],
+      "level": 2,
+      "prompt": "Выберите все типовые плагины Maven.",
+      "options": ["compiler", "surefire", "checkstyle", "jacoco", "hibernate-core", "dependencyManagement", "profiles"],
+      "answer": [0, 1, 2, 3],
+      "explain": "В списке типовых плагинов источника есть `compiler`, `surefire`, `jar`/`war`, `install`, `deploy`, `resources`, `shade`/`assembly`, `checkstyle`, `jacoco`. `hibernate-core` — зависимость из примера `pom.xml`, а `dependencyManagement` и `profiles` — элементы `pom.xml`, а не плагины из этого списка."
+    },
+    {
+      "id": "q02-c17",
+      "type": "truefalse",
+      "facts": ["q02-f02"],
+      "level": 1,
+      "prompt": "Плагины Maven привязывают к фазам жизненного цикла конкретные цели (`compile`, `test`, `jar`, `deploy`).",
+      "answer": true,
+      "explain": "Maven выполняет фазы жизненного цикла, а плагины привязывают к фазам конкретные цели. Цели бывают стандартными и добавляемыми плагинами."
+    },
+    {
+      "id": "q02-c18",
+      "type": "input",
+      "facts": ["q02-f02"],
+      "level": 2,
+      "prompt": "Как называются конкретные действия (`compile`, `test`, `jar`, `deploy`), которые плагины Maven привязывают к фазам жизненного цикла?",
+      "accept": ["цели", "цель", "goals", "goal", "цели (goals)", "цели плагинов"],
+      "explain": "В Maven это цели (goals): у фазы есть стандартные цели и цели, добавляемые плагинами. В примере с surefire плагин привязывает к фазе `test` цель `test`."
+    },
+    {
+      "id": "q02-c19",
+      "type": "match",
+      "facts": ["q02-f16", "q02-f17", "q02-f18", "q02-f19", "q02-f20"],
+      "level": 2,
+      "prompt": "Сопоставьте команды Maven с их действием.",
+      "pairs": [
+        ["`mvn clean`", "удаляет `target/`"],
+        ["`mvn validate`", "проверяет корректность проекта"],
+        ["`mvn compile`", "компилирует `src/main/java`"],
+        ["`mvn test`", "запускает тесты"],
+        ["`mvn package`", "собирает jar/war в `target/`"]
+      ],
+      "explain": "`clean` удаляет `target/`, `validate` проверяет корректность проекта, `compile` компилирует `src/main/java`, `test` запускает тесты, `package` собирает jar/war в `target/`."
+    },
+    {
+      "id": "q02-c20",
+      "type": "match",
+      "facts": ["q02-f21", "q02-f22", "q02-f23", "q02-f24", "q02-f25"],
+      "level": 2,
+      "prompt": "Сопоставьте команды Maven с их действием.",
+      "pairs": [
+        ["`mvn verify`", "выполняет проверки после упаковки"],
+        ["`mvn install`", "кладёт артефакт в локальный репозиторий"],
+        ["`mvn deploy`", "публикует в удалённый репозиторий"],
+        ["`mvn site`", "генерирует документацию"],
+        ["`mvn dependency:tree`", "дерево зависимостей"]
+      ],
+      "explain": "`verify` выполняет проверки после упаковки, `install` кладёт артефакт в локальный репозиторий, `deploy` публикует в удалённый, `site` генерирует документацию, `dependency:tree` показывает дерево зависимостей."
+    },
+    {
+      "id": "q02-c21",
+      "type": "match",
+      "facts": ["q02-f26", "q02-f27", "q02-f28"],
+      "level": 2,
+      "prompt": "Сопоставьте команды Maven с их действием.",
+      "pairs": [
+        ["`mvn archetype:generate`", "создаёт проект из архетипа"],
+        ["`mvn help:effective-pom`", "итоговый POM с учётом наследования"],
+        ["`mvn -DskipTests package`", "собрать без тестов"]
+      ],
+      "explain": "`archetype:generate` создаёт проект из архетипа, `help:effective-pom` выводит итоговый POM с учётом наследования, `-DskipTests package` собирает проект без тестов."
+    }
+  ]
+}

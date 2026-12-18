@@ -1,0 +1,193 @@
+{
+  "q": 27,
+  "facts": [
+    {
+      "id": "q27-f01",
+      "type": "definition",
+      "text": "`WEB-INF/web.xml` — XML-конфигурация web-приложения (Servlet spec); дескриптор развёртывания описывает сервлеты, фильтры, слушатели, параметры контекста, сессии, welcome-файлы, ошибки, безопасность.",
+      "key": true
+    },
+    {
+      "id": "q27-f02",
+      "type": "other",
+      "text": "`web.xml` может дополняться/заменяться аннотациями (`@WebServlet`, `@WebFilter`, `@WebListener`)."
+    },
+    {
+      "id": "q27-f03",
+      "type": "code",
+      "text": "Пример `web.xml`:\n```xml\n<web-app xmlns=\"https://jakarta.ee/xml/ns/jakartaee\" version=\"6.0\">\n  <display-name>Demo</display-name>\n\n  <context-param>\n    <param-name>appName</param-name>\n    <param-value>DemoApp</param-value>\n  </context-param>\n\n  <servlet>\n    <servlet-name>hello</servlet-name>\n    <servlet-class>by.bsuir.HelloServlet</servlet-class>\n    <init-param>\n      <param-name>greeting</param-name>\n      <param-value>Hello</param-value>\n    </init-param>\n  </servlet>\n\n  <servlet-mapping>\n    <servlet-name>hello</servlet-name>\n    <url-pattern>/hello</url-pattern>\n  </servlet-mapping>\n\n  <filter>\n    <filter-name>auth</filter-name>\n    <filter-class>by.bsuir.AuthFilter</filter-class>\n  </filter>\n  <filter-mapping>\n    <filter-name>auth</filter-name>\n    <url-pattern>/*</url-pattern>\n  </filter-mapping>\n\n  <listener>\n    <listener-class>by.bsuir.AppContextListener</listener-class>\n  </listener>\n\n  <session-config>\n    <session-timeout>30</session-timeout>\n    <cookie-config>\n      <http-only>true</http-only>\n      <secure>true</secure>\n    </cookie-config>\n  </session-config>\n\n  <welcome-file-list>\n    <welcome-file>index.html</welcome-file>\n  </welcome-file-list>\n\n  <error-page>\n    <error-code>404</error-code>\n    <location>/404.html</location>\n  </error-page>\n</web-app>\n```"
+    },
+    {
+      "id": "q27-f04",
+      "type": "other",
+      "text": "В примере `web.xml` элемент `<context-param>` задаёт `appName` = `DemoApp`."
+    },
+    {
+      "id": "q27-f05",
+      "type": "other",
+      "text": "В примере `web.xml` сервлет `hello` класса `by.bsuir.HelloServlet` содержит `<init-param>` `greeting` = `Hello`."
+    },
+    {
+      "id": "q27-f06",
+      "type": "other",
+      "text": "В примере `web.xml` `<servlet-mapping>` сопоставляет сервлет `hello` с `/hello`."
+    },
+    {
+      "id": "q27-f07",
+      "type": "other",
+      "text": "В примере `web.xml` фильтр `auth` класса `by.bsuir.AuthFilter` отображается на `/*`."
+    },
+    {
+      "id": "q27-f08",
+      "type": "other",
+      "text": "В примере `web.xml` `<listener>` регистрирует `by.bsuir.AppContextListener`."
+    },
+    {
+      "id": "q27-f09",
+      "type": "other",
+      "text": "В примере `web.xml` `<session-config>` задаёт `session-timeout` 30 и `cookie-config` с `http-only` true и `secure` true."
+    },
+    {
+      "id": "q27-f10",
+      "type": "other",
+      "text": "В примере `web.xml` `<welcome-file-list>` содержит `index.html`, а `<error-page>` для кода 404 указывает `/404.html`."
+    },
+    {
+      "id": "q27-f11",
+      "type": "other",
+      "text": "Точный маппинг URL: `/hello`."
+    },
+    {
+      "id": "q27-f12",
+      "type": "other",
+      "text": "Path-маппинг URL: `/api/*`."
+    },
+    {
+      "id": "q27-f13",
+      "type": "other",
+      "text": "Маппинг по расширению: `*.jsp`."
+    },
+    {
+      "id": "q27-f14",
+      "type": "other",
+      "text": "Default-маппинг: `/` (обрабатывает всё, что не совпало)."
+    },
+    {
+      "id": "q27-f15",
+      "type": "sequence",
+      "text": "Порядок маппинга URL: точное совпадение → самый длинный path → расширение → default."
+    },
+    {
+      "id": "q27-f16",
+      "type": "definition",
+      "text": "Cookie — небольшой фрагмент данных, который сервер отправляет клиенту, а браузер хранит и возвращает в заголовке `Cookie`.",
+      "key": true
+    },
+    {
+      "id": "q27-f17",
+      "type": "other",
+      "text": "Атрибут cookie `name=value`."
+    },
+    {
+      "id": "q27-f18",
+      "type": "other",
+      "text": "Атрибуты cookie `Domain`, `Path` задают область действия."
+    },
+    {
+      "id": "q27-f19",
+      "type": "other",
+      "text": "Атрибуты cookie `Max-Age`/`Expires` задают срок жизни (сессионная без срока)."
+    },
+    {
+      "id": "q27-f20",
+      "type": "other",
+      "text": "Атрибут cookie `Secure` — только HTTPS."
+    },
+    {
+      "id": "q27-f21",
+      "type": "other",
+      "text": "Атрибут cookie `HttpOnly` — недоступна из JavaScript (защита от XSS)."
+    },
+    {
+      "id": "q27-f22",
+      "type": "other",
+      "text": "Атрибут cookie `SameSite=Strict/Lax/None` — защита от CSRF."
+    },
+    {
+      "id": "q27-f23",
+      "type": "list",
+      "text": "Применение cookie: идентификатор сессии (`JSESSIONID`), аутентификация (remember-me), предпочтения, аналитика."
+    },
+    {
+      "id": "q27-f24",
+      "type": "number",
+      "text": "Ограничение cookie: размер ~4 КБ."
+    },
+    {
+      "id": "q27-f25",
+      "type": "other",
+      "text": "Ограничение cookie: количество на домен."
+    },
+    {
+      "id": "q27-f26",
+      "type": "other",
+      "text": "Cookie передаются с каждым запросом."
+    },
+    {
+      "id": "q27-f27",
+      "type": "other",
+      "text": "Пользователь может удалить или подменить cookie."
+    },
+    {
+      "id": "q27-f28",
+      "type": "other",
+      "text": "Не хранить секреты в cookie в открытом виде."
+    },
+    {
+      "id": "q27-f29",
+      "type": "code",
+      "text": "Пример создания cookie:\n```java\nCookie cookie = new Cookie(\"theme\", \"dark\");\ncookie.setMaxAge(7 * 24 * 3600);\ncookie.setHttpOnly(true);\ncookie.setSecure(true);\nresponse.addCookie(cookie);\n```"
+    },
+    {
+      "id": "q27-f30",
+      "type": "definition",
+      "text": "Кэш — временное хранилище данных/ответов для ускорения и снижения нагрузки.",
+      "key": true
+    },
+    {
+      "id": "q27-f31",
+      "type": "list",
+      "text": "Браузерный кэш использует `Cache-Control`, `Expires`, `ETag`, `Last-Modified` и код 304 Not Modified."
+    },
+    {
+      "id": "q27-f32",
+      "type": "other",
+      "text": "Прокси/CDN: кэширование ответов на границе."
+    },
+    {
+      "id": "q27-f33",
+      "type": "other",
+      "text": "Серверный кэш данных: Hibernate 1-й/2-й уровень, Redis, Caffeine."
+    },
+    {
+      "id": "q27-f34",
+      "type": "other",
+      "text": "Кэш вывода: сохранение готового HTML/Response."
+    },
+    {
+      "id": "q27-f35",
+      "type": "code",
+      "text": "Пример заголовков кэширования:\n```http\nCache-Control: public, max-age=3600\nETag: \"abc123\"\nLast-Modified: Wed, 21 Oct 2026 07:28:00 GMT\n```"
+    },
+    {
+      "id": "q27-f36",
+      "type": "list",
+      "text": "Риски кэширования: устаревшие данные, инвалидация, утечка приватных данных через общий кэш."
+    },
+    {
+      "id": "q27-f37",
+      "type": "other",
+      "text": "Для приватных ответов используется `Cache-Control: no-store`."
+    }
+  ]
+}

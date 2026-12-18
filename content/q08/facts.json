@@ -1,0 +1,245 @@
+{
+ "q": 8,
+ "facts": [
+  {
+   "id": "q08-f01",
+   "type": "definition",
+   "key": true,
+   "text": "JSON — текстовый формат обмена данными на основе JavaScript-объектов: объекты, массивы, строки, числа, boolean, null."
+  },
+  {
+   "id": "q08-f02",
+   "type": "code",
+   "key": false,
+   "text": "Пример JSON-документа:\n```json\n{\n  \"id\": 1,\n  \"name\": \"Ivan\",\n  \"active\": true,\n  \"salary\": 2500.50,\n  \"skills\": [\"Java\", \"SQL\"],\n  \"address\": { \"city\": \"Minsk\", \"zip\": \"220000\" },\n  \"middleName\": null\n}\n```"
+  },
+  {
+   "id": "q08-f03",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON object обозначается `{}`."
+  },
+  {
+   "id": "q08-f04",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON array обозначается `[]`."
+  },
+  {
+   "id": "q08-f05",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON string обозначается `\"\"`."
+  },
+  {
+   "id": "q08-f06",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON number."
+  },
+  {
+   "id": "q08-f07",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON boolean."
+  },
+  {
+   "id": "q08-f08",
+   "type": "list",
+   "key": false,
+   "text": "Тип JSON null."
+  },
+  {
+   "id": "q08-f09",
+   "type": "list",
+   "key": false,
+   "text": "Правило JSON: ключи — строки в двойных кавычках."
+  },
+  {
+   "id": "q08-f10",
+   "type": "list",
+   "key": false,
+   "text": "Правило JSON: комментариев нет."
+  },
+  {
+   "id": "q08-f11",
+   "type": "list",
+   "key": false,
+   "text": "Правило JSON: запятая после последнего элемента запрещена."
+  },
+  {
+   "id": "q08-f12",
+   "type": "list",
+   "key": false,
+   "text": "Правило JSON: кодировка обычно UTF-8."
+  },
+  {
+   "id": "q08-f13",
+   "type": "list",
+   "key": false,
+   "text": "MIME-тип JSON — `application/json`."
+  },
+  {
+   "id": "q08-f14",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: REST-API."
+  },
+  {
+   "id": "q08-f15",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: AJAX."
+  },
+  {
+   "id": "q08-f16",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: конфигурации."
+  },
+  {
+   "id": "q08-f17",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: обмен между сервисами."
+  },
+  {
+   "id": "q08-f18",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: хранение документов в NoSQL."
+  },
+  {
+   "id": "q08-f19",
+   "type": "list",
+   "key": false,
+   "text": "Применение JSON: логи."
+  },
+  {
+   "id": "q08-f20",
+   "type": "list",
+   "key": false,
+   "text": "Сильная сторона JSON: компактность."
+  },
+  {
+   "id": "q08-f21",
+   "type": "list",
+   "key": false,
+   "text": "Сильная сторона JSON: читаемость."
+  },
+  {
+   "id": "q08-f22",
+   "type": "list",
+   "key": false,
+   "text": "Сильная сторона JSON: нативность для JS."
+  },
+  {
+   "id": "q08-f23",
+   "type": "list",
+   "key": false,
+   "text": "Сильная сторона JSON: широкая поддержка."
+  },
+  {
+   "id": "q08-f24",
+   "type": "list",
+   "key": false,
+   "text": "Слабая сторона JSON: нет встроенной схемы/типов."
+  },
+  {
+   "id": "q08-f25",
+   "type": "list",
+   "key": false,
+   "text": "Слабая сторона JSON: нет комментариев."
+  },
+  {
+   "id": "q08-f26",
+   "type": "list",
+   "key": false,
+   "text": "Слабая сторона JSON: числа с плавающей точкой и большие integer требуют осторожности."
+  },
+  {
+   "id": "q08-f27",
+   "type": "definition",
+   "key": true,
+   "text": "Gson (Google) сериализует/десериализует Java-объекты через reflection: `toJson()` и `fromJson()`, настройка через `GsonBuilder`."
+  },
+  {
+   "id": "q08-f28",
+   "type": "code",
+   "key": false,
+   "text": "Maven-зависимость Gson:\n```xml\n<dependency>\n  <groupId>com.google.code.gson</groupId>\n  <artifactId>gson</artifactId>\n  <version>2.11.0</version>\n</dependency>\n```"
+  },
+  {
+   "id": "q08-f29",
+   "type": "code",
+   "key": true,
+   "text": "Сериализация через Gson:\n```java\nGson gson = new Gson();\nUser user = new User(\"Peter\", \"Flemming\");\nString json = gson.toJson(user);\n```"
+  },
+  {
+   "id": "q08-f30",
+   "type": "code",
+   "key": false,
+   "text": "Десериализация через Gson:\n```java\nString json = \"{\\\"firstName\\\":\\\"Tom\\\",\\\"lastName\\\":\\\"Broody\\\"}\";\nUser user = gson.fromJson(json, User.class);\n```"
+  },
+  {
+   "id": "q08-f31",
+   "type": "code",
+   "key": false,
+   "text": "Настройка Gson через GsonBuilder:\n```java\nGson gson = new GsonBuilder()\n    .setPrettyPrinting()\n    .serializeNulls()\n    .setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE)\n    .create();\n```"
+  },
+  {
+   "id": "q08-f32",
+   "type": "code",
+   "key": false,
+   "text": "Аннотации Gson:\n```java\nclass User {\n    @SerializedName(\"first_name\")\n    private String firstName;\n\n    @Expose\n    private String email;\n\n    private transient String password; // не сериализуется\n}\n```"
+  },
+  {
+   "id": "q08-f33",
+   "type": "definition",
+   "key": false,
+   "text": "`@SerializedName` задаёт имя поля в JSON."
+  },
+  {
+   "id": "q08-f34",
+   "type": "definition",
+   "key": false,
+   "text": "`@Expose` работает вместе с `excludeFieldsWithoutExposeAnnotation()`."
+  },
+  {
+   "id": "q08-f35",
+   "type": "definition",
+   "key": false,
+   "text": "В примере аннотаций Gson поле `password` объявлено как `transient` и не сериализуется."
+  },
+  {
+   "id": "q08-f36",
+   "type": "list",
+   "key": false,
+   "text": "Gson не требует геттеров/сеттеров и конструктора по умолчанию (использует reflection/Unsafe)."
+  },
+  {
+   "id": "q08-f37",
+   "type": "list",
+   "key": false,
+   "text": "Отсутствие требований Gson к геттерам/сеттерам и конструктору может ломать инварианты."
+  },
+  {
+   "id": "q08-f38",
+   "type": "list",
+   "key": false,
+   "text": "Для сложных типов (даты, коллекции с generics) Gson требует адаптеры (`TypeAdapter`, `JsonDeserializer`)."
+  },
+  {
+   "id": "q08-f39",
+   "type": "list",
+   "key": false,
+   "text": "`fromJson` для generic-типов в Gson выполняется через `TypeToken`."
+  },
+  {
+   "id": "q08-f40",
+   "type": "code",
+   "key": false,
+   "text": "Пример Gson с TypeToken:\n```java\nType listType = new TypeToken<List<User>>() {}.getType();\nList<User> users = gson.fromJson(json, listType);\n```"
+  }
+ ]
+}

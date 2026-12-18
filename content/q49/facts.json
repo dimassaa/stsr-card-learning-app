@@ -1,0 +1,125 @@
+{
+  "q": 49,
+  "facts": [
+    {
+      "id": "q49-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Инкапсуляция — принцип ООП: объект скрывает детали реализации и предоставляет контролируемый интерфейс; данные и поведение объединены в одном классе, а прямое изменение полей запрещено."
+    },
+    {
+      "id": "q49-f02",
+      "type": "classification",
+      "key": false,
+      "text": "`private` — доступ только внутри класса."
+    },
+    {
+      "id": "q49-f03",
+      "type": "classification",
+      "key": false,
+      "text": "`package-private` (по умолчанию) — доступ внутри пакета."
+    },
+    {
+      "id": "q49-f04",
+      "type": "classification",
+      "key": false,
+      "text": "`protected` — доступ внутри пакета и у наследников (пакет + наследники)."
+    },
+    {
+      "id": "q49-f05",
+      "type": "classification",
+      "key": false,
+      "text": "`public` — доступ везде."
+    },
+    {
+      "id": "q49-f06",
+      "type": "list",
+      "key": false,
+      "text": "Правило инкапсуляции: поля — `private`; поведение — через методы; минимум `public` API."
+    },
+    {
+      "id": "q49-f07",
+      "type": "code",
+      "key": true,
+      "text": "Пример класса `BankAccount`:\n```java\npublic class BankAccount {\n    private long balance; // скрытое состояние\n    private final String owner;\n\n    public BankAccount(String owner, long initial) {\n        if (initial < 0) throw new IllegalArgumentException(\"initial < 0\");\n        this.owner = owner;\n        this.balance = initial;\n    }\n\n    public long getBalance() { return balance; }\n\n    public void deposit(long amount) {\n        if (amount <= 0) throw new IllegalArgumentException(\"amount <= 0\");\n        balance += amount;\n    }\n\n    public void withdraw(long amount) {\n        if (amount <= 0 || amount > balance) {\n            throw new IllegalStateException(\"insufficient funds\");\n        }\n        balance -= amount;\n    }\n}\n```"
+    },
+    {
+      "id": "q49-f08",
+      "type": "other",
+      "key": false,
+      "text": "Клиент не может напрямую сделать `account.balance = -100`; инвариант `balance >= 0` защищён методами."
+    },
+    {
+      "id": "q49-f09",
+      "type": "list",
+      "key": false,
+      "text": "Целостность данных: инкапсуляция не позволяет привести объект в недопустимое состояние."
+    },
+    {
+      "id": "q49-f10",
+      "type": "list",
+      "key": false,
+      "text": "Скрытие реализации: можно изменить структуру полей, не ломая API."
+    },
+    {
+      "id": "q49-f11",
+      "type": "list",
+      "key": false,
+      "text": "Слабая связанность: клиент зависит от интерфейса, а не от деталей."
+    },
+    {
+      "id": "q49-f12",
+      "type": "list",
+      "key": false,
+      "text": "Безопасность: контроль доступа к чувствительным данным."
+    },
+    {
+      "id": "q49-f13",
+      "type": "list",
+      "key": false,
+      "text": "Сопровождаемость: изменения локализованы."
+    },
+    {
+      "id": "q49-f14",
+      "type": "list",
+      "key": false,
+      "text": "Тестируемость: поведение проверяется через публичный API."
+    },
+    {
+      "id": "q49-f15",
+      "type": "other",
+      "key": false,
+      "text": "Инкапсуляция — не просто getters/setters для каждого поля, а осмысленный интерфейс; «голые» get/set могут раскрывать реализацию."
+    },
+    {
+      "id": "q49-f16",
+      "type": "definition",
+      "key": false,
+      "text": "Tell, don't ask: просить объект выполнить действие, а не забирать данные и менять их снаружи."
+    },
+    {
+      "id": "q49-f17",
+      "type": "other",
+      "key": false,
+      "text": "Иммутабельность (`final`, records, `List.copyOf`) — сильная форма инкапсуляции."
+    },
+    {
+      "id": "q49-f18",
+      "type": "other",
+      "key": false,
+      "text": "Records в Java дают компактные неизменяемые носители данных, но не заменяют полноценную инкапсуляцию поведения."
+    },
+    {
+      "id": "q49-f19",
+      "type": "list",
+      "key": false,
+      "text": "Инкапсуляция может быть нарушена через reflection, сериализацию, `public` поля, возврат изменяемых коллекций (`return List.copyOf(...)`)."
+    },
+    {
+      "id": "q49-f20",
+      "type": "comparison",
+      "key": false,
+      "text": "Инкапсуляция — основа SRP, DIP и паттернов (Facade, Proxy, Adapter); в Java — поля private + поведение."
+    }
+  ]
+}

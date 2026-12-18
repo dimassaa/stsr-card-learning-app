@@ -1,0 +1,173 @@
+{
+ "q": 12,
+ "facts": [
+  {
+   "id": "q12-f01",
+   "type": "classification",
+   "text": "Working directory хранит текущие файлы; в ней выполняется редактирование."
+  },
+  {
+   "id": "q12-f02",
+   "type": "classification",
+   "text": "Staging area (index) хранит подготовленные изменения; файлы добавляются туда командой `git add`."
+  },
+  {
+   "id": "q12-f03",
+   "type": "classification",
+   "text": "Repository (`.git`) хранит коммиты и объекты; изменения фиксируются командой `git commit`."
+  },
+  {
+   "id": "q12-f04",
+   "type": "sequence",
+   "key": true,
+   "text": "Файл в Git проходит состояния: untracked → modified → staged → committed."
+  },
+  {
+   "id": "q12-f05",
+   "type": "other",
+   "text": "`git init` — создать репозиторий."
+  },
+  {
+   "id": "q12-f06",
+   "type": "other",
+   "text": "`git clone <url>` — склонировать удалённый репозиторий."
+  },
+  {
+   "id": "q12-f07",
+   "type": "other",
+   "text": "`git status` — состояние файлов."
+  },
+  {
+   "id": "q12-f08",
+   "type": "other",
+   "text": "`git add <file>` / `git add .` — добавить изменения в staging."
+  },
+  {
+   "id": "q12-f09",
+   "type": "other",
+   "text": "`git commit -m \"msg\"` — зафиксировать изменения с сообщением."
+  },
+  {
+   "id": "q12-f10",
+   "type": "other",
+   "text": "`git log --oneline --graph --all` — история."
+  },
+  {
+   "id": "q12-f11",
+   "type": "other",
+   "text": "`git diff` / `git diff --staged` — различия."
+  },
+  {
+   "id": "q12-f12",
+   "type": "other",
+   "text": "`git show <commit>` — содержимое коммита."
+  },
+  {
+   "id": "q12-f13",
+   "type": "other",
+   "text": "`git branch` / `git branch <name>` — список/создать ветвь."
+  },
+  {
+   "id": "q12-f14",
+   "type": "other",
+   "text": "`git switch <name>` / `git checkout <name>` — переключиться."
+  },
+  {
+   "id": "q12-f15",
+   "type": "other",
+   "text": "`git merge <branch>` — слить ветвь."
+  },
+  {
+   "id": "q12-f16",
+   "type": "other",
+   "text": "`git rebase <branch>` — перенести коммиты поверх."
+  },
+  {
+   "id": "q12-f17",
+   "type": "other",
+   "text": "`git remote -v` — удалённые репозитории."
+  },
+  {
+   "id": "q12-f18",
+   "type": "other",
+   "text": "`git fetch` / `git pull` / `git push` — синхронизация."
+  },
+  {
+   "id": "q12-f19",
+   "type": "other",
+   "text": "`git stash` — временно спрятать изменения."
+  },
+  {
+   "id": "q12-f20",
+   "type": "other",
+   "text": "`git tag <name>` — метка версии."
+  },
+  {
+   "id": "q12-f21",
+   "type": "other",
+   "text": "`git reset` / `git revert` — откат."
+  },
+  {
+   "id": "q12-f22",
+   "type": "other",
+   "text": "`git cherry-pick <commit>` — перенести отдельный коммит."
+  },
+  {
+   "id": "q12-f23",
+   "type": "definition",
+   "key": true,
+   "text": "Ветвь в Git — именованный указатель на коммит; `HEAD` — указатель на текущую ветвь/коммит; создание ветви — это просто новый указатель, поэтому операция дешёвая."
+  },
+  {
+   "id": "q12-f24",
+   "type": "code",
+   "text": "Пример создания ветви и слияния:\n```bash\ngit switch -c feature/login   # создать и переключиться\n# ... коммиты ...\ngit switch main\ngit merge feature/login\n```"
+  },
+  {
+   "id": "q12-f25",
+   "type": "definition",
+   "key": true,
+   "text": "Fast-forward merge — если целевая ветвь не ушла вперёд, Git просто передвигает указатель; three-way merge — если истории разошлись, создаётся merge-коммит с двумя родителями (или конфликт)."
+  },
+  {
+   "id": "q12-f26",
+   "type": "code",
+   "text": "Пример разрешения конфликта:\n```bash\ngit merge feature/login\n# CONFLICT (content): Merge conflict in src/App.java\n# редактируем файл, убираем <<<<<<< ======= >>>>>>>\ngit add src/App.java\ngit commit\n```"
+  },
+  {
+   "id": "q12-f27",
+   "type": "definition",
+   "text": "Конфликт возникает, когда обе ветви изменили одни и те же строки; автоматически разрешить его без понимания смысла нельзя, после ручного разрешения выполняются `add` и `commit`."
+  },
+  {
+   "id": "q12-f28",
+   "type": "definition",
+   "text": "Rebase переносит коммиты ветви на новую базу, переписывая их хэши; история становится линейной, но нельзя ребейзить опубликованные ветви, которыми пользуются другие."
+  },
+  {
+   "id": "q12-f29",
+   "type": "list",
+   "text": "Каждый `clone` — полная копия истории (распределённая модель)."
+  },
+  {
+   "id": "q12-f30",
+   "type": "list",
+   "text": "`push` публикует коммиты в удалённый репозиторий; `fetch` забирает изменения, а `pull` = `fetch` + `merge` (или `rebase`)."
+  },
+  {
+   "id": "q12-f31",
+   "type": "list",
+   "text": "Локальные ветви можно хранить как резервные копии; теги фиксируют релизы."
+  },
+  {
+   "id": "q12-f32",
+   "type": "list",
+   "text": "Регулярный `push` в удалённый репозиторий — это и есть резервное копирование и совместная работа."
+  },
+  {
+   "id": "q12-f33",
+   "type": "other",
+   "text": "Практика совместной работы в Git: маленькие коммиты, осмысленные сообщения, одна задача — одна ветвь, перед push — `pull --rebase` (если ветвь личная), review через PR."
+  }
+ ]
+}

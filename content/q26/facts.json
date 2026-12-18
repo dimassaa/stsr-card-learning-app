@@ -1,0 +1,158 @@
+{
+  "q": 26,
+  "facts": [
+    {
+      "id": "q26-f01",
+      "type": "classification",
+      "text": "Подходы к web-архитектуре: монолит, слоистая (Layered), MVC, SOA, микросервисы, SPA + REST, Serverless, гибрид.",
+      "key": true
+    },
+    {
+      "id": "q26-f02",
+      "type": "other",
+      "text": "Монолит: одно приложение, один деплой; когда использовать — небольшие проекты, быстрый старт."
+    },
+    {
+      "id": "q26-f03",
+      "type": "other",
+      "text": "Слоистая (Layered): presentation → business → persistence; большинство корпоративных приложений."
+    },
+    {
+      "id": "q26-f04",
+      "type": "other",
+      "text": "MVC: разделение модели, представления, контроллера; web с server-side rendering."
+    },
+    {
+      "id": "q26-f05",
+      "type": "other",
+      "text": "SOA: сервисы с контрактами (SOAP/REST); интеграция систем."
+    },
+    {
+      "id": "q26-f06",
+      "type": "other",
+      "text": "Микросервисы: независимые сервисы, свой деплой и БД; большие команды, масштабирование."
+    },
+    {
+      "id": "q26-f07",
+      "type": "other",
+      "text": "SPA + REST: frontend отдельно, JSON API; интерактивные приложения, мобильные клиенты."
+    },
+    {
+      "id": "q26-f08",
+      "type": "other",
+      "text": "Serverless: функции по запросу; событийные/нерегулярные нагрузки."
+    },
+    {
+      "id": "q26-f09",
+      "type": "other",
+      "text": "Гибрид: SSR + API; SEO + интерактивность."
+    },
+    {
+      "id": "q26-f10",
+      "type": "sequence",
+      "text": "Слои типичного web-приложения: контроллеры/сервлеты → сервисы (бизнес-логика) → репозитории/DAO → БД."
+    },
+    {
+      "id": "q26-f11",
+      "type": "list",
+      "text": "Типичное web-приложение также включает DTO, валидацию, безопасность, логирование, кэш."
+    },
+    {
+      "id": "q26-f12",
+      "type": "definition",
+      "text": "`HttpServletRequest` создаётся контейнером на каждый запрос; `HttpServletResponse` также создаётся контейнером на каждый запрос.",
+      "key": true
+    },
+    {
+      "id": "q26-f13",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит метод (`getMethod()`), URI (`getRequestURI()`), протокол (`getProtocol()`)."
+    },
+    {
+      "id": "q26-f14",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит заголовки (`getHeader`, `getHeaders`, `getContentType`)."
+    },
+    {
+      "id": "q26-f15",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит параметры (`getParameter`, `getParameterValues`, `getParameterMap`)."
+    },
+    {
+      "id": "q26-f16",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит тело (`getInputStream`, `getReader`) — для POST/PUT."
+    },
+    {
+      "id": "q26-f17",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит cookies (`getCookies`)."
+    },
+    {
+      "id": "q26-f18",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит сессию (`getSession`, `getSession(false)`)."
+    },
+    {
+      "id": "q26-f19",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит атрибуты (`setAttribute`, `getAttribute`) — для передачи данных внутри запроса."
+    },
+    {
+      "id": "q26-f20",
+      "type": "list",
+      "text": "`HttpServletRequest` содержит path/query параметры, `getContextPath`, `getServletPath`."
+    },
+    {
+      "id": "q26-f21",
+      "type": "code",
+      "text": "Пример работы с HttpServletRequest:\n```java\nString name = request.getParameter(\"name\");\nString[] tags = request.getParameterValues(\"tag\");\nString auth = request.getHeader(\"Authorization\");\nHttpSession session = request.getSession(false);\nrequest.setAttribute(\"user\", user);\n```"
+    },
+    {
+      "id": "q26-f22",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит статус (`setStatus`, `sendError`)."
+    },
+    {
+      "id": "q26-f23",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит заголовки (`setHeader`, `addHeader`, `setContentType`)."
+    },
+    {
+      "id": "q26-f24",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит тело (`getWriter` для текста, `getOutputStream` для бинарных данных)."
+    },
+    {
+      "id": "q26-f25",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит cookies (`addCookie`)."
+    },
+    {
+      "id": "q26-f26",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит редирект (`sendRedirect`)."
+    },
+    {
+      "id": "q26-f27",
+      "type": "list",
+      "text": "`HttpServletResponse` содержит буферизацию (`flushBuffer`)."
+    },
+    {
+      "id": "q26-f28",
+      "type": "code",
+      "text": "Пример работы с HttpServletResponse:\n```java\nresponse.setContentType(\"application/json; charset=UTF-8\");\nresponse.setStatus(HttpServletResponse.SC_OK);\nresponse.getWriter().write(\"{\\\"ok\\\":true}\");\n```"
+    },
+    {
+      "id": "q26-f29",
+      "type": "sequence",
+      "text": "Жизненный цикл запроса: контейнер принимает TCP-соединение, парсит HTTP, создаёт `Request`/`Response`, передаёт сервлету/фильтру, затем сериализует ответ и закрывает/переиспользует соединение (keep-alive)."
+    },
+    {
+      "id": "q26-f30",
+      "type": "other",
+      "text": "Атрибуты request живут только в рамках одного запроса; session — между запросами; application (context) — всё время жизни приложения.",
+      "key": true
+    }
+  ]
+}

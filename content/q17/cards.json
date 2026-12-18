@@ -1,0 +1,396 @@
+{
+  "q": 17,
+  "cards": [
+    {
+      "id": "q17-c01",
+      "type": "choice4",
+      "facts": [
+        "q17-f01"
+      ],
+      "level": 1,
+      "prompt": "Что такое persistence context в JPA?",
+      "explain": "Persistence context — набор управляемых сущностей, где гарантируется уникальность объекта по идентификатору (identity map); приложение работает с ним через `EntityManager`.",
+      "options": [
+        "Набор управляемых сущностей: уникальность объекта по идентификатору",
+        "Пул физических JDBC-соединений к реляционной базе данных",
+        "Кэш второго уровня Hibernate для запросов между сессиями приложения",
+        "Список подготовленных SQL-запросов провайдера для одной транзакции"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q17-c02",
+      "type": "input",
+      "facts": [
+        "q17-f01"
+      ],
+      "level": 2,
+      "prompt": "Как называется набор управляемых сущностей, в котором гарантируется уникальность объекта по идентификатору?",
+      "explain": "В источнике термин назван Persistence context (контекст персистентности); уникальность объекта по идентификатору обеспечивается через identity map.",
+      "accept": [
+        "persistence context",
+        "контекст персистентности",
+        "контекст персистенции"
+      ]
+    },
+    {
+      "id": "q17-c03",
+      "type": "cloze",
+      "facts": [
+        "q17-f02"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуск: через какой интерфейс приложение работает с persistence context?",
+      "explain": "Приложение работает через `EntityManager`; `SessionFactory` — фабрика, `Session` — его аналог в Hibernate, `Configuration` строит фабрику, а `Transaction` управляет транзакцией.",
+      "text": "Приложение работает с persistence context через `{0}`.",
+      "blanks": [
+        "EntityManager"
+      ],
+      "bank": [
+        "EntityManager",
+        "SessionFactory",
+        "Session",
+        "Configuration",
+        "Transaction"
+      ]
+    },
+    {
+      "id": "q17-c04",
+      "type": "match",
+      "facts": [
+        "q17-f04",
+        "q17-f05",
+        "q17-f06",
+        "q17-f07",
+        "q17-f08"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте методы `EntityManager` (`persist`, `merge`, `remove`, `find`, `getReference`) с их назначением.",
+      "explain": "`persist` сохраняет новую сущность, `merge` вливает detached-сущность, `remove` удаляет управляемую, `find` сразу ищет по PK, а `getReference` возвращает ленивую прокси-ссылку.",
+      "pairs": [
+        [
+          "`persist(entity)`",
+          "сохранить новую сущность"
+        ],
+        [
+          "`merge(entity)`",
+          "обновить/влить detached-сущность"
+        ],
+        [
+          "`remove(entity)`",
+          "удалить управляемую сущность"
+        ],
+        [
+          "`find(Class, id)`",
+          "найти по PK (сразу)"
+        ],
+        [
+          "`getReference(Class, id)`",
+          "прокси-ссылка (ленивая)"
+        ]
+      ]
+    },
+    {
+      "id": "q17-c05",
+      "type": "match",
+      "facts": [
+        "q17-f09",
+        "q17-f10",
+        "q17-f11",
+        "q17-f12",
+        "q17-f13"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте методы `EntityManager` (`createQuery`, `createNativeQuery`, `flush`, `refresh`, `contains`) с их назначением.",
+      "explain": "`createQuery` выполняет JPQL, `createNativeQuery` — native SQL, `flush` синхронизирует контекст с БД, `refresh` перечитывает сущность, а `contains` проверяет её наличие в контексте.",
+      "pairs": [
+        [
+          "`createQuery(...)`",
+          "JPQL-запрос"
+        ],
+        [
+          "`createNativeQuery(...)`",
+          "native SQL"
+        ],
+        [
+          "`flush()`",
+          "синхронизировать с БД"
+        ],
+        [
+          "`refresh(entity)`",
+          "перечитать из БД"
+        ],
+        [
+          "`contains(entity)`",
+          "проверка наличия в persistence context"
+        ]
+      ]
+    },
+    {
+      "id": "q17-c06",
+      "type": "cloze",
+      "facts": [
+        "q17-f13",
+        "q17-f14"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски: какие методы `EntityManager` очищают контекст и проверяют наличие сущности?",
+      "explain": "`clear()` очищает persistence context, а `contains(entity)` проверяет членство сущности в контексте; `flush()` синхронизирует с БД, `refresh()` перечитывает, `remove()` удаляет.",
+      "text": "`{0}` очищает persistence context, а `{1}` проверяет, находится ли сущность в persistence context.",
+      "blanks": [
+        "clear()",
+        "contains(entity)"
+      ],
+      "bank": [
+        "clear()",
+        "contains(entity)",
+        "flush()",
+        "refresh(entity)",
+        "remove(entity)"
+      ]
+    },
+    {
+      "id": "q17-c07",
+      "type": "multi",
+      "facts": [
+        "q17-f15",
+        "q17-f16",
+        "q17-f17"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о типах `EntityManager` и потокобезопасности.",
+      "explain": "Container-managed получают через `@PersistenceContext`, application-managed — через `EntityManagerFactory.createEntityManager()`, а сам `EntityManager` не потокобезопасен и живёт один запрос/транзакцию.",
+      "options": [
+        "Container-managed `EntityManager` в Java EE/Spring получают через `@PersistenceContext`.",
+        "Application-managed `EntityManager` создают через `EntityManagerFactory.createEntityManager()`.",
+        "`EntityManager` не потокобезопасен: один экземпляр на запрос/транзакцию.",
+        "`EntityManager` потокобезопасен и может быть общим для всех потоков приложения.",
+        "Application-managed `EntityManager` создаётся конструктором `new EntityManager()`.",
+        "Container-managed `EntityManager` недоступен в Spring и Java EE."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q17-c08",
+      "type": "choice4",
+      "facts": [
+        "q17-f18"
+      ],
+      "level": 1,
+      "prompt": "Какое описание соответствует `SessionFactory` в Hibernate?",
+      "explain": "`SessionFactory` — тяжёлый, потокобезопасный объект, создаётся один раз при старте и является аналогом `EntityManagerFactory`; `Session` — лёгкая не потокобезопасная обёртка, а `Configuration` только строит фабрику.",
+      "options": [
+        "Тяжёлый потокобезопасный объект, создаётся один раз при старте",
+        "Лёгкая не потокобезопасная обёртка над JDBC-соединением и контекстом",
+        "Класс чтения `hibernate.cfg.xml`, который строит метаданные и фабрику",
+        "Транзакция Hibernate, открываемая на единицу работы приложения"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q17-c09",
+      "type": "sort",
+      "facts": [
+        "q17-f18",
+        "q17-f19",
+        "q17-f20",
+        "q17-f21"
+      ],
+      "level": 2,
+      "prompt": "Распределите свойства и роли между `SessionFactory` и `Session`.",
+      "explain": "`SessionFactory` — тяжёлая потокобезопасная фабрика, создаваемая один раз при старте, хранит метаданные, кэш 2-го уровня и настройки; `Session` — лёгкая не потокобезопасная обёртка над JDBC-соединением и persistence context на единицу работы.",
+      "groups": [
+        "SessionFactory",
+        "Session"
+      ],
+      "items": [
+        [
+          "тяжёлый, потокобезопасный",
+          0
+        ],
+        [
+          "создаётся один раз при старте",
+          0
+        ],
+        [
+          "хранит метаданные, кэш 2-го уровня, настройки подключения",
+          0
+        ],
+        [
+          "аналог `EntityManagerFactory`",
+          0
+        ],
+        [
+          "лёгкая, не потокобезопасная",
+          1
+        ],
+        [
+          "создаётся на единицу работы",
+          1
+        ],
+        [
+          "обёртка над JDBC-соединением и persistence context",
+          1
+        ],
+        [
+          "аналог `EntityManager`",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q17-c10",
+      "type": "truefalse",
+      "facts": [
+        "q17-f20",
+        "q17-f21"
+      ],
+      "level": 1,
+      "prompt": "`Session` в Hibernate — лёгкая и не потокобезопасная, создаётся на единицу работы.",
+      "explain": "Это соответствует описанию источника: `Session` — не потокобезопасная обёртка над JDBC-соединением и persistence context, аналог `EntityManager`; тяжёлой и потокобезопасной является `SessionFactory`.",
+      "answer": true
+    },
+    {
+      "id": "q17-c11",
+      "type": "cloze",
+      "facts": [
+        "q17-f22"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании работы `Configuration`.",
+      "explain": "`Configuration` читает `hibernate.cfg.xml` или аннотации и строит `SessionFactory`; `Session` — обёртка Hibernate, а не результат `Configuration`, поэтому не подходит, а `pom.xml` и `web.xml` в этом перечне не указаны.",
+      "text": "`Configuration` читает `{0}`/аннотации и строит `{1}`.",
+      "blanks": [
+        "hibernate.cfg.xml",
+        "SessionFactory"
+      ],
+      "bank": [
+        "hibernate.cfg.xml",
+        "SessionFactory",
+        "pom.xml",
+        "web.xml",
+        "Session",
+        "EntityManager"
+      ]
+    },
+    {
+      "id": "q17-c12",
+      "type": "code_build",
+      "facts": [
+        "q17-f23"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример создания `SessionFactory` и работы с `Session` из фрагментов в правильном порядке.",
+      "explain": "Сначала `Configuration` читает конфигурацию (`.configure()`), затем строится `SessionFactory` один раз; в try-with-resources открывается `Session`, начинается `Transaction`, сущность сохраняется через `session.persist(developer)`, после чего транзакция фиксируется `tx.commit()`.",
+      "answer": [
+        "Configuration cfg = new Configuration().configure();\n",
+        "SessionFactory factory = cfg.buildSessionFactory(); // один раз\n",
+        "try (Session session = factory.openSession()) {\n",
+        "    Transaction tx = session.beginTransaction();\n",
+        "    session.persist(developer);\n",
+        "    tx.commit();\n",
+        "}"
+      ],
+      "extra": [
+        "    Transaction tx = cfg.beginTransaction();\n",
+        "Session session = factory.createSession();\n",
+        "    tx.rollback();\n"
+      ]
+    },
+    {
+      "id": "q17-c13",
+      "type": "code_cloze",
+      "facts": [
+        "q17-f03"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуски в примере работы с `EntityManager` из источника.",
+      "explain": "`emf.createEntityManager()` создаёт `EntityManager`; `persist` переводит новую сущность в managed, `find` ищет по первичному ключу, `remove` помечает сущность на удаление, а `commit` фиксирует успешную транзакцию (в исходном примере не `rollback`).",
+      "code": "EntityManager em = emf.{0}();\nem.getTransaction().begin();\n\nDeveloper d = new Developer();\nd.setName(\"Ivan\");\nem.{1}(d);              // transient -> managed\n\nDeveloper found = em.{2}(Developer.class, 1L);\nfound.setSalary(3000);      // dirty checking, UPDATE при flush/commit\n\nem.{3}(found);           // managed -> removed\nem.getTransaction().{4}();\nem.close();",
+      "blanks": [
+        "createEntityManager",
+        "persist",
+        "find",
+        "remove",
+        "commit"
+      ],
+      "bank": [
+        "createEntityManager",
+        "persist",
+        "find",
+        "remove",
+        "commit",
+        "rollback",
+        "detach",
+        "clear"
+      ]
+    },
+    {
+      "id": "q17-c14",
+      "type": "match",
+      "facts": [
+        "q17-f24",
+        "q17-f25",
+        "q17-f26",
+        "q17-f27",
+        "q17-f28"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте понятия JPA и Hibernate.",
+      "explain": "`EntityManagerFactory` соответствует `SessionFactory`, `EntityManager` — `Session`, `PersistenceContext` — `Session` + persistence context, `EntityTransaction` — `Transaction`, а HQL — надмножество JPQL.",
+      "pairs": [
+        [
+          "`EntityManagerFactory`",
+          "`SessionFactory`"
+        ],
+        [
+          "`EntityManager`",
+          "`Session`"
+        ],
+        [
+          "`PersistenceContext`",
+          "`Session` + persistence context"
+        ],
+        [
+          "`EntityTransaction`",
+          "`Transaction`"
+        ],
+        [
+          "JPQL",
+          "HQL (надмножество JPQL)"
+        ]
+      ]
+    },
+    {
+      "id": "q17-c15",
+      "type": "multi",
+      "facts": [
+        "q17-f29",
+        "q17-f30",
+        "q17-f31"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о практике использования фабрики и `EntityManager`/`Session`.",
+      "explain": "Фабрика/`EntityManagerFactory` — тяжёлый singleton (в Spring — bean), а `EntityManager`/`Session` берут на время запроса и закрывают в `finally`/try-with-resources; создавать фабрику на каждый запрос не нужно.",
+      "options": [
+        "Фабрику/`EntityManagerFactory` держат singleton (Spring создаёт bean).",
+        "`EntityManager`/`Session` получают на время запроса.",
+        "`EntityManager`/`Session` закрывают в `finally`/try-with-resources.",
+        "Фабрику создают заново на каждый HTTP-запрос для изоляции потоков.",
+        "`EntityManager`/`Session` держат открытыми всё время жизни приложения как singleton.",
+        "Фабрику закрывают после каждого запроса, а `EntityManager` не закрывают."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

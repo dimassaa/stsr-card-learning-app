@@ -1,0 +1,496 @@
+{
+ "q": 38,
+ "cards": [
+  {
+   "id": "q38-c01",
+   "type": "choice4",
+   "facts": [
+    "q38-f01"
+   ],
+   "level": 1,
+   "prompt": "Что представляет собой Spring Boot по отношению к Spring?",
+   "explain": "Spring Boot — надстройка над Spring: она добавляет автоконфигурацию, стартеры, встроенный сервер и Actuator, не заменяя сам Spring. «Полная замена» неверна: Boot использует Spring как основу, а не заменяет его.",
+   "options": [
+    "надстройка над Spring: автоконфигурация, стартеры",
+    "полная замена Spring с собственным IoC-контейнером",
+    "плагин сборки Maven для управления зависимостями",
+    "реализация спецификации JPA поверх Hibernate"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q38-c02",
+   "type": "cloze",
+   "facts": [
+    "q38-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуск в определении Spring Boot.",
+   "text": "Spring Boot — {0} над Spring: автоконфигурация, стартеры, встроенный сервер, `application.yml`, Actuator, fat jar, профили.",
+   "blanks": [
+    "надстройка"
+   ],
+   "bank": [
+    "надстройка",
+    "реализация",
+    "замена",
+    "спецификация",
+    "библиотека"
+   ],
+   "explain": "В источнике Spring Boot определён как надстройка над Spring; остальные варианты описывают другие роли (реализация, замена, спецификация, библиотека)."
+  },
+  {
+   "id": "q38-c03",
+   "type": "choice4",
+   "facts": [
+    "q38-f02"
+   ],
+   "level": 1,
+   "prompt": "Что делает автоконфигурация Spring Boot?",
+   "explain": "Автоконфигурация сама создаёт бины по classpath (DataSource, EntityManager, Jackson, DispatcherServlet, Tomcat). Hot reload — это DevTools, эндпоинты мониторинга — Actuator, а архив со всеми зависимостями — fat jar.",
+   "options": [
+    "создаёт бины по classpath: DataSource, EntityManager, Jackson, Tomcat",
+    "перезагружает классы приложения при изменении кода без перезапуска (hot reload)",
+    "добавляет эндпоинты health, metrics, info, env и mappings для мониторинга",
+    "собирает исполняемый архив, содержащий все зависимости приложения внутри"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q38-c04",
+   "type": "multi",
+   "facts": [
+    "q38-f02",
+    "q38-f03",
+    "q38-f04",
+    "q38-f05"
+   ],
+   "level": 2,
+   "prompt": "Отметьте верные утверждения о возможностях Spring Boot.",
+   "options": [
+    "Автоконфигурация сама создаёт бины по classpath: DataSource, EntityManager.",
+    "Стартеры: `spring-boot-starter-web`, `-data-jpa`, `-security`, `-test`, `-validation`.",
+    "Встроенный сервер — Tomcat/Jetty/Undertow, запуск через `java -jar`.",
+    "Внешняя конфигурация — `application.properties`/`application.yml`, env, CLI, профили.",
+    "Actuator — это инструмент горячей перезагрузки классов при изменении кода.",
+    "DevTools — это набор стартеров для тестирования JPA-репозиториев.",
+    "Fat jar хранит только собственный код приложения без зависимостей."
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Автоконфигурация, стартеры, встроенный сервер и внешняя конфигурация перечислены в возможностях Spring Boot. Actuator даёт health/metrics, DevTools отвечает за hot reload, а fat jar содержит все зависимости внутри."
+  },
+  {
+   "id": "q38-c05",
+   "type": "multi",
+   "facts": [
+    "q38-f06",
+    "q38-f07",
+    "q38-f08"
+   ],
+   "level": 2,
+   "prompt": "Какие утверждения о средствах Spring Boot верны?",
+   "options": [
+    "Actuator даёт health, metrics, info, env, mappings.",
+    "Fat jar — все зависимости внутри.",
+    "DevTools — hot reload.",
+    "`@SpringBootTest`, `@WebMvcTest`, `@DataJpaTest` — аннотации автоконфигурации бинов.",
+    "Actuator отвечает за сборку исполняемого архива.",
+    "DevTools — аннотации для тестирования Spring Boot."
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "explain": "Actuator отвечает за health, metrics, info, env и mappings, fat jar содержит все зависимости, а DevTools делает hot reload. Аннотации `@SpringBootTest`, `@WebMvcTest`, `@DataJpaTest` относятся к тестированию."
+  },
+  {
+   "id": "q38-c06",
+   "type": "match",
+   "facts": [
+    "q38-f04",
+    "q38-f06",
+    "q38-f07",
+    "q38-f09",
+    "q38-f10"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте возможности Spring Boot и их описания.",
+   "pairs": [
+    [
+     "Встроенный сервер",
+     "Tomcat/Jetty/Undertow, запуск `java -jar`"
+    ],
+    [
+     "Actuator",
+     "health, metrics, info, env, mappings"
+    ],
+    [
+     "Fat jar",
+     "все зависимости внутри"
+    ],
+    [
+     "Тестирование",
+     "`@SpringBootTest`, `@WebMvcTest`, `@DataJpaTest`"
+    ],
+    [
+     "Banner, logging, validation, error handling",
+     "доступны из коробки"
+    ]
+   ],
+   "extra": [
+    "hot reload",
+    "автосоздание бинов по classpath"
+   ],
+   "explain": "Actuator — эндпоинты мониторинга, fat jar — архив со всеми зависимостями, встроенный сервер работает через `java -jar`. Hot reload относится к DevTools, а автосоздание бинов по classpath — к автоконфигурации."
+  },
+  {
+   "id": "q38-c07",
+   "type": "cloze",
+   "facts": [
+    "q38-f28"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании порядка автоконфигурации.",
+   "text": "Порядок автоконфигурации: Boot применяет `{0}`; пользовательские бины обычно переопределяют автоконфигурацию (`{1}`).",
+   "blanks": [
+    "@ConditionalOn...",
+    "@ConditionalOnMissingBean"
+   ],
+   "bank": [
+    "@ConditionalOn...",
+    "@ConditionalOnMissingBean",
+    "@EnableAutoConfiguration",
+    "@Profile(\"dev\")",
+    "@ComponentScan",
+    "@ConfigurationProperties"
+   ],
+   "explain": "Boot применяет условные аннотации `@ConditionalOn...`, а `@ConditionalOnMissingBean` связано с тем, что пользовательские бины обычно переопределяют автоконфигурацию; `@EnableAutoConfiguration` включает автоконфигурацию целиком."
+  },
+  {
+   "id": "q38-c09",
+   "type": "code_build",
+   "facts": [
+    "q38-f11"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите главный класс Spring Boot из предложенных фрагментов.",
+   "answer": [
+    "@SpringBootApplication\npublic class DemoApplication {\n",
+    "    public static void main(String[] args) {\n        SpringApplication.run(DemoApplication.class, args);\n",
+    "    }\n}"
+   ],
+   "extra": [
+    "@EnableAutoConfiguration\npublic class DemoApplication {\n",
+    "    public static void main(String[] args) {\n        SpringApplication.run(DemoApplication.class);\n"
+   ],
+   "explain": "Сначала идёт `@SpringBootApplication` и объявление класса, затем `main` с вызовом `SpringApplication.run(DemoApplication.class, args);`, затем закрывающие скобки. Вариант с `@EnableAutoConfiguration` не подходит: в примере используется `@SpringBootApplication`."
+  },
+  {
+   "id": "q38-c10",
+   "type": "code_cloze",
+   "facts": [
+    "q38-f11"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в главном классе Spring Boot.",
+   "code": "{0}\npublic class DemoApplication {\n    public static void main(String[] args) {\n        {1}\n    }\n}",
+   "blanks": [
+    "@SpringBootApplication",
+    "SpringApplication.run(DemoApplication.class, args);"
+   ],
+   "bank": [
+    "@SpringBootApplication",
+    "SpringApplication.run(DemoApplication.class, args);",
+    "@EnableAutoConfiguration",
+    "@ComponentScan",
+    "SpringApplication.run(DemoApplication.class);",
+    "SpringApplication.start(DemoApplication.class, args);"
+   ],
+   "explain": "Главный класс помечается `@SpringBootApplication`, а запуск выполняет `SpringApplication.run(DemoApplication.class, args);`. `@EnableAutoConfiguration` входит в состав `@SpringBootApplication`, но отдельно в примере не ставится."
+  },
+  {
+   "id": "q38-c11",
+   "type": "code_input",
+   "facts": [
+    "q38-f12",
+    "q38-f13",
+    "q38-f14"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Напишите аннотацию, которая объединяет `@Configuration`, `@EnableAutoConfiguration` и `@ComponentScan`.",
+   "accept": [
+    "@SpringBootApplication"
+   ],
+   "explain": "`@SpringBootApplication` — составная аннотация: она включает `@Configuration` (класс конфигурации), `@EnableAutoConfiguration` (автоконфигурация) и `@ComponentScan` (сканирование пакета и подпакетов)."
+  },
+  {
+   "id": "q38-c12",
+   "type": "match",
+   "facts": [
+    "q38-f12",
+    "q38-f13",
+    "q38-f14"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации в составе `@SpringBootApplication` с их назначением.",
+   "pairs": [
+    [
+     "`@Configuration`",
+     "класс конфигурации"
+    ],
+    [
+     "`@EnableAutoConfiguration`",
+     "автоконфигурация"
+    ],
+    [
+     "`@ComponentScan`",
+     "сканирование пакета и подпакетов"
+    ]
+   ],
+   "extra": [
+    "включение планировщика",
+    "горячая перезагрузка"
+   ],
+   "explain": "`@Configuration` помечает класс конфигурации, `@EnableAutoConfiguration` включает автоконфигурацию, `@ComponentScan` сканирует пакет и подпакеты; планировщик включает `@EnableScheduling`, а hot reload даёт DevTools."
+  },
+  {
+   "id": "q38-c13",
+   "type": "code_build",
+   "facts": [
+    "q38-f15"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите пример конфигурации бинов аннотациями из фрагментов.",
+   "answer": [
+    "@Service\npublic class UserService {\n    private final UserRepository repository;\n    public UserService(UserRepository repository) { this.repository = repository; }\n}\n",
+    "\n@Repository\npublic interface UserRepository extends JpaRepository<User, Long> { }\n\n",
+    "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n}"
+   ],
+   "extra": [
+    "@Repository\npublic interface UserRepository extends CrudRepository<User, Long> { }\n",
+    "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserRepository service;\n}\n"
+   ],
+   "explain": "Сервис помечается `@Service`, репозиторий — `@Repository` с наследованием `JpaRepository`, контроллер — `@RestController` с `@RequestMapping`. Поэтому фрагменты с `CrudRepository` или неверным полем контроллера лишние."
+  },
+  {
+   "id": "q38-c14",
+   "type": "code_cloze",
+   "facts": [
+    "q38-f15"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в примере конфигурации бинов аннотациями.",
+   "code": "{0}\npublic class UserService {\n    private final UserRepository repository;\n    public UserService(UserRepository repository) { this.repository = repository; }\n}\n\n{1}\npublic interface UserRepository extends JpaRepository<User, Long> { }\n\n{2}\n@RequestMapping(\"/api/users\")\npublic class UserController {\n    private final UserService service;\n    public UserController(UserService service) { this.service = service; }\n}",
+   "blanks": [
+    "@Service",
+    "@Repository",
+    "@RestController"
+   ],
+   "bank": [
+    "@Service",
+    "@Repository",
+    "@RestController",
+    "@Component",
+    "@Controller",
+    "@Configuration",
+    "@Bean"
+   ],
+   "explain": "`@Service` помечает сервис, `@Repository` — интерфейс репозитория, `@RestController` — REST-контроллер; `@Component` и `@Controller` в примере не используются, а `@Configuration`/`@Bean` относятся к явной конфигурации."
+  },
+  {
+   "id": "q38-c15",
+   "type": "code_build",
+   "facts": [
+    "q38-f16"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите конфигурацию `@Bean` в `@Configuration` из предложенных фрагментов.",
+   "answer": [
+    "@Configuration\npublic class AppConfig {\n",
+    "    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n\n",
+    "    @Bean\n    @ConditionalOnProperty(name = \"app.cache.enabled\", havingValue = \"true\")\n    public CacheManager cacheManager() { ... }\n}"
+   ],
+   "extra": [
+    "    @Bean\n    @ConditionalOnMissingBean\n    public CacheManager cacheManager() { ... }\n",
+    "@Component\npublic class AppConfig {\n"
+   ],
+   "explain": "Класс помечается `@Configuration`, первый бин создаёт `BCryptPasswordEncoder`, второй условно создаётся при `app.cache.enabled=true` через `@ConditionalOnProperty`. `@ConditionalOnMissingBean` и `@Component` в этом примере не используются."
+  },
+  {
+   "id": "q38-c16",
+   "type": "code_cloze",
+   "facts": [
+    "q38-f16"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в конфигурации `@Bean`.",
+   "code": "@Configuration\npublic class AppConfig {\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new {0}();\n    }\n\n    @Bean\n    @{1}(name = \"app.cache.enabled\", havingValue = \"true\")\n    public CacheManager cacheManager() { ... }\n}",
+   "blanks": [
+    "BCryptPasswordEncoder",
+    "ConditionalOnProperty"
+   ],
+   "bank": [
+    "BCryptPasswordEncoder",
+    "ConditionalOnProperty",
+    "PasswordEncoder",
+    "ConditionalOnMissingBean",
+    "CacheManager",
+    "Value"
+   ],
+   "explain": "`passwordEncoder()` возвращает `new BCryptPasswordEncoder()`, а `cacheManager()` создаётся только при наличии свойства `app.cache.enabled=true`, что задаёт `@ConditionalOnProperty`."
+  },
+  {
+   "id": "q38-c17",
+   "type": "code_build",
+   "facts": [
+    "q38-f17"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите класс `MailProperties` с внешними значениями из фрагментов.",
+   "answer": [
+    "@Component\n",
+    "@ConfigurationProperties(prefix = \"app.mail\")\n",
+    "public class MailProperties {\n",
+    "    private String host;\n",
+    "    private int port;\n",
+    "    // геттеры/сеттеры\n",
+    "}"
+   ],
+   "extra": [
+    "@Configuration\n",
+    "    private long port;\n"
+   ],
+   "explain": "Класс помечается `@Component` и `@ConfigurationProperties(prefix = \"app.mail\")`, содержит поля `host` и `port`. Варианты с `@Configuration` или `long port` не соответствуют примеру."
+  },
+  {
+   "id": "q38-c18",
+   "type": "code_build",
+   "facts": [
+    "q38-f18"
+   ],
+   "level": 2,
+   "language": "yaml",
+   "prompt": "Соберите YAML-конфигурацию для `app.mail` из фрагментов.",
+   "answer": [
+    "app:\n",
+    "  mail:\n",
+    "    host: smtp.example.com\n",
+    "    port: 587"
+   ],
+   "extra": [
+    "  smtp:\n",
+    "    port: 465\n"
+   ],
+   "explain": "Корневой ключ `app` содержит `mail` с `host: smtp.example.com` и `port: 587`; `smtp` и порт `465` в примере отсутствуют."
+  },
+  {
+   "id": "q38-c19",
+   "type": "code_cloze",
+   "facts": [
+    "q38-f18"
+   ],
+   "level": 2,
+   "language": "yaml",
+   "prompt": "Заполните пропуски в YAML-конфигурации `app.mail`.",
+   "code": "app:\n  mail:\n    host: {0}\n    port: {1}",
+   "blanks": [
+    "smtp.example.com",
+    "587"
+   ],
+   "bank": [
+    "smtp.example.com",
+    "587",
+    "smtp.example.org",
+    "465",
+    "localhost",
+    "25"
+   ],
+   "explain": "В YAML для `app.mail` указаны `host: smtp.example.com` и `port: 587`; значения `465`, `25` и `localhost` в источнике не встречаются."
+  },
+  {
+   "id": "q38-c20",
+   "type": "cloze",
+   "facts": [
+    "q38-f19",
+    "q38-f20",
+    "q38-f21",
+    "q38-f22",
+    "q38-f23",
+    "q38-f24",
+    "q38-f25",
+    "q38-f26",
+    "q38-f27"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в списке полезных аннотаций Spring Boot.",
+   "text": "Полезные аннотации Spring Boot: `@Value(\"${app.name}\")`, `{0}`, `@ConditionalOnMissingBean`, `@EnableScheduling`, `{1}`, `@EnableCaching`, `@Transactional`, `@PostConstruct`, `{2}`.",
+   "blanks": [
+    "@Profile(\"dev\")",
+    "@EnableAsync",
+    "@PreDestroy"
+   ],
+   "bank": [
+    "@Profile(\"dev\")",
+    "@EnableAsync",
+    "@PreDestroy",
+    "@EnableAutoConfiguration",
+    "@ConfigurationProperties",
+    "@GetMapping"
+   ],
+   "explain": "В списке полезных аннотаций из источника указаны `@Profile(\"dev\")`, `@EnableAsync` и `@PreDestroy`; `@GetMapping`, `@ConfigurationProperties` и `@EnableAutoConfiguration` в этом списке отсутствуют."
+  },
+  {
+   "id": "q38-c21",
+   "type": "code_input",
+   "facts": [
+    "q38-f17"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Напишите аннотацию, которая привязывает внешние свойства с префиксом `app.mail` к классу `MailProperties`.",
+   "accept": [
+    "@ConfigurationProperties(prefix = \"app.mail\")",
+    "@ConfigurationProperties(prefix=\"app.mail\")",
+    "@ConfigurationProperties(\"app.mail\")"
+   ],
+   "explain": "В примере класс `MailProperties` помечен `@ConfigurationProperties(prefix = \"app.mail\")` вместе с `@Component`; эта аннотация связывает класс со свойствами с префиксом `app.mail`."
+  },
+  {
+   "id": "q38-c22",
+   "type": "choice8",
+   "facts": [
+    "q38-f12",
+    "q38-f13",
+    "q38-f14"
+   ],
+   "level": 1,
+   "prompt": "Какая аннотация в составе `@SpringBootApplication` включает автоконфигурацию?",
+   "options": [
+    "`@Configuration`",
+    "`@EnableAutoConfiguration`",
+    "`@ComponentScan`",
+    "`@Bean`",
+    "`@Value`",
+    "`@Profile`",
+    "`@ConditionalOnMissingBean`",
+    "`@EnableScheduling`"
+   ],
+   "answer": 1,
+   "explain": "`@EnableAutoConfiguration` включает автоконфигурацию, а `@Configuration` и `@ComponentScan` в `@SpringBootApplication` отвечают за класс конфигурации и сканирование пакета. `@ConditionalOnMissingBean` — условие, связанное с переопределением автоконфигурации пользовательскими бинами; `@Bean`, `@Value`, `@Profile` и `@EnableScheduling` не входят в состав `@SpringBootApplication`."
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+{
+  "q": 19,
+  "cards": [
+    {
+      "id": "q19-c01",
+      "type": "multi",
+      "facts": [
+        "q19-f01",
+        "q19-f02",
+        "q19-f03",
+        "q19-f04"
+      ],
+      "level": 2,
+      "prompt": "Какие обязательные требования к Entity-классу перечислены в источнике?",
+      "explain": "Нужны `@Entity`, конструктор без аргументов (public/protected), не-final класс и методы и приватные не-final поля; final-класс и private-конструктор нарушают требования.",
+      "options": [
+        "Аннотация `@Entity` (или `<entity>` в XML).",
+        "Конструктор без аргументов (public/protected) — Hibernate создаёт прокси/экземпляры.",
+        "Класс не `final`, методы не `final` (для прокси).",
+        "Поля `private`, не `final`; доступ через геттеры/сеттеры (или field access).",
+        "Класс должен быть `final`, а методы `final` — так прокси Hibernate работает быстрее.",
+        "Конструктор без аргументов должен быть `private`, чтобы Hibernate создавал экземпляры."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q19-c02",
+      "type": "truefalse",
+      "facts": [
+        "q19-f02"
+      ],
+      "level": 1,
+      "prompt": "Для Entity нужен конструктор без аргументов (public или protected), потому что Hibernate создаёт прокси и экземпляры.",
+      "explain": "Источник прямо требует конструктор без аргументов (public/protected): Hibernate создаёт прокси и экземпляры сущности.",
+      "answer": true
+    },
+    {
+      "id": "q19-c03",
+      "type": "multi",
+      "facts": [
+        "q19-f05",
+        "q19-f06",
+        "q19-f07"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о `@Id`, `equals()`/`hashCode()` и бизнес-логике Entity из источника.",
+      "explain": "`@Id` обязателен для PK, `equals()`/`hashCode()` стабильны и не включают изменяемые поля, а entity — модель данных без тяжёлой бизнес-логики.",
+      "options": [
+        "Первичный ключ помечается `@Id`.",
+        "`equals()`/`hashCode()` стабильные, по бизнес-ключу или ID; не включать изменяемые поля.",
+        "Не хранить тяжёлую бизнес-логику; entity — модель данных.",
+        "`equals()`/`hashCode()` должны включать все изменяемые поля сущности.",
+        "В entity рекомендуется хранить тяжёлую бизнес-логику предметной области.",
+        "`@Id` указывается только для составного первичного ключа."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q19-c04",
+      "type": "multi",
+      "facts": [
+        "q19-f08",
+        "q19-f09",
+        "q19-f10"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о `Serializable`, `@Table`/`@Column` и связях Entity из источника.",
+      "explain": "`Serializable` желательно, а не обязательно; `@Table`/`@Column` указывают при отличии имён от соглашений; для связей нужны владелец связи и `mappedBy`.",
+      "options": [
+        "`Serializable` желательно для detached/сетевой передачи.",
+        "`@Table`/`@Column` явно указывают, если имена отличаются от соглашений.",
+        "Для связей указывают владельца связи и `mappedBy` (см. вопрос 20).",
+        "`Serializable` обязательно для каждой managed-сущности.",
+        "`@Table` и `@Column` всегда обязательны, даже если имена совпадают.",
+        "`@Entity` можно не указывать, если класс реализует `Serializable`."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "q19-c05",
+      "type": "match",
+      "facts": [
+        "q19-f11",
+        "q19-f12",
+        "q19-f13"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте вид первичного ключа с его описанием.",
+      "explain": "Суррогатный PK — генерируемое число/UUID без бизнес-смысла, естественный — реальное уникальное поле с риском изменения, составной задаётся через `@IdClass` или `@EmbeddedId`.",
+      "pairs": [
+        [
+          "Суррогатный PK",
+          "генерируемое число/UUID, не имеет бизнес-смысла (предпочтительно)"
+        ],
+        [
+          "Естественный PK",
+          "реальное уникальное поле (email, ISBN, ИНН); риск изменения"
+        ],
+        [
+          "Составной PK",
+          "`@IdClass` или `@EmbeddedId`"
+        ]
+      ]
+    },
+    {
+      "id": "q19-c06",
+      "type": "choice4",
+      "facts": [
+        "q19-f11"
+      ],
+      "level": 1,
+      "prompt": "Какой первичный ключ является генерируемым числом или UUID без бизнес-смысла (предпочтительно)?",
+      "explain": "Суррогатный PK генерируется (число/UUID) и не имеет бизнес-смысла, поэтому предпочтителен; естественный — реальное уникальное поле, составной использует `@IdClass`/`@EmbeddedId`, а «внешний» не является видом PK из источника.",
+      "options": [
+        "Суррогатный",
+        "Естественный",
+        "Составной",
+        "Внешний"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q19-c07",
+      "type": "sort",
+      "facts": [
+        "q19-f20",
+        "q19-f27"
+      ],
+      "level": 2,
+      "prompt": "Распределите термины на стратегии генерации PK и оптимизаторы sequence.",
+      "explain": "Стратегии генерации PK — `AUTO`, `IDENTITY`, `SEQUENCE`, `TABLE`, `UUID`; оптимизаторы sequence — `none`, `pooled`, `pooled-lo`, `hilo`.",
+      "groups": [
+        "Стратегия генерации PK",
+        "Оптимизатор sequence"
+      ],
+      "items": [
+        [
+          "AUTO",
+          0
+        ],
+        [
+          "IDENTITY",
+          0
+        ],
+        [
+          "SEQUENCE",
+          0
+        ],
+        [
+          "TABLE",
+          0
+        ],
+        [
+          "UUID",
+          0
+        ],
+        [
+          "none",
+          1
+        ],
+        [
+          "pooled",
+          1
+        ],
+        [
+          "pooled-lo",
+          1
+        ],
+        [
+          "hilo",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q19-c08",
+      "type": "choice4",
+      "facts": [
+        "q19-f27"
+      ],
+      "level": 1,
+      "prompt": "Какой набор стратегий генерации PK перечислен в источнике?",
+      "explain": "Источник перечисляет пять стратегий: `AUTO`, `IDENTITY`, `SEQUENCE`, `TABLE`, `UUID`; `hilo`, `pooled` и `pooled-lo` — оптимизаторы sequence, а не стратегии.",
+      "options": [
+        "`AUTO`, `IDENTITY`, `SEQUENCE`, `TABLE`, `UUID`",
+        "`AUTO`, `IDENTITY`, `SEQUENCE`, `TABLE`, `HILO`",
+        "`AUTO`, `IDENTITY`, `SEQUENCE`, `POOLED`, `UUID`",
+        "`AUTO`, `IDENTITY`, `TABLE`, `POOLED`, `UUID`"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q19-c09",
+      "type": "match",
+      "facts": [
+        "q19-f15",
+        "q19-f16",
+        "q19-f17",
+        "q19-f18",
+        "q19-f19"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте стратегию генерации PK с её описанием из источника.",
+      "explain": "`AUTO` отдаёт выбор провайдеру по диалекту; `IDENTITY` использует автоинкремент с round-trip; `SEQUENCE` берёт значения из sequence; `TABLE` ведёт таблицу-счётчик; `UUID` генерируется приложением/БД.",
+      "pairs": [
+        [
+          "`AUTO`",
+          "провайдер выбирает по диалекту: переносимость, но непредсказуемость"
+        ],
+        [
+          "`IDENTITY`",
+          "колонка `AUTO_INCREMENT`/`IDENTITY`: простота, но round-trip и плохо для batch"
+        ],
+        [
+          "`SEQUENCE`",
+          "значение из sequence: эффективно, кэширование, batch; нужна поддержка sequence"
+        ],
+        [
+          "`TABLE`",
+          "отдельная таблица-счётчик: переносимость, но медленно и транзакция + lock"
+        ],
+        [
+          "`UUID`",
+          "генерируется приложением/БД: глобальная уникальность, но размер и неупорядоченность"
+        ]
+      ]
+    },
+    {
+      "id": "q19-c10",
+      "type": "code_cloze",
+      "facts": [
+        "q19-f14",
+        "q19-f16"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуск в примере маппинга PK сущности с автоинкрементной колонкой.",
+      "explain": "В примере указано `@GeneratedValue(strategy = GenerationType.IDENTITY)`: стратегия `IDENTITY` опирается на колонку `AUTO_INCREMENT`/`IDENTITY`, проста, но вставка требует round-trip.",
+      "code": "@Id\n@GeneratedValue(strategy = GenerationType.{0})\nprivate Long id;",
+      "blanks": [
+        "IDENTITY"
+      ],
+      "bank": [
+        "IDENTITY",
+        "SEQUENCE",
+        "AUTO",
+        "TABLE",
+        "UUID"
+      ]
+    },
+    {
+      "id": "q19-c11",
+      "type": "code_build",
+      "facts": [
+        "q19-f23"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Соберите пример маппинга первичного ключа со стратегией `SEQUENCE` из фрагментов.",
+      "explain": "`@Id` помечает PK, `@GeneratedValue` со стратегией `SEQUENCE` и `generator = \"dev_seq\"` ссылается на `@SequenceGenerator` с именем `dev_seq`, sequence `developer_seq` и `allocationSize = 50`.",
+      "answer": [
+        "@Id\n",
+        "@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = \"dev_seq\")\n",
+        "@SequenceGenerator(name = \"dev_seq\", sequenceName = \"developer_seq\", allocationSize = 50)\n",
+        "private Long id;"
+      ],
+      "extra": [
+        "@GeneratedValue(strategy = GenerationType.IDENTITY)\n",
+        "@SequenceGenerator(name = \"developer_seq\", sequenceName = \"dev_seq\", allocationSize = 50)\n",
+        "@TableGenerator(name = \"dev_seq\", sequenceName = \"developer_seq\", allocationSize = 50)\n"
+      ]
+    },
+    {
+      "id": "q19-c12",
+      "type": "code_cloze",
+      "facts": [
+        "q19-f24"
+      ],
+      "level": 2,
+      "language": "java",
+      "prompt": "Заполните пропуски в примере составного ключа сущности JPA.",
+      "explain": "`@Embeddable` помечает класс составного ключа, который реализует `Serializable`; сущность `Developer` помечается `@Entity`, а поле ключа — `@EmbeddedId` (вариант `@IdClass` относится к другому способу маппинга составного ключа).",
+      "code": "{0}\nclass DeveloperId implements {1} {\n    private Long companyId;\n    private Long employeeId;\n    // equals/hashCode\n}\n\n{2}\nclass Developer {\n    {3}\n    private DeveloperId id;\n}",
+      "blanks": [
+        "@Embeddable",
+        "Serializable",
+        "@Entity",
+        "@EmbeddedId"
+      ],
+      "bank": [
+        "@Embeddable",
+        "Serializable",
+        "@Entity",
+        "@EmbeddedId",
+        "@IdClass",
+        "@Id",
+        "@MappedSuperclass",
+        "Cloneable"
+      ]
+    },
+    {
+      "id": "q19-c13",
+      "type": "cloze",
+      "facts": [
+        "q19-f21"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуск: как оптимизаторы `pooled`/`hilo` уменьшают число обращений к БД?",
+      "explain": "`pooled` и `hilo` выделяют диапазон ID заранее с помощью `allocationSize`, уменьшая число обращений к БД; `sequenceName` задаёт имя sequence, а остальные варианты в источнике не названы.",
+      "text": "Оптимизаторы `pooled`/`hilo` уменьшают число обращений к БД, выделяя диапазон ID заранее (`{0}`).",
+      "blanks": [
+        "allocationSize"
+      ],
+      "bank": [
+        "allocationSize",
+        "sequenceName",
+        "poolSize",
+        "batchSize",
+        "allocationStep"
+      ]
+    },
+    {
+      "id": "q19-c14",
+      "type": "input",
+      "facts": [
+        "q19-f22"
+      ],
+      "level": 2,
+      "prompt": "Какой оптимизатор sequence в источнике назван устаревшим?",
+      "explain": "`hilo` уменьшает число обращений к БД, выделяя диапазон ID заранее, но считается устаревшим; остальные оптимизаторы — `none`, `pooled`, `pooled-lo`.",
+      "accept": [
+        "hilo"
+      ]
+    },
+    {
+      "id": "q19-c15",
+      "type": "multi",
+      "facts": [
+        "q19-f25",
+        "q19-f26"
+      ],
+      "level": 2,
+      "prompt": "Выберите все верные утверждения о выборе стратегии генерации PK.",
+      "explain": "PK должен быть уникальным, стабильным и генерироваться без гонок; стратегия влияет на batch-вставки, переносимость между СУБД и распределённые системы, а для суррогатного PK значение генерируется, а не задаётся бизнес-логикой.",
+      "options": [
+        "PK должен быть уникальным, стабильным и генерироваться без гонок.",
+        "Стратегия влияет на batch-вставки, переносимость между СУБД и распределённые системы.",
+        "Выбор стратегии влияет только на имя таблицы и не влияет на вставки.",
+        "Выбор стратегии не связан с переносимостью между СУБД.",
+        "Для суррогатного PK стратегия генерации не нужна: значение задаёт бизнес-логика."
+      ],
+      "answer": [
+        0,
+        1
+      ]
+    }
+  ]
+}

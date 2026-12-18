@@ -1,0 +1,209 @@
+{
+  "q": 21,
+  "facts": [
+    {
+      "id": "q21-f01",
+      "type": "definition",
+      "key": true,
+      "text": "FetchType.EAGER: связь загружается вместе с родителем, данные сразу доступны."
+    },
+    {
+      "id": "q21-f02",
+      "type": "definition",
+      "key": true,
+      "text": "FetchType.LAZY: используется прокси/коллекция, загрузка происходит при обращении."
+    },
+    {
+      "id": "q21-f03",
+      "type": "comparison",
+      "key": false,
+      "text": "По умолчанию в JPA для @ManyToOne и @OneToOne используется FetchType.EAGER."
+    },
+    {
+      "id": "q21-f04",
+      "type": "comparison",
+      "key": false,
+      "text": "По умолчанию в JPA для коллекций @OneToMany и @ManyToMany используется FetchType.LAZY."
+    },
+    {
+      "id": "q21-f05",
+      "type": "list",
+      "key": false,
+      "text": "Минусы EAGER: лишние запросы/данные, N+1, декартово произведение."
+    },
+    {
+      "id": "q21-f06",
+      "type": "list",
+      "key": false,
+      "text": "Плюс LAZY: экономия памяти и запросов."
+    },
+    {
+      "id": "q21-f07",
+      "type": "list",
+      "key": false,
+      "text": "Минусы LAZY: LazyInitializationException вне сессии, неожиданные запросы."
+    },
+    {
+      "id": "q21-f08",
+      "type": "code",
+      "key": false,
+      "text": "Пример явного указания FetchType.LAZY:\n```java\n@ManyToOne(fetch = FetchType.LAZY)\n@JoinColumn(name = \"author_id\")\nprivate Author author;\n\n@OneToMany(mappedBy = \"author\", fetch = FetchType.LAZY)\nprivate List<Book> books;\n```"
+    },
+    {
+      "id": "q21-f09",
+      "type": "sequence",
+      "key": false,
+      "text": "Проблема N+1: запрос 1 получает N авторов, затем для каждого автора выполняется отдельный запрос книг — всего N+1 запросов."
+    },
+    {
+      "id": "q21-f10",
+      "type": "code",
+      "key": false,
+      "text": "Решение N+1 — JOIN FETCH в JPQL:\n```java\n@Query(\"select a from Author a join fetch a.books where a.id = :id\")\nAuthor findWithBooks(@Param(\"id\") Long id);\n```"
+    },
+    {
+      "id": "q21-f11",
+      "type": "other",
+      "key": false,
+      "text": "Решение N+1: @EntityGraph(attributePaths = \"books\")."
+    },
+    {
+      "id": "q21-f12",
+      "type": "other",
+      "key": false,
+      "text": "Решение N+1: @BatchSize(size = 20) / hibernate.default_batch_fetch_size."
+    },
+    {
+      "id": "q21-f13",
+      "type": "other",
+      "key": false,
+      "text": "Решение N+1: DTO-проекции для read-only сценариев."
+    },
+    {
+      "id": "q21-f14",
+      "type": "other",
+      "key": false,
+      "text": "Решение N+1: отключить EAGER на коллекциях."
+    },
+    {
+      "id": "q21-f15",
+      "type": "definition",
+      "key": false,
+      "text": "LazyInitializationException возникает при обращении к LAZY-связи после закрытия EntityManager/Session."
+    },
+    {
+      "id": "q21-f16",
+      "type": "other",
+      "key": false,
+      "text": "Решение LazyInitializationException: загрузить связь внутри транзакции."
+    },
+    {
+      "id": "q21-f17",
+      "type": "other",
+      "key": false,
+      "text": "Решение LazyInitializationException: JOIN FETCH."
+    },
+    {
+      "id": "q21-f18",
+      "type": "other",
+      "key": false,
+      "text": "Решение LazyInitializationException: DTO-проекция."
+    },
+    {
+      "id": "q21-f19",
+      "type": "other",
+      "key": false,
+      "text": "Решение LazyInitializationException: OpenEntityManagerInView (использовать осторожно)."
+    },
+    {
+      "id": "q21-f20",
+      "type": "definition",
+      "key": true,
+      "text": "Каскад в JPA означает: операция, применённая к родителю, применяется и к связанным сущностям."
+    },
+    {
+      "id": "q21-f21",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.PERSIST: persist() родителя → persist() детей."
+    },
+    {
+      "id": "q21-f22",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.MERGE: merge() родителя → merge() детей."
+    },
+    {
+      "id": "q21-f23",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.REMOVE: remove() родителя → remove() детей."
+    },
+    {
+      "id": "q21-f24",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.REFRESH: refresh() родителя → refresh() детей."
+    },
+    {
+      "id": "q21-f25",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.DETACH: detach() родителя → detach() детей."
+    },
+    {
+      "id": "q21-f26",
+      "type": "other",
+      "key": false,
+      "text": "CascadeType.ALL: все перечисленные каскадные операции."
+    },
+    {
+      "id": "q21-f27",
+      "type": "code",
+      "key": false,
+      "text": "Пример аннотации @OneToMany с cascade = CascadeType.ALL и orphanRemoval = true:\n```java\n@OneToMany(mappedBy = \"author\",\n           cascade = CascadeType.ALL,\n           orphanRemoval = true)\nprivate List<Book> books = new ArrayList<>();\n```"
+    },
+    {
+      "id": "q21-f28",
+      "type": "definition",
+      "key": false,
+      "text": "orphanRemoval = true удаляет дочернюю сущность, если её убрали из коллекции."
+    },
+    {
+      "id": "q21-f29",
+      "type": "comparison",
+      "key": false,
+      "text": "CascadeType.REMOVE срабатывает при удалении родителя, в отличие от orphanRemoval = true."
+    },
+    {
+      "id": "q21-f30",
+      "type": "list",
+      "key": false,
+      "text": "PERSIST/MERGE применяют для композиции «родитель владеет детьми»."
+    },
+    {
+      "id": "q21-f31",
+      "type": "list",
+      "key": false,
+      "text": "REMOVE применяют только для слабых сущностей, которые не используются отдельно."
+    },
+    {
+      "id": "q21-f32",
+      "type": "list",
+      "key": false,
+      "text": "ALL применяют для агрегатов, где дети не живут без родителя."
+    },
+    {
+      "id": "q21-f33",
+      "type": "list",
+      "key": false,
+      "text": "REMOVE/ALL не ставят на @ManyToMany и на связи с независимыми сущностями из-за риска массового удаления."
+    },
+    {
+      "id": "q21-f34",
+      "type": "code",
+      "key": false,
+      "text": "Пример сохранения автора с книгами при каскаде PERSIST:\n```java\nAuthor author = new Author(\"Ivan\");\nBook b1 = new Book(\"Java\");\nBook b2 = new Book(\"SQL\");\nauthor.addBook(b1);\nauthor.addBook(b2);\nem.persist(author); // благодаря PERSIST сохранятся и книги\n```"
+    }
+  ]
+}

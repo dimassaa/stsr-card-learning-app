@@ -1,0 +1,486 @@
+{
+  "q": 21,
+  "cards": [
+    {
+      "id": "q21-c01",
+      "type": "choice4",
+      "facts": [
+        "q21-f01"
+      ],
+      "level": 1,
+      "prompt": "Что означает стратегия загрузки FetchType.EAGER?",
+      "explain": "EAGER загружает связь сразу вместе с родителем, поэтому данные доступны немедленно; отложенная загрузка при обращении — это LAZY.",
+      "options": [
+        "Связь загружается сразу вместе с родителем",
+        "Связь загружается при первом обращении к ней",
+        "Связь загружается только при чтении с явным JOIN FETCH",
+        "Связь загружается отдельным запросом по требованию"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q21-c02",
+      "type": "input",
+      "facts": [
+        "q21-f01"
+      ],
+      "level": 2,
+      "prompt": "Какое значение FetchType загружает связь сразу вместе с родителем? (одно слово)",
+      "explain": "Это FetchType.EAGER; противоположная стратегия LAZY загружает связь при обращении через прокси.",
+      "accept": [
+        "EAGER"
+      ]
+    },
+    {
+      "id": "q21-c03",
+      "type": "choice4",
+      "facts": [
+        "q21-f02"
+      ],
+      "level": 1,
+      "prompt": "Что означает стратегия загрузки FetchType.LAZY?",
+      "explain": "LAZY использует прокси/коллекцию и загружает связь при первом обращении. Загрузка сразу с родителем — признак EAGER.",
+      "options": [
+        "Загрузка через прокси при первом обращении",
+        "Связь загружается сразу вместе с родителем",
+        "Связь загружается заранее, до первого обращения к ней",
+        "Загрузка выполняется только внутри транзакции"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q21-c04",
+      "type": "input",
+      "facts": [
+        "q21-f02"
+      ],
+      "level": 2,
+      "prompt": "Какое значение FetchType использует прокси/коллекцию и загружает связь при обращении? (одно слово)",
+      "explain": "Это FetchType.LAZY; EAGER загружает связь сразу вместе с родителем.",
+      "accept": [
+        "LAZY"
+      ]
+    },
+    {
+      "id": "q21-c05",
+      "type": "cloze",
+      "facts": [
+        "q21-f03",
+        "q21-f04"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в значениях FetchType по умолчанию для JPA.",
+      "explain": "По умолчанию @ManyToOne и @OneToOne — EAGER, а коллекции @OneToMany и @ManyToMany — LAZY.",
+      "text": "По умолчанию для @ManyToOne и @OneToOne используется {0}, а для коллекций @OneToMany и @ManyToMany — {1}.",
+      "blanks": [
+        "EAGER",
+        "LAZY"
+      ],
+      "bank": [
+        "EAGER",
+        "LAZY",
+        "не задано",
+        "SELECT",
+        "JOIN",
+        "CascadeType.ALL"
+      ]
+    },
+    {
+      "id": "q21-c06",
+      "type": "sort",
+      "facts": [
+        "q21-f05",
+        "q21-f06",
+        "q21-f07"
+      ],
+      "level": 2,
+      "prompt": "Разложите характеристики стратегий загрузки по группам EAGER и LAZY.",
+      "explain": "EAGER даёт сразу доступные данные, но несёт лишние запросы/данные, N+1 и декартово произведение. LAZY экономит память и запросы, но грозит LazyInitializationException вне сессии и неожиданными запросами.",
+      "groups": [
+        "EAGER",
+        "LAZY"
+      ],
+      "items": [
+        [
+          "Данные связи сразу доступны",
+          0
+        ],
+        [
+          "Лишние запросы/данные, N+1, декартово произведение",
+          0
+        ],
+        [
+          "Экономия памяти и запросов",
+          1
+        ],
+        [
+          "LazyInitializationException вне сессии",
+          1
+        ],
+        [
+          "Неожиданные запросы",
+          1
+        ],
+        [
+          "Загрузка при обращении через прокси",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q21-c07",
+      "type": "code_build",
+      "facts": [
+        "q21-f08"
+      ],
+      "level": 2,
+      "prompt": "Соберите фрагмент с явным указанием FetchType.LAZY для @ManyToOne и @OneToMany.",
+      "explain": "Сначала описывается сторона @ManyToOne с @JoinColumn(name = \"author_id\") и полем Author, затем обратная @OneToMany с mappedBy = \"author\" и fetch = FetchType.LAZY.",
+      "language": "java",
+      "answer": [
+        "@ManyToOne(fetch = FetchType.LAZY)\n",
+        "@JoinColumn(name = \"author_id\")\n",
+        "private Author author;\n\n",
+        "@OneToMany(mappedBy = \"author\", fetch = FetchType.LAZY)\n",
+        "private List<Book> books;"
+      ],
+      "extra": [
+        "@OneToMany(mappedBy = \"author\", fetch = FetchType.EAGER)\n",
+        "@ManyToOne(fetch = FetchType.EAGER)\n"
+      ]
+    },
+    {
+      "id": "q21-c08",
+      "type": "cloze",
+      "facts": [
+        "q21-f09",
+        "q21-f10"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании проблемы лишних запросов и одного из её решений.",
+      "explain": "При проблеме N+1 сначала получают N авторов, затем для каждого выполняют отдельный запрос книг; JOIN FETCH загружает связь одним запросом.",
+      "text": "Сначала одним запросом получают N авторов, затем для каждого автора выполняют отдельный запрос книг — всего {0} запросов. Одно из решений — {1} в JPQL.",
+      "blanks": [
+        "N+1",
+        "JOIN FETCH"
+      ],
+      "bank": [
+        "N+1",
+        "JOIN FETCH",
+        "N",
+        "1",
+        "JOIN",
+        "EntityGraph"
+      ]
+    },
+    {
+      "id": "q21-c09",
+      "type": "code_cloze",
+      "facts": [
+        "q21-f10"
+      ],
+      "level": 2,
+      "prompt": "Восстановите пропуск в JPQL-запросе, решающем проблему N+1.",
+      "explain": "Конструкция join fetch в JPQL подгружает связь a.books вместе с Author в одном запросе, устраняя N+1.",
+      "language": "java",
+      "code": "@Query(\"select a from Author a {0} a.books where a.id = :id\")\nAuthor findWithBooks(@Param(\"id\") Long id);",
+      "blanks": [
+        "join fetch"
+      ],
+      "bank": [
+        "join fetch",
+        "join",
+        "fetch",
+        "left join",
+        "select"
+      ]
+    },
+    {
+      "id": "q21-c10",
+      "type": "code_input",
+      "facts": [
+        "q21-f11"
+      ],
+      "level": 2,
+      "prompt": "Укажите аннотацию с аргументом, задающую граф загрузки для связи books, как в источнике.",
+      "explain": "В источнике решение N+1 записано как @EntityGraph(attributePaths = \"books\").",
+      "language": "java",
+      "accept": [
+        "@EntityGraph(attributePaths = \"books\")",
+        "@EntityGraph(attributePaths=\"books\")"
+      ]
+    },
+    {
+      "id": "q21-c11",
+      "type": "input",
+      "facts": [
+        "q21-f12"
+      ],
+      "level": 2,
+      "prompt": "Назовите аннотацию Hibernate для пакетной загрузки связей (в примере — с size = 20).",
+      "explain": "Это @BatchSize(size = 20); альтернативно в источнике указан параметр hibernate.default_batch_fetch_size.",
+      "accept": [
+        "@BatchSize",
+        "BatchSize",
+        "@BatchSize(size = 20)",
+        "BatchSize(size = 20)"
+      ]
+    },
+    {
+      "id": "q21-c12",
+      "type": "multi",
+      "facts": [
+        "q21-f11",
+        "q21-f12",
+        "q21-f13",
+        "q21-f14"
+      ],
+      "level": 2,
+      "prompt": "Какие решения проблемы N+1 перечислены в источнике?",
+      "explain": "В источнике среди решений N+1 есть также JOIN FETCH; из вариантов верны @EntityGraph(attributePaths = \"books\"), @BatchSize(size = 20) / hibernate.default_batch_fetch_size, DTO-проекции для read-only сценариев и отключение EAGER на коллекциях. Отключение транзакций и CascadeType.ALL к решениям N+1 не относятся.",
+      "options": [
+        "@EntityGraph(attributePaths = \"books\")",
+        "@BatchSize(size = 20) / hibernate.default_batch_fetch_size",
+        "DTO-проекции для read-only сценариев",
+        "Отключить EAGER на коллекциях",
+        "Отключить транзакции при чтении",
+        "Поставить CascadeType.ALL на коллекцию"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q21-c13",
+      "type": "cloze",
+      "facts": [
+        "q21-f15"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуск в описании причины исключения при работе с LAZY-связью.",
+      "explain": "LazyInitializationException возникает при обращении к LAZY-связи после закрытия EntityManager/Session.",
+      "text": "LazyInitializationException возникает при обращении к LAZY-связи после закрытия {0}.",
+      "blanks": [
+        "EntityManager/Session"
+      ],
+      "bank": [
+        "EntityManager/Session",
+        "транзакции",
+        "SessionFactory",
+        "ConnectionProvider"
+      ]
+    },
+    {
+      "id": "q21-c14",
+      "type": "multi",
+      "facts": [
+        "q21-f16",
+        "q21-f17",
+        "q21-f18",
+        "q21-f19"
+      ],
+      "level": 2,
+      "prompt": "Какие решения LazyInitializationException перечислены в источнике?",
+      "explain": "Источник предлагает загрузить связь внутри транзакции, JOIN FETCH, DTO и OpenEntityManagerInView (осторожно). Закрытие EntityManager до обращения к связи лишь провоцирует исключение, а обновление inverse-стороны не относится к загрузке.",
+      "options": [
+        "Загрузить LAZY-связь внутри транзакции",
+        "Использовать JOIN FETCH",
+        "Использовать DTO-проекцию",
+        "Использовать OpenEntityManagerInView (осторожно)",
+        "Закрыть EntityManager до обращения к связи",
+        "Обновить inverse-сторону связи"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "q21-c15",
+      "type": "choice4",
+      "facts": [
+        "q21-f20"
+      ],
+      "level": 1,
+      "prompt": "Что означает каскадная операция (CascadeType) в JPA?",
+      "explain": "Каскад распространяет операцию, применённую к родителю, на связанные сущности. Воздействие только на таблицу родителя или только на inverse-сторону противоречит источнику.",
+      "options": [
+        "Операция над родителем применяется к связанным сущностям",
+        "Операция над родителем затрагивает только его таблицу",
+        "Операция выполняется только при чтении связанных сущностей",
+        "Операция синхронизирует только inverse-сторону связи"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "q21-c16",
+      "type": "match",
+      "facts": [
+        "q21-f20",
+        "q21-f21",
+        "q21-f22",
+        "q21-f23",
+        "q21-f24",
+        "q21-f25"
+      ],
+      "level": 2,
+      "prompt": "Сопоставьте тип CascadeType с действием, которое он каскадирует с родителя на связанные сущности.",
+      "explain": "Каждый каскад повторяет одноимённую операцию на детях: PERSIST → persist(), MERGE → merge(), REMOVE → remove(), REFRESH → refresh(), DETACH → detach().",
+      "pairs": [
+        [
+          "CascadeType.PERSIST",
+          "persist() родителя → persist() детей"
+        ],
+        [
+          "CascadeType.MERGE",
+          "merge() родителя → merge() детей"
+        ],
+        [
+          "CascadeType.REMOVE",
+          "remove() родителя → remove() детей"
+        ],
+        [
+          "CascadeType.REFRESH",
+          "refresh() родителя → refresh() детей"
+        ],
+        [
+          "CascadeType.DETACH",
+          "detach() родителя → detach() детей"
+        ]
+      ]
+    },
+    {
+      "id": "q21-c17",
+      "type": "cloze",
+      "facts": [
+        "q21-f26"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в описании одного из типов CascadeType.",
+      "explain": "CascadeType.ALL объединяет все перечисленные каскады, включая DETACH.",
+      "text": "CascadeType.{0} включает все перечисленные каскадные операции: PERSIST, MERGE, REMOVE, REFRESH и {1}.",
+      "blanks": [
+        "ALL",
+        "DETACH"
+      ],
+      "bank": [
+        "ALL",
+        "DETACH",
+        "NONE",
+        "LAZY",
+        "PERSIST",
+        "EAGER"
+      ]
+    },
+    {
+      "id": "q21-c18",
+      "type": "code_build",
+      "facts": [
+        "q21-f27"
+      ],
+      "level": 2,
+      "prompt": "Соберите аннотацию @OneToMany с каскадом ALL и orphanRemoval = true.",
+      "explain": "Аннотация @OneToMany указывает mappedBy = \"author\", cascade = CascadeType.ALL и orphanRemoval = true, затем объявляется коллекция List<Book> с инициализацией ArrayList.",
+      "language": "java",
+      "answer": [
+        "@OneToMany(mappedBy = \"author\",\n",
+        "           cascade = CascadeType.ALL,\n",
+        "           orphanRemoval = true)\n",
+        "private List<Book> books = new ArrayList<>();"
+      ],
+      "extra": [
+        "           cascade = CascadeType.PERSIST,\n",
+        "           orphanRemoval = false)\n"
+      ]
+    },
+    {
+      "id": "q21-c19",
+      "type": "cloze",
+      "facts": [
+        "q21-f28",
+        "q21-f29"
+      ],
+      "level": 2,
+      "prompt": "Заполните пропуски в сравнении orphanRemoval и CascadeType.REMOVE.",
+      "explain": "orphanRemoval = true удаляет ребёнка, убранного из коллекции, а CascadeType.REMOVE срабатывает при удалении родителя.",
+      "text": "orphanRemoval = true удаляет дочернюю сущность, если её убрали из {0}; CascadeType.REMOVE срабатывает при удалении {1}.",
+      "blanks": [
+        "коллекции",
+        "родителя"
+      ],
+      "bank": [
+        "коллекции",
+        "родителя",
+        "сессии",
+        "ребёнка",
+        "таблицы",
+        "транзакции"
+      ]
+    },
+    {
+      "id": "q21-c20",
+      "type": "sort",
+      "facts": [
+        "q21-f30",
+        "q21-f31",
+        "q21-f32",
+        "q21-f33"
+      ],
+      "level": 2,
+      "prompt": "Разложите ситуации по подходящему режиму каскадирования согласно источнику.",
+      "explain": "PERSIST/MERGE — для композиции «родитель владеет детьми»; REMOVE — только для слабых сущностей; ALL — для агрегатов; на @ManyToMany и независимые сущности REMOVE/ALL не ставят из-за риска массового удаления.",
+      "groups": [
+        "PERSIST/MERGE",
+        "REMOVE",
+        "ALL",
+        "Нельзя ставить REMOVE/ALL"
+      ],
+      "items": [
+        [
+          "Композиция «родитель владеет детьми»",
+          0
+        ],
+        [
+          "Слабые сущности, которые не используются отдельно",
+          1
+        ],
+        [
+          "Агрегаты, где дети не живут без родителя",
+          2
+        ],
+        [
+          "@ManyToMany и связи с независимыми сущностями (риск массового удаления)",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "q21-c21",
+      "type": "code_build",
+      "facts": [
+        "q21-f34"
+      ],
+      "level": 2,
+      "prompt": "Соберите пример сохранения автора с книгами, где благодаря PERSIST сохранятся и книги.",
+      "explain": "Создаются Author и две книги, книги добавляются в коллекцию автора, а один вызов em.persist(author) благодаря каскаду PERSIST сохраняет и книги.",
+      "language": "java",
+      "answer": [
+        "Author author = new Author(\"Ivan\");\n",
+        "Book b1 = new Book(\"Java\");\n",
+        "Book b2 = new Book(\"SQL\");\n",
+        "author.addBook(b1);\n",
+        "author.addBook(b2);\n",
+        "em.persist(author); // благодаря PERSIST сохранятся и книги"
+      ],
+      "extra": [
+        "Book b3 = new Book(\"Java\");\n",
+        "em.merge(author); // благодаря MERGE сохранятся и книги\n"
+      ]
+    }
+  ]
+}

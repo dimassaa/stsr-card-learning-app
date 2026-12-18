@@ -1,0 +1,18 @@
+.agent-scratch/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.worktrees/
+
+# Generated offline bundle and source materials are local-only.
+dist/
+*.docx
+*.pdf
+content/**/*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,143 @@
+{
+ "q": 48,
+ "facts": [
+  {
+   "id": "q48-f01",
+   "type": "definition",
+   "key": true,
+   "text": "Docker Compose — инструмент для описания и запуска многоконтейнерного приложения в одном YAML-файле (`compose.yaml` или `docker-compose.yml`)."
+  },
+  {
+   "id": "q48-f02",
+   "type": "comparison",
+   "key": true,
+   "text": "Вместо десятков `docker run` — один `docker compose up`, общая сеть, порядок запуска, тома, переменные."
+  },
+  {
+   "id": "q48-f03",
+   "type": "definition",
+   "key": false,
+   "text": "Docker Compose декларативен, воспроизводим и удобен для локальной разработки/тестов."
+  },
+  {
+   "id": "q48-f04",
+   "type": "list",
+   "key": false,
+   "text": "Compose позволяет описать сервисы (контейнеры), их образы/сборку, порты, переменные, тома, зависимости."
+  },
+  {
+   "id": "q48-f05",
+   "type": "definition",
+   "key": false,
+   "text": "Compose поднимает всё одной командой."
+  },
+  {
+   "id": "q48-f06",
+   "type": "definition",
+   "key": false,
+   "text": "Compose создаёт общую сеть, чтобы сервисы видели друг друга по именам."
+  },
+  {
+   "id": "q48-f07",
+   "type": "list",
+   "key": false,
+   "text": "Compose управляет lifecycle: `up`, `down`, `restart`, `logs`, `ps`, `exec`."
+  },
+  {
+   "id": "q48-f08",
+   "type": "definition",
+   "key": false,
+   "text": "Compose используют в CI/локальной разработке для интеграционных тестов."
+  },
+  {
+   "id": "q48-f09",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: вместо многих команд, где легко ошибиться, — один YAML и одна команда."
+  },
+  {
+   "id": "q48-f10",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: сеть создаётся автоматически, а не вручную."
+  },
+  {
+   "id": "q48-f11",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: порядок запуска задаётся через `depends_on`/healthcheck, а не вручную."
+  },
+  {
+   "id": "q48-f12",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: конфигурация версионируется, а параметры `docker run` не сохраняются."
+  },
+  {
+   "id": "q48-f13",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: окружение воспроизводимо у всей команды, а вручную его сложно воспроизвести."
+  },
+  {
+   "id": "q48-f14",
+   "type": "comparison",
+   "key": false,
+   "text": "Преимущество Compose: тома и переменные задаются декларативно, а не вручную."
+  },
+  {
+   "id": "q48-f15",
+   "type": "list",
+   "key": true,
+   "text": "Современное имя файла Compose: `compose.yaml` (рекомендуется) или `compose.yml`."
+  },
+  {
+   "id": "q48-f16",
+   "type": "definition",
+   "key": false,
+   "text": "Историческое имя файла Compose: `docker-compose.yml` (поддерживается)."
+  },
+  {
+   "id": "q48-f17",
+   "type": "definition",
+   "key": false,
+   "text": "Формат Compose — YAML."
+  },
+  {
+   "id": "q48-f18",
+   "type": "list",
+   "key": false,
+   "text": "Верхний уровень Compose: `services`, `networks`, `volumes`, `configs`, `secrets`."
+  },
+  {
+   "id": "q48-f19",
+   "type": "definition",
+   "key": false,
+   "text": "Ключ `version` в новых версиях Compose не обязателен (Compose Spec)."
+  },
+  {
+   "id": "q48-f20",
+   "type": "code",
+   "key": false,
+   "text": "Пример `compose.yaml` для приложения и базы данных:\n```yaml\nservices:\n  app:\n    build: .\n    ports:\n      - \"8080:8080\"\n    environment:\n      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/demo\n      SPRING_DATASOURCE_USERNAME: postgres\n      SPRING_DATASOURCE_PASSWORD: postgres\n    depends_on:\n      db:\n        condition: service_healthy\n    networks:\n      - backend\n\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_DB: demo\n      POSTGRES_USER: postgres\n      POSTGRES_PASSWORD: postgres\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      timeout: 3s\n      retries: 5\n    networks:\n      - backend\n\nvolumes:\n  pgdata:\n\nnetworks:\n  backend:\n```"
+  },
+  {
+   "id": "q48-f21",
+   "type": "code",
+   "key": false,
+   "text": "Команды Docker Compose:\n```bash\ndocker compose up -d          # собрать и запустить в фоне\ndocker compose ps             # статус\ndocker compose logs -f app    # логи\ndocker compose exec app sh    # shell в контейнере\ndocker compose build          # пересобрать\ndocker compose down           # остановить и удалить контейнеры/сеть\ndocker compose down -v        # + удалить тома (осторожно)\ndocker compose restart\n```"
+  },
+  {
+   "id": "q48-f22",
+   "type": "list",
+   "key": false,
+   "text": "Ключевые возможности Compose: `build`/`image`, `ports`, `environment`/`env_file`, `volumes`, `networks`, `depends_on`, `healthcheck`, `restart`, `profiles`, `scale`, `configs`/`secrets`."
+  },
+  {
+   "id": "q48-f23",
+   "type": "definition",
+   "key": false,
+   "text": "Ограничение: Compose — для одного хоста; для кластера/продакшена — Kubernetes/Docker Swarm."
+  }
+ ]
+}

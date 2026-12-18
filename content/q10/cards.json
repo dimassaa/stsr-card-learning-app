@@ -1,0 +1,466 @@
+{
+ "q": 10,
+ "cards": [
+  {
+   "id": "q10-c01",
+   "type": "choice4",
+   "facts": [
+    "q10-f01"
+   ],
+   "level": 1,
+   "prompt": "Как расшифровывается аббревиатура JAXB?",
+   "explain": "JAXB — Java Architecture for XML Binding. Остальные расшифровки не соответствуют источнику.",
+   "options": [
+    "Java Architecture for XML Binding",
+    "Java API for XML Processing and Parsing",
+    "Java Advanced XML Binding Builder",
+    "Java Annotation-based XML Beans"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q10-c02",
+   "type": "cloze",
+   "facts": [
+    "q10-f01",
+    "q10-f02"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании JAXB.",
+   "explain": "JAXB — API маршаллинга Java-объектов в XML и обратно на основе аннотаций; точка входа — `JAXBContext`, преобразование выполняют `Marshaller`/`Unmarshaller`. Остальные варианты относятся к JSON, DOM или SAX.",
+   "text": "JAXB — API маршаллинга Java-объектов в {0} и обратно на основе {1}; точка входа — {2}, преобразование — {3} для marshal и {4} для unmarshal.",
+   "blanks": [
+    "XML",
+    "аннотаций",
+    "JAXBContext",
+    "Marshaller",
+    "Unmarshaller"
+   ],
+   "bank": [
+    "XML",
+    "аннотаций",
+    "JAXBContext",
+    "Marshaller",
+    "Unmarshaller",
+    "JSON",
+    "XMLStreamReader",
+    "ObjectMapper",
+    "DOM",
+    "SAX"
+   ]
+  },
+  {
+   "id": "q10-c03",
+   "type": "truefalse",
+   "facts": [
+    "q10-f02"
+   ],
+   "level": 1,
+   "prompt": "Точка входа JAXB — `JAXBContext`, а преобразование выполняют `Marshaller` и `Unmarshaller`.",
+   "explain": "Именно так описаны точка входа и объекты преобразования JAXB в источнике.",
+   "answer": true
+  },
+  {
+   "id": "q10-c04",
+   "type": "choice4",
+   "facts": [
+    "q10-f04"
+   ],
+   "level": 1,
+   "prompt": "С какой версии Java JAXB вынесен из JDK и подключается отдельной зависимостью?",
+   "explain": "С Java 11 JAXB вынесен из JDK и подключается отдельно как Jakarta XML Binding.",
+   "options": [
+    "С Java 11",
+    "С Java 8",
+    "С Java 9",
+    "С Java 17"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q10-c19",
+   "type": "input",
+   "facts": [
+    "q10-f04"
+   ],
+   "level": 2,
+   "prompt": "Какая отдельная зависимость указана в источнике для подключения JAXB с Java 11?",
+   "explain": "С Java 11 JAXB вынесен из JDK и подключается отдельной зависимостью — Jakarta XML Binding.",
+   "accept": [
+    "Jakarta XML Binding",
+    "Jakarta XML Binding (JAXB)",
+    "jakarta.xml.bind"
+   ]
+  },
+  {
+   "id": "q10-c05",
+   "type": "cloze",
+   "facts": [
+    "q10-f03"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о выборе API для XML.",
+   "explain": "JAXB удобен для полного чтения XML в объекты; большие документы обрабатывают потоковыми SAX/StAX, а для дерева используют DOM.",
+   "text": "JAXB удобен для {0} XML в объекты; для больших документов используют потоковые {1}, для дерева — {2}.",
+   "blanks": [
+    "полного чтения",
+    "SAX/StAX",
+    "DOM"
+   ],
+   "bank": [
+    "полного чтения",
+    "SAX/StAX",
+    "DOM",
+    "потокового чтения",
+    "JAXBContext",
+    "TypeToken",
+    "JsonNode",
+    "XSD"
+   ]
+  },
+  {
+   "id": "q10-c06",
+   "type": "truefalse",
+   "facts": [
+    "q10-f03"
+   ],
+   "level": 1,
+   "prompt": "Для больших XML-документов используют потоковые SAX/StAX, а для дерева — DOM; JAXB удобен для полного чтения XML в объекты.",
+   "explain": "Это прямое сравнение из источника: JAXB читает документ целиком в объекты, большие документы — через SAX/StAX, дерево — DOM.",
+   "answer": true
+  },
+  {
+   "id": "q10-c07",
+   "type": "match",
+   "facts": [
+    "q10-f05",
+    "q10-f06",
+    "q10-f07",
+    "q10-f08"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте назначение JAXB из списка и его описание.",
+   "explain": "JAXB отображает Java-классы на XML (аналог ORM для XML), выполняет marshal/unmarshal, работает со схемами XSD через `xjc` и валидацию, а также подходит при размещении XML целиком в памяти.",
+   "pairs": [
+    [
+     "Отображение Java-классов на XML",
+     "аналог ORM для XML"
+    ],
+    [
+     "Генерация XML из объектов и объектов из XML",
+     "marshal и unmarshal"
+    ],
+    [
+     "Работа со схемами XSD",
+     "генерация классов xjc, валидация"
+    ],
+    [
+     "Когда XML целиком помещается в память",
+     "нужен объектный доступ"
+    ]
+   ],
+   "extra": [
+    "потоковая обработка больших документов"
+   ]
+  },
+  {
+   "id": "q10-c08",
+   "type": "match",
+   "facts": [
+    "q10-f09",
+    "q10-f10",
+    "q10-f11",
+    "q10-f12"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации JAXB и их назначение.",
+   "explain": "`@XmlRootElement` задаёт корневой элемент, `@XmlType(propOrder)` — порядок элементов, `@XmlElement(name)` — имя элемента, `@XmlAttribute` — поле как атрибут.",
+   "pairs": [
+    [
+     "`@XmlRootElement(name = \"student\")`",
+     "корневой элемент"
+    ],
+    [
+     "`@XmlType(propOrder = {...})`",
+     "порядок элементов"
+    ],
+    [
+     "`@XmlElement(name = \"lang\")`",
+     "имя элемента"
+    ],
+    [
+     "`@XmlAttribute`",
+     "поле как атрибут"
+    ]
+   ],
+   "extra": [
+    "обёртка коллекции"
+   ]
+  },
+  {
+   "id": "q10-c09",
+   "type": "match",
+   "facts": [
+    "q10-f13",
+    "q10-f14",
+    "q10-f15",
+    "q10-f16"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации JAXB и их назначение.",
+   "explain": "`@XmlTransient` исключает поле, `@XmlElementWrapper` делает обёртку коллекции, `@XmlAccessorType(XmlAccessType.FIELD)` задаёт доступ по полям, `@XmlSeeAlso` указывает связанные классы.",
+   "pairs": [
+    [
+     "`@XmlTransient`",
+     "исключить поле"
+    ],
+    [
+     "`@XmlElementWrapper`",
+     "обёртка коллекции"
+    ],
+    [
+     "`@XmlAccessorType(XmlAccessType.FIELD)`",
+     "доступ по полям"
+    ],
+    [
+     "`@XmlSeeAlso`",
+     "связанные классы"
+    ]
+   ],
+   "extra": [
+    "имя элемента"
+   ]
+  },
+  {
+   "id": "q10-c10",
+   "type": "code_build",
+   "facts": [
+    "q10-f17",
+    "q10-f19"
+   ],
+   "level": 2,
+   "prompt": "Соберите класс `Student` из примера JAXB с аннотациями и обязательным конструктором (в порядке источника).",
+   "explain": "Класс помечен `@XmlRootElement` и `@XmlType` с порядком полей, `id` отдаётся как атрибут, `password` скрыт `@XmlTransient`, `language` выводится как `lang`; конструктор `public Student() {}` помечен обязательным.",
+   "language": "java",
+   "answer": [
+    "@XmlRootElement(name = \"Student\")\n@XmlType(propOrder = {\"name\", \"age\", \"language\"})\npublic class Student {\n",
+    "    private int id;\n    private String name;\n    private int age;\n    private String language;\n    private String password;\n\n",
+    "    public Student() {} // обязателен\n\n",
+    "    @XmlAttribute\n    public int getId() { return id; }\n\n",
+    "    @XmlTransient\n    public String getPassword() { return password; }\n\n",
+    "    @XmlElement(name = \"lang\")\n    public String getLanguage() { return language; }\n",
+    "    // геттеры/сеттеры\n}"
+   ],
+   "extra": [
+    "    @XmlElement(name = \"age\")\n    public int getAge() { return age; }\n",
+    "    @XmlAttribute\n    public String getName() { return name; }\n"
+   ]
+  },
+  {
+   "id": "q10-c12",
+   "type": "code_build",
+   "facts": [
+    "q10-f18"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример JAXB: marshal объекта `student` и unmarshal из файла `student.xml`.",
+   "explain": "Сначала через `JAXBContext` создаётся `Marshaller`, включается форматирование и объект пишется в файл, затем создаётся `Unmarshaller` и результат приводится к `Student`. Лишние фрагменты меняют порядок аргументов или используют `Marshaller` для чтения.",
+   "language": "java",
+   "answer": [
+    "// marshal\n",
+    "JAXBContext context = JAXBContext.newInstance(Student.class);\n",
+    "Marshaller marshaller = context.createMarshaller();\n",
+    "marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);\n",
+    "marshaller.marshal(student, new File(\"student.xml\"));\n\n",
+    "// unmarshal\n",
+    "Unmarshaller unmarshaller = context.createUnmarshaller();\n",
+    "Student restored = (Student) unmarshaller.unmarshal(new File(\"student.xml\"));"
+   ],
+   "extra": [
+    "marshaller.marshal(new File(\"student.xml\"), student);\n",
+    "Student restored = (Student) marshaller.unmarshal(new File(\"student.xml\"));\n"
+   ]
+  },
+  {
+   "id": "q10-c13",
+   "type": "sort",
+   "facts": [
+    "q10-f20",
+    "q10-f21",
+    "q10-f22",
+    "q10-f23"
+   ],
+   "level": 2,
+   "prompt": "Разложите характеристики XML-парсеров по API.",
+   "explain": "DOM строит дерево `Node` для небольшого XML с произвольным доступом; SAX даёт события push и потоковую обработку; StAX — события pull и удобнее SAX; JAXB читает документ целиком в POJO.",
+   "groups": [
+    "DOM",
+    "SAX",
+    "StAX",
+    "JAXB"
+   ],
+   "items": [
+    [
+     "модель — дерево `Node`",
+     0
+    ],
+    [
+     "модель — события, push",
+     1
+    ],
+    [
+     "модель — события, pull",
+     2
+    ],
+    [
+     "модель — объекты Java",
+     3
+    ],
+    [
+     "небольшой XML, нужен произвольный доступ",
+     0
+    ],
+    [
+     "большие документы, потоковая обработка",
+     1
+    ],
+    [
+     "большие документы, удобнее SAX",
+     2
+    ],
+    [
+     "полное чтение в POJO, интеграция с бизнес-логикой",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "q10-c14",
+   "type": "cloze",
+   "facts": [
+    "q10-f24",
+    "q10-f25",
+    "q10-f26",
+    "q10-f27",
+    "q10-f28"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски: методы обработчика SAX в порядке, указанном в источнике.",
+   "explain": "Обработчик SAX реализует в этом порядке `startDocument`, `startElement`, `characters`, `endElement`, `endDocument`. Остальные элементы банка относятся к DOM/StAX или streaming API (Jackson).",
+   "text": "Обработчик SAX реализует методы: `{0}`, `{1}`, `{2}`, `{3}`, `{4}`.",
+   "blanks": [
+    "startDocument",
+    "startElement",
+    "characters",
+    "endElement",
+    "endDocument"
+   ],
+   "bank": [
+    "startDocument",
+    "startElement",
+    "characters",
+    "endElement",
+    "endDocument",
+    "getNodeName",
+    "getChildNodes",
+    "getTextContent",
+    "XMLStreamReader",
+    "writeStartObject"
+   ]
+  },
+  {
+   "id": "q10-c15",
+   "type": "input",
+   "facts": [
+    "q10-f29"
+   ],
+   "level": 2,
+   "prompt": "Какой моделью событий характеризуется SAX: события приходят от парсера?",
+   "explain": "SAX — модель push: события приходят от парсера. StAX — модель pull, где приложение само запрашивает события.",
+   "accept": [
+    "push",
+    "push-модель",
+    "push модель",
+    "модель push"
+   ]
+  },
+  {
+   "id": "q10-c16",
+   "type": "code_input",
+   "facts": [
+    "q10-f30"
+   ],
+   "level": 2,
+   "prompt": "Какой интерфейс StAX приложение использует для самостоятельного запроса событий?",
+   "explain": "В StAX приложение само запрашивает события через `XMLStreamReader` (модель pull).",
+   "language": "java",
+   "accept": [
+    "XMLStreamReader"
+   ]
+  },
+  {
+   "id": "q10-c17",
+   "type": "multi",
+   "facts": [
+    "q10-f31",
+    "q10-f32",
+    "q10-f33",
+    "q10-f34"
+   ],
+   "level": 2,
+   "prompt": "Какие методы названы для работы с DOM-деревом?",
+   "explain": "Для DOM в источнике перечислены `getNodeName`, `getChildNodes`, `getAttributes`, `getTextContent`. Остальные варианты относятся к StAX или JAXB/streaming.",
+   "options": [
+    "`getNodeName`",
+    "`getChildNodes`",
+    "`getAttributes`",
+    "`getTextContent`",
+    "`XMLStreamReader`",
+    "`writeStartObject`",
+    "`createMarshaller`"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q10-c18",
+   "type": "match",
+   "facts": [
+    "q10-f35",
+    "q10-f36",
+    "q10-f37",
+    "q10-f38",
+    "q10-f39"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте пункты интеграции XML-парсеров в ПО с их содержанием.",
+   "explain": "Адаптер инкапсулирует парсер и отдаёт DTO; валидация проверяет XSD через `SchemaFactory`; API выбирают по размеру; безопасность требует отключить XXE и DTD; современная альтернатива — Jackson XML (`XmlMapper`), а в Jakarta EE JAXB доступен как `jakarta.xml.bind`.",
+   "pairs": [
+    [
+     "Слой интеграции/адаптер",
+     "парсер инкапсулируется в отдельном классе/сервисе, бизнес-логика получает готовые DTO"
+    ],
+    [
+     "Валидация",
+     "XSD перед разбором (`SchemaFactory`), обработка ошибок"
+    ],
+    [
+     "Выбор API по размеру",
+     "маленькие файлы — DOM/JAXB; большие/потоковые — SAX/StAX"
+    ],
+    [
+     "Безопасность",
+     "отключать внешние сущности (XXE): `XMLConstants.FEATURE_SECURE_PROCESSING`, запрет DTD"
+    ],
+    [
+     "Современный вариант",
+     "Jackson XML (`XmlMapper`) как альтернатива JAXB; JAXB в Jakarta EE — `jakarta.xml.bind`"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+  "q": 43,
+  "facts": [
+    {
+      "id": "q43-f01",
+      "type": "definition",
+      "key": true,
+      "text": "Spring Data JPA — абстракция над JPA, которая генерирует реализации репозиториев по интерфейсам: CRUD, пагинация, сортировка, запросы по именам методов, `@Query`."
+    },
+    {
+      "id": "q43-f02",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Data JPA сканирует интерфейсы-репозитории и создаёт их реализации."
+    },
+    {
+      "id": "q43-f03",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Data JPA реализует CRUD без boilerplate."
+    },
+    {
+      "id": "q43-f04",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Data JPA генерирует запросы из имён методов, например `findByLastNameAndAgeGreaterThan`."
+    },
+    {
+      "id": "q43-f05",
+      "type": "list",
+      "key": false,
+      "text": "Spring Data JPA поддерживает `@Query` (JPQL/native)."
+    },
+    {
+      "id": "q43-f06",
+      "type": "list",
+      "key": false,
+      "text": "Spring Data JPA поддерживает пагинацию и сортировку."
+    },
+    {
+      "id": "q43-f07",
+      "type": "list",
+      "key": false,
+      "text": "Spring Data JPA поддерживает аудит (`@CreatedDate`, `@LastModifiedDate`)."
+    },
+    {
+      "id": "q43-f08",
+      "type": "list",
+      "key": false,
+      "text": "Spring Data JPA поддерживает `Example`-запросы."
+    },
+    {
+      "id": "q43-f09",
+      "type": "definition",
+      "key": false,
+      "text": "Spring Data JPA интегрируется с транзакциями Spring."
+    },
+    {
+      "id": "q43-f10",
+      "type": "code",
+      "key": false,
+      "text": "Maven-зависимость Spring Data JPA:\n```xml\n<dependency>\n  <groupId>org.springframework.boot</groupId>\n  <artifactId>spring-boot-starter-data-jpa</artifactId>\n</dependency>\n```"
+    },
+    {
+      "id": "q43-f11",
+      "type": "code",
+      "key": false,
+      "text": "Пример репозитория Spring Data JPA:\n```java\npublic interface UserRepository extends JpaRepository<User, Long> {\n    List<User> findByLastName(String lastName);\n    Optional<User> findByEmailIgnoreCase(String email);\n    Page<User> findByActiveTrue(Pageable pageable);\n\n    @Query(\"select u from User u where u.age > :age\")\n    List<User> findOlderThan(@Param(\"age\") int age);\n\n    @Modifying\n    @Query(\"update User u set u.active = false where u.lastLogin < :date\")\n    int deactivateInactive(@Param(\"date\") LocalDate date);\n}\n```"
+    },
+    {
+      "id": "q43-f12",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по роли: Hibernate — ORM-реализация JPA, Spring Data JPA — абстракция над JPA."
+    },
+    {
+      "id": "q43-f13",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по API: Hibernate — `Session`, `EntityManager`, HQL; Spring Data JPA — интерфейсы репозиториев."
+    },
+    {
+      "id": "q43-f14",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по CRUD: Hibernate — вручную/`Session`; Spring Data JPA — автоматически."
+    },
+    {
+      "id": "q43-f15",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по запросам: Hibernate — HQL/Criteria/native; Spring Data JPA — derived queries, `@Query`, Criteria."
+    },
+    {
+      "id": "q43-f16",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по конфигурации: Hibernate — `SessionFactory`, диалект; Spring Data JPA — Boot autoconfig, `spring.jpa.*`."
+    },
+    {
+      "id": "q43-f17",
+      "type": "comparison",
+      "key": false,
+      "text": "Сравнение по применению: Hibernate — тонкий контроль, сложный ORM; Spring Data JPA — стандартный слой данных."
+    },
+    {
+      "id": "q43-f18",
+      "type": "definition",
+      "key": true,
+      "text": "Spring Data JPA использует Hibernate как провайдер (по умолчанию), но может работать с EclipseLink и др.; это надстройка, а не замена."
+    },
+    {
+      "id": "q43-f19",
+      "type": "code",
+      "key": false,
+      "text": "Объявление интерфейса CrudRepository:\n```java\npublic interface CrudRepository<T, ID> extends Repository<T, ID> {\n    <S extends T> S save(S entity);\n    <S extends T> Iterable<S> saveAll(Iterable<S> entities);\n    Optional<T> findById(ID id);\n    boolean existsById(ID id);\n    Iterable<T> findAll();\n    Iterable<T> findAllById(Iterable<ID> ids);\n    long count();\n    void deleteById(ID id);\n    void delete(T entity);\n    void deleteAllById(Iterable<? extends ID> ids);\n    void deleteAll(Iterable<? extends T> entities);\n    void deleteAll();\n}\n```"
+    },
+    {
+      "id": "q43-f20",
+      "type": "code",
+      "key": false,
+      "text": "Объявление интерфейса JpaRepository:\n```java\npublic interface JpaRepository<T, ID> extends ListCrudRepository<T, ID>,\n        ListPagingAndSortingRepository<T, ID>, QueryByExampleExecutor<T> {\n    void flush();\n    <S extends T> S saveAndFlush(S entity);\n    <S extends T> List<S> saveAllAndFlush(Iterable<S> entities);\n    void deleteAllInBatch(Iterable<T> entities);\n    void deleteAllByIdInBatch(Iterable<ID> ids);\n    void deleteAllInBatch();\n    T getReferenceById(ID id); // ранее getOne\n    List<T> findAll();\n    List<T> findAll(Sort sort);\n    Page<T> findAll(Pageable pageable);\n    <S extends T> List<S> findAll(Example<S> example);\n    long count();\n}\n```"
+    },
+    {
+      "id": "q43-f21",
+      "type": "comparison",
+      "key": true,
+      "text": "Разница: `CrudRepository` — минимальный CRUD; `JpaRepository` — JPA-специфичные `flush`, batch-удаление, `getReferenceById`, пагинация/сортировка, `Example`."
+    },
+    {
+      "id": "q43-f22",
+      "type": "definition",
+      "key": false,
+      "text": "В современных версиях `ListCrudRepository` возвращает `List`, а не `Iterable`."
+    },
+    {
+      "id": "q43-f23",
+      "type": "other",
+      "key": false,
+      "text": "Интерфейс репозитория размещают в domain/data слое."
+    },
+    {
+      "id": "q43-f24",
+      "type": "other",
+      "key": false,
+      "text": "За транзакции отвечает сервис."
+    },
+    {
+      "id": "q43-f25",
+      "type": "other",
+      "key": false,
+      "text": "Entity не возвращают в API."
+    },
+    {
+      "id": "q43-f26",
+      "type": "other",
+      "key": false,
+      "text": "Для сложных выборок используют `@Query`/DTO-проекции."
+    },
+    {
+      "id": "q43-f27",
+      "type": "other",
+      "key": false,
+      "text": "Для update/delete применяют `@Modifying` + `@Transactional`."
+    }
+  ]
+}

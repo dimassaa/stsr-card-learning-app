@@ -1,0 +1,463 @@
+{
+ "q": 40,
+ "cards": [
+  {
+   "id": "q40-c01",
+   "type": "choice4",
+   "facts": [
+    "q40-f01"
+   ],
+   "level": 1,
+   "prompt": "Что такое контроллер в Spring MVC?",
+   "options": [
+    "класс с `@Controller` или `@RestController`",
+    "класс с `@Service`, содержащий бизнес-логику приложения",
+    "интерфейс репозитория для доступа к базе данных",
+    "XML-дескриптор, связывающий URL с сервлетами"
+   ],
+   "answer": 0,
+   "explain": "Контроллер — класс с `@Controller` (возвращает view) или `@RestController` (возвращает тело). `@Service` содержит бизнес-логику, репозиторий работает с данными, а XML-дескриптор — не контроллер."
+  },
+  {
+   "id": "q40-c02",
+   "type": "cloze",
+   "facts": [
+    "q40-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в определении видов контроллеров.",
+   "text": "Контроллер — класс с `@Controller` (возвращает {0}) или `@RestController` (возвращает {1} ответа).",
+   "blanks": [
+    "view",
+    "тело"
+   ],
+   "bank": [
+    "view",
+    "тело",
+    "сессию",
+    "cookie",
+    "транзакцию",
+    "заголовок"
+   ],
+   "explain": "`@Controller` возвращает view, а `@RestController` — тело ответа; сессия, cookie, транзакция и заголовок не являются тем, что возвращает контроллер в этом определении."
+  },
+  {
+   "id": "q40-c03",
+   "type": "match",
+   "facts": [
+    "q40-f02",
+    "q40-f03",
+    "q40-f04"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации контроллеров с их назначением.",
+   "pairs": [
+    [
+     "`@Controller`",
+     "MVC-контроллер: имя view / `ModelAndView`"
+    ],
+    [
+     "`@RestController`",
+     "REST-контроллер (`@Controller` + `@ResponseBody`): объект → JSON/XML"
+    ],
+    [
+     "`@ControllerAdvice`",
+     "глобальные обработчики/`@ModelAttribute`"
+    ]
+   ],
+   "extra": [
+    "результаты валидации",
+    "часть URL (`/users/{id}`)"
+   ],
+   "explain": "`@Controller` возвращает view/`ModelAndView`, `@RestController` объединяет `@Controller` и `@ResponseBody` и возвращает объект в JSON/XML, а `@ControllerAdvice` задаёт глобальные обработчики. Результаты валидации и часть URL — не виды контроллеров."
+  },
+  {
+   "id": "q40-c04",
+   "type": "sort",
+   "facts": [
+    "q40-f06",
+    "q40-f07",
+    "q40-f08",
+    "q40-f09"
+   ],
+   "level": 2,
+   "prompt": "Распределите способы привязки контроллера к контексту.",
+   "groups": [
+    "Component scan",
+    "`@Bean` в `@Configuration`",
+    "XML",
+    "Регистрация в `DispatcherServlet` context (Boot автоматически)"
+   ],
+   "items": [
+    [
+     "класс в сканируемом пакете и подпакетах",
+     0
+    ],
+    [
+     "явное создание методом с `@Bean`",
+     1
+    ],
+    [
+     "`<bean class=\"...\">`",
+     2
+    ],
+    [
+     "регистрация в контексте `DispatcherServlet`",
+     3
+    ]
+   ],
+   "explain": "Component scan находит классы в пакете и подпакетах, `@Bean` в `@Configuration` создаёт бин явно, XML использует `<bean class=\"...\">`, а в контекст `DispatcherServlet` Boot регистрирует контроллер автоматически."
+  },
+  {
+   "id": "q40-c05",
+   "type": "code_build",
+   "facts": [
+    "q40-f05"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите MVC-контроллер `UserController` для `/users` из предложенных фрагментов.",
+   "answer": [
+    "@Controller\n@RequestMapping(\"/users\")\npublic class UserController {\n\n    private final UserService service;\n",
+    "\n    // конструкторная инъекция — рекомендуемый способ\n    public UserController(UserService service) {\n        this.service = service;\n    }\n\n",
+    "    @GetMapping\n    public String list(Model model) {\n        model.addAttribute(\"users\", service.findAll());\n        return \"users/list\"; // → шаблон\n    }\n",
+    "\n    @GetMapping(\"/{id}\")\n    public String view(@PathVariable Long id, Model model) {\n        model.addAttribute(\"user\", service.findById(id));\n        return \"users/view\";\n    }\n",
+    "\n    @PostMapping\n    public String create(@ModelAttribute UserForm form) {\n        service.create(form);\n        return \"redirect:/users\"; // PRG\n    }\n}"
+   ],
+   "extra": [
+    "    @PostMapping\n    public String create(@ModelAttribute UserForm form) {\n        service.create(form);\n        return \"users/list\";\n    }\n",
+    "    @GetMapping(\"/{id}\")\n    public String view(@PathVariable Long id) {\n        model.addAttribute(\"user\", service.findById(id));\n        return \"users/view\";\n    }\n"
+   ],
+   "explain": "Класс помечен `@Controller` и `@RequestMapping(\"/users\")`, зависимости внедряются через конструктор; методы `list`, `view` и `create` возвращают имена шаблонов и `redirect:/users` (PRG). Фрагменты с возвратом `users/list` из `create` или без `Model` в `view` не соответствуют примеру."
+  },
+  {
+   "id": "q40-c06",
+   "type": "code_cloze",
+   "facts": [
+    "q40-f05"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в MVC-контроллере.",
+   "code": "@Controller\n@RequestMapping(\"/users\")\npublic class UserController {\n\n    private final UserService service;\n\n    // конструкторная инъекция — рекомендуемый способ\n    public UserController(UserService service) {\n        this.service = service;\n    }\n\n    @GetMapping\n    public String list(Model model) {\n        model.addAttribute(\"users\", service.findAll());\n        return {0}; // → шаблон\n    }\n\n    @GetMapping(\"/{id}\")\n    public String view(@PathVariable Long id, Model model) {\n        model.addAttribute(\"user\", service.findById(id));\n        return {1};\n    }\n\n    @PostMapping\n    public String create(@ModelAttribute UserForm form) {\n        service.create(form);\n        return {2}; // PRG\n    }\n}",
+   "blanks": [
+    "\"users/list\"",
+    "\"users/view\"",
+    "\"redirect:/users\""
+   ],
+   "bank": [
+    "\"users/list\"",
+    "\"users/view\"",
+    "\"redirect:/users\"",
+    "\"users/create\"",
+    "\"redirect:/users/new\"",
+    "\"index\"",
+    "\"users\""
+   ],
+   "explain": "Методы возвращают имена шаблонов `users/list` и `users/view`, а после создания — редирект `redirect:/users` (PRG); остальные строки не встречаются в примере."
+  },
+  {
+   "id": "q40-c07",
+   "type": "code_input",
+   "facts": [
+    "q40-f16",
+    "q40-f05"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Какой аннотацией параметр метода контроллера связывается с полями формы?",
+   "accept": [
+    "@ModelAttribute"
+   ],
+   "explain": "Параметр `create(@ModelAttribute UserForm form)` связывает поля формы с объектом `UserForm`; затем сервис сохраняет форму и метод возвращает `redirect:/users`."
+  },
+  {
+   "id": "q40-c08",
+   "type": "code_build",
+   "facts": [
+    "q40-f10"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите класс `WebConfig` с явным созданием контроллера через `@Bean`.",
+   "answer": [
+    "@Configuration\n",
+    "public class WebConfig {\n",
+    "    @Bean\n",
+    "    public UserController userController(UserService service) {\n",
+    "        return new UserController(service);\n",
+    "    }\n}"
+   ],
+   "extra": [
+    "@RestController\n",
+    "        return new UserController();\n"
+   ],
+   "explain": "Класс помечается `@Configuration`, метод с `@Bean` принимает `UserService` и возвращает `new UserController(service)`; `@RestController` и вызов конструктора без сервиса в примере не используются."
+  },
+  {
+   "id": "q40-c09",
+   "type": "code_cloze",
+   "facts": [
+    "q40-f10"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в классе `WebConfig`.",
+   "code": "{0}\npublic class WebConfig {\n    {1}\n    public UserController userController(UserService service) {\n        return new UserController(service);\n    }\n}",
+   "blanks": [
+    "@Configuration",
+    "@Bean"
+   ],
+   "bank": [
+    "@Configuration",
+    "@Bean",
+    "@Service",
+    "@Component",
+    "@RestController",
+    "@ControllerAdvice"
+   ],
+   "explain": "Класс помечается `@Configuration`, а метод создания бина — `@Bean`; аннотации `@Service`, `@Component` и `@RestController` в примере не используются."
+  },
+  {
+   "id": "q40-c10",
+   "type": "match",
+   "facts": [
+    "q40-f11",
+    "q40-f12",
+    "q40-f13",
+    "q40-f14",
+    "q40-f15"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации привязки параметров с источником значения.",
+   "pairs": [
+    [
+     "`@PathVariable`",
+     "часть URL (`/users/{id}`)"
+    ],
+    [
+     "`@RequestParam`",
+     "query/form параметр (`?page=1`)"
+    ],
+    [
+     "`@RequestBody`",
+     "тело запроса (JSON → объект, Jackson)"
+    ],
+    [
+     "`@RequestHeader`",
+     "заголовок"
+    ],
+    [
+     "`@CookieValue`",
+     "cookie"
+    ]
+   ],
+   "extra": [
+    "поля формы → объект",
+    "результаты валидации"
+   ],
+   "explain": "`@PathVariable` берёт часть URL, `@RequestParam` — query/form-параметр, `@RequestBody` — тело запроса, `@RequestHeader` — заголовок, `@CookieValue` — cookie. Поля формы и результаты валидации относятся к `@ModelAttribute` и `BindingResult`."
+  },
+  {
+   "id": "q40-c11",
+   "type": "match",
+   "facts": [
+    "q40-f16",
+    "q40-f17",
+    "q40-f18"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации и объект с их назначением.",
+   "pairs": [
+    [
+     "`@ModelAttribute`",
+     "поля формы → объект"
+    ],
+    [
+     "`@Valid`",
+     "валидация Bean Validation"
+    ],
+    [
+     "`BindingResult`",
+     "результаты валидации"
+    ]
+   ],
+   "extra": [
+    "часть URL (`/users/{id}`)",
+    "тело запроса (JSON → объект, Jackson)"
+   ],
+   "explain": "`@ModelAttribute` связывает поля формы с объектом, `@Valid` запускает Bean Validation, а `BindingResult` хранит результаты валидации. Часть URL и тело запроса привязывают другие аннотации."
+  },
+  {
+   "id": "q40-c12",
+   "type": "code_build",
+   "facts": [
+    "q40-f19"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите пример метода поиска с `@RequestParam` для `POST /search` из фрагментов.",
+   "answer": [
+    "@PostMapping(\"/search\")\n",
+    "public List<UserDto> search(@RequestParam String q,\n",
+    "                            @RequestParam(defaultValue = \"0\") int page) {\n",
+    "    return service.search(q, page);\n",
+    "}"
+   ],
+   "extra": [
+    "@GetMapping(\"/search\")\n",
+    "                            @RequestParam(defaultValue = \"10\") int page) {\n"
+   ],
+   "explain": "Метод обрабатывает POST `/search`, принимает обязательный `q` и `page` со значением по умолчанию `0`, затем возвращает `service.search(q, page)`; `@GetMapping` и значение по умолчанию `10` не соответствуют примеру."
+  },
+  {
+   "id": "q40-c13",
+   "type": "code_cloze",
+   "facts": [
+    "q40-f19"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в примере метода поиска, обрабатывающего `POST /search`.",
+   "code": "{0}(\"/search\")\npublic List<UserDto> search({1} String q,\n                            @RequestParam(defaultValue = \"0\") int page) {\n    return {2};\n}",
+   "blanks": [
+    "@PostMapping",
+    "@RequestParam",
+    "service.search(q, page)"
+   ],
+   "bank": [
+    "@PostMapping",
+    "@RequestParam",
+    "service.search(q, page)",
+    "@GetMapping",
+    "@RequestBody",
+    "service.findAll()",
+    "service.findById(q)"
+   ],
+   "explain": "Поиск объявлен как `@PostMapping(\"/search\")`, параметр `q` привязан через `@RequestParam`, а метод возвращает `service.search(q, page)`; `@GetMapping` и `service.findAll()` не соответствуют примеру."
+  },
+  {
+   "id": "q40-c14",
+   "type": "code_build",
+   "facts": [
+    "q40-f20"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите глобальный обработчик исключений из фрагментов.",
+   "answer": [
+    "@RestControllerAdvice\n",
+    "public class GlobalExceptionHandler {\n",
+    "    @ExceptionHandler(NotFoundException.class)\n",
+    "    public ResponseEntity<ErrorDto> notFound(NotFoundException e) {\n",
+    "        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n",
+    "            .body(new ErrorDto(e.getMessage()));\n",
+    "    }\n}"
+   ],
+   "extra": [
+    "@ControllerAdvice\n",
+    "        return ResponseEntity.status(HttpStatus.BAD_REQUEST)\n"
+   ],
+   "explain": "Класс помечается `@RestControllerAdvice`, метод обрабатывает `NotFoundException` через `@ExceptionHandler` и возвращает `404` с `ErrorDto`; `@ControllerAdvice` и `400 BAD_REQUEST` в примере отсутствуют."
+  },
+  {
+   "id": "q40-c15",
+   "type": "code_cloze",
+   "facts": [
+    "q40-f20"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуск в глобальном обработчике исключений.",
+   "code": "@RestControllerAdvice\npublic class GlobalExceptionHandler {\n    @ExceptionHandler(NotFoundException.class)\n    public ResponseEntity<ErrorDto> notFound(NotFoundException e) {\n        return ResponseEntity.status({0})\n            .body(new ErrorDto(e.getMessage()));\n    }\n}",
+   "blanks": [
+    "HttpStatus.NOT_FOUND"
+   ],
+   "bank": [
+    "HttpStatus.NOT_FOUND",
+    "HttpStatus.BAD_REQUEST",
+    "HttpStatus.OK",
+    "HttpStatus.NO_CONTENT",
+    "HttpStatus.CREATED"
+   ],
+   "explain": "При `NotFoundException` пример возвращает статус `HttpStatus.NOT_FOUND` (404); остальные статусы относятся к другим ситуациям и в примере не указаны."
+  },
+  {
+   "id": "q40-c16",
+   "type": "code_input",
+   "facts": [
+    "q40-f20"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Какой аннотацией помечается метод — обработчик конкретного исключения в `GlobalExceptionHandler`?",
+   "accept": [
+    "@ExceptionHandler",
+    "@ExceptionHandler(NotFoundException.class)"
+   ],
+   "explain": "В примере метод `notFound` помечен `@ExceptionHandler(NotFoundException.class)`, а класс — `@RestControllerAdvice`."
+  },
+  {
+   "id": "q40-c17",
+   "type": "multi",
+   "facts": [
+    "q40-f21",
+    "q40-f22",
+    "q40-f23",
+    "q40-f24"
+   ],
+   "level": 2,
+   "prompt": "Какие правила соблюдаются при создании контроллера?",
+   "options": [
+    "Контроллер тонкий: приём запроса, валидация, вызов сервиса, ответ.",
+    "Бизнес-логика вынесена в сервисы.",
+    "`EntityManager` не внедряют в контроллер.",
+    "Вместо entity контроллер возвращает DTO.",
+    "Контроллер содержит бизнес-логику и сам обращается к базе данных приложения.",
+    "В контроллер внедряют `EntityManager` для доступа к данным.",
+    "Контроллер возвращает entity напрямую."
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Контроллер должен быть тонким: приём запроса, валидация, вызов сервиса и формирование ответа; бизнес-логика — в сервисах, `EntityManager` в контроллер не внедряют, а entity заменяют DTO."
+  },
+  {
+   "id": "q40-c18",
+   "type": "choice4",
+   "facts": [
+    "q40-f21"
+   ],
+   "level": 1,
+   "prompt": "Каким должен быть контроллер по правилам проектирования?",
+   "options": [
+    "тонким: приём запроса, валидация, вызов сервиса, формирование ответа",
+    "толстым: бизнес-логика и прямой доступ к данным внутри контроллера",
+    "работающим без сервисов: контроллер сам напрямую использует `EntityManager`",
+    "возвращающим entity напрямую вместо DTO"
+   ],
+   "answer": 0,
+   "explain": "Контроллер должен быть тонким: он принимает запрос, валидирует, вызывает сервис и формирует ответ. Бизнес-логика остаётся в сервисах, `EntityManager` в контроллер не внедряют, а entity заменяют DTO."
+  },
+  {
+   "id": "q40-c19",
+   "type": "input",
+   "facts": [
+    "q40-f25"
+   ],
+   "level": 2,
+   "prompt": "Какой способ внедрения зависимости в контроллер считается рекомендуемым?",
+   "accept": [
+    "конструктор",
+    "через конструктор",
+    "конструкторная инъекция",
+    "инъекция через конструктор",
+    "внедрение через конструктор"
+   ],
+   "explain": "В `UserController` зависимость `UserService` передаётся через конструктор; в примере это отмечено как рекомендуемый способ (конструкторная инъекция)."
+  }
+ ]
+}

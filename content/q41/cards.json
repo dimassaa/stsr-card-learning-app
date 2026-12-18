@@ -1,0 +1,523 @@
+{
+ "q": 41,
+ "cards": [
+  {
+   "id": "q41-c01",
+   "type": "choice4",
+   "facts": [
+    "q41-f01"
+   ],
+   "level": 1,
+   "prompt": "Что связывает аннотация `@RequestMapping`?",
+   "options": [
+    "URL, HTTP-метод, заголовки, параметры и типы контента",
+    "только URL и имя view-шаблона, который возвращает контроллер",
+    "транзакции, уровни изоляции и блокировки БД",
+    "только HTTP-метод и тело запроса без URL"
+   ],
+   "answer": 0,
+   "explain": "`@RequestMapping` связывает с классом/методом контроллера URL, HTTP-метод, заголовки, параметры и типы контента. Варианты про view, транзакции и «только метод и тело» неполны или неверны."
+  },
+  {
+   "id": "q41-c02",
+   "type": "cloze",
+   "facts": [
+    "q41-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в описании `@RequestMapping`.",
+   "text": "`@RequestMapping` связывает URL, HTTP-метод, {0}, параметры и {1} с классом/методом контроллера.",
+   "blanks": [
+    "заголовки",
+    "типы контента"
+   ],
+   "bank": [
+    "заголовки",
+    "типы контента",
+    "cookies",
+    "сессии",
+    "транзакции",
+    "роли"
+   ],
+   "explain": "`@RequestMapping` связывает URL, HTTP-метод, заголовки, параметры и типы контента; cookies и сессии здесь не перечисляются как связываемые атрибуты."
+  },
+  {
+   "id": "q41-c03",
+   "type": "multi",
+   "facts": [
+    "q41-f02",
+    "q41-f11",
+    "q41-f12",
+    "q41-f13",
+    "q41-f14"
+   ],
+   "level": 2,
+   "prompt": "Какие аннотации являются специализированными вариантами `@RequestMapping`?",
+   "options": [
+    "`@GetMapping`",
+    "`@PostMapping`",
+    "`@PutMapping`",
+    "`@PatchMapping`",
+    "`@Bean`",
+    "`@Service`",
+    "`@Transactional`"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "`@GetMapping`, `@PostMapping`, `@PutMapping`, `@PatchMapping` (как и `@DeleteMapping`) — специализированные варианты `@RequestMapping`; `@Bean`, `@Service` и `@Transactional` к маршрутизации не относятся."
+  },
+  {
+   "id": "q41-c04",
+   "type": "cloze",
+   "facts": [
+    "q41-f02",
+    "q41-f11",
+    "q41-f12",
+    "q41-f13",
+    "q41-f14",
+    "q41-f15",
+    "q41-f16"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в таблице специализированных аннотаций.",
+   "text": "Специализированные аннотации: `{0}` — GET, `{1}` — POST, `{2}` — PUT, `{3}` — PATCH, `{4}` — DELETE; `@RequestMapping` — любой/указанный метод.",
+   "blanks": [
+    "@GetMapping",
+    "@PostMapping",
+    "@PutMapping",
+    "@PatchMapping",
+    "@DeleteMapping"
+   ],
+   "bank": [
+    "@GetMapping",
+    "@PostMapping",
+    "@PutMapping",
+    "@PatchMapping",
+    "@DeleteMapping",
+    "@Controller",
+    "@Service",
+    "@ExceptionHandler"
+   ],
+   "explain": "Каждая аннотация соответствует одному HTTP-методу: `@GetMapping` — GET, `@PostMapping` — POST, `@PutMapping` — PUT, `@PatchMapping` — PATCH, `@DeleteMapping` — DELETE; `@RequestMapping` допускает любой/указанный метод."
+  },
+  {
+   "id": "q41-c05",
+   "type": "choice4",
+   "facts": [
+    "q41-f03"
+   ],
+   "level": 1,
+   "prompt": "Как формируется итоговый URL, если `@RequestMapping` задан и на классе, и на методе?",
+   "options": [
+    "путь класса и путь метода складываются",
+    "путь метода полностью заменяет путь класса",
+    "используется только путь класса, метод игнорируется",
+    "берётся более короткий из двух путей"
+   ],
+   "answer": 0,
+   "explain": "Путь класса и метода складываются: аннотация на классе задаёт префикс, а на методе — остаток. Замена или игнорирование одной из частей неверны."
+  },
+  {
+   "id": "q41-c06",
+   "type": "cloze",
+   "facts": [
+    "q41-f03"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о составном пути и параметрах.",
+   "text": "Путь класса и метода складываются; параметры URL извлекаются `{0}`, query — `{1}`.",
+   "blanks": [
+    "@PathVariable",
+    "@RequestParam"
+   ],
+   "bank": [
+    "@PathVariable",
+    "@RequestParam",
+    "@RequestBody",
+    "@RequestHeader",
+    "@MatrixVariable",
+    "@CookieValue"
+   ],
+   "explain": "Параметры URL извлекаются `@PathVariable`, query-параметры — `@RequestParam`; `@RequestBody`, `@RequestHeader`, `@MatrixVariable` и `@CookieValue` относятся к другим источникам."
+  },
+  {
+   "id": "q41-c07",
+   "type": "match",
+   "facts": [
+    "q41-f05",
+    "q41-f06",
+    "q41-f07",
+    "q41-f08"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте атрибуты `@RequestMapping` с их назначением.",
+   "pairs": [
+    [
+     "`value` / `path`",
+     "URL (можно несколько)"
+    ],
+    [
+     "`method`",
+     "HTTP-метод (`GET`, `POST`, ...)"
+    ],
+    [
+     "`params`",
+     "обязательные/запрещённые параметры (`\"name\"`, `\"!debug\"`)"
+    ],
+    [
+     "`headers`",
+     "обязательные заголовки (`\"X-API-VERSION=1\"`)"
+    ]
+   ],
+   "extra": [
+    "тип тела запроса (`application/json`)",
+    "тип ответа (`application/json`)"
+   ],
+   "explain": "`value`/`path` задают URL, `method` — HTTP-метод, `params` — обязательные или запрещённые параметры, `headers` — обязательные заголовки. Типы тела и ответа задают `consumes` и `produces`."
+  },
+  {
+   "id": "q41-c08",
+   "type": "cloze",
+   "facts": [
+    "q41-f09",
+    "q41-f10"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски про типы тела и ответа.",
+   "text": "`consumes` задаёт {0} запроса (например, `application/json`), а `produces` — {1} (например, `application/json`).",
+   "blanks": [
+    "тип тела",
+    "тип ответа"
+   ],
+   "bank": [
+    "тип тела",
+    "тип ответа",
+    "заголовок",
+    "параметр",
+    "метод",
+    "статус"
+   ],
+   "explain": "`consumes` описывает тип тела запроса, `produces` — тип ответа; `application/json` в обоих случаях служит примером значения."
+  },
+  {
+   "id": "q41-c09",
+   "type": "choice8",
+   "facts": [
+    "q41-f08"
+   ],
+   "level": 1,
+   "prompt": "Какой атрибут `@RequestMapping` задаёт обязательные заголовки запроса?",
+   "options": [
+    "`value`",
+    "`method`",
+    "`params`",
+    "`headers`",
+    "`consumes`",
+    "`produces`",
+    "`path`",
+    "`name`"
+   ],
+   "answer": 3,
+   "explain": "Атрибут `headers` задаёт обязательные заголовки (`\"X-API-VERSION=1\"`); `params` — параметры, `consumes`/`produces` — типы тела и ответа, `value`/`path` — URL."
+  },
+  {
+   "id": "q41-c10",
+   "type": "code_build",
+   "facts": [
+    "q41-f04"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите пример `@RequestMapping` с префиксом класса из фрагментов.",
+   "answer": [
+    "@RestController\n@RequestMapping(\"/api/users\") // префикс для всех методов\npublic class UserController {\n",
+    "\n    @RequestMapping(value = \"/{id}\", method = RequestMethod.GET)\n    public UserDto get(@PathVariable Long id) { ... }\n\n",
+    "    @RequestMapping(value = \"/search\", method = RequestMethod.GET,\n                    params = \"name\", produces = \"application/json\")\n    public List<UserDto> search(@RequestParam String name) { ... }\n}"
+   ],
+   "extra": [
+    "    @RequestMapping(value = \"/{id}\", method = RequestMethod.POST)\n    public UserDto get(@PathVariable Long id) { ... }\n",
+    "    @RequestMapping(value = \"/search\", method = RequestMethod.GET,\n                    params = \"query\", produces = \"application/json\")\n    public List<UserDto> search(@RequestParam String name) { ... }\n"
+   ],
+   "explain": "На классе `@RequestMapping(\"/api/users\")` задаёт префикс, метод `get` обрабатывает GET `/{id}`, а `search` требует `params = \"name\"` и возвращает `application/json`; варианты с `POST` и `params = \"query\"` не соответствуют примеру."
+  },
+  {
+   "id": "q41-c11",
+   "type": "code_cloze",
+   "facts": [
+    "q41-f04"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в примере `@RequestMapping`.",
+   "code": "@RestController\n@RequestMapping(\"/api/users\") // префикс для всех методов\npublic class UserController {\n\n    @RequestMapping(value = \"/{id}\", method = RequestMethod.{0})\n    public UserDto get(@PathVariable Long id) { ... }\n\n    @RequestMapping(value = \"/search\", method = RequestMethod.GET,\n                    params = \"{1}\", produces = \"application/json\")\n    public List<UserDto> search(@RequestParam String name) { ... }\n}",
+   "blanks": [
+    "GET",
+    "name"
+   ],
+   "bank": [
+    "GET",
+    "POST",
+    "name",
+    "query",
+    "DELETE",
+    "PUT"
+   ],
+   "explain": "Метод `get` привязан к `RequestMethod.GET`, а поиск требует параметр `params = \"name\"`; остальные методы и параметры в примере не используются."
+  },
+  {
+   "id": "q41-c12",
+   "type": "code_build",
+   "facts": [
+    "q41-f17"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите пример специализированных `@*Mapping` из фрагментов.",
+   "answer": [
+    "@GetMapping(\"/{id}\")\npublic UserDto get(@PathVariable Long id) { ... }\n\n",
+    "@PostMapping\npublic ResponseEntity<UserDto> create(@RequestBody @Valid UserDto dto) { ... }\n\n",
+    "@PutMapping(\"/{id}\")\npublic UserDto update(@PathVariable Long id, @RequestBody UserDto dto) { ... }\n\n",
+    "@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    service.delete(id);\n    return ResponseEntity.noContent().build();\n}"
+   ],
+   "extra": [
+    "@PatchMapping(\"/{id}\")\npublic UserDto patch(@PathVariable Long id, @RequestBody UserDto dto) { ... }\n",
+    "@DeleteMapping\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    service.delete(id);\n    return ResponseEntity.ok().build();\n}\n"
+   ],
+   "explain": "Аннотации задают методы: `@GetMapping` для чтения, `@PostMapping` для создания, `@PutMapping` для обновления, `@DeleteMapping` для удаления с ответом `noContent`; `@PatchMapping` и `ok().build()` в примере отсутствуют."
+  },
+  {
+   "id": "q41-c13",
+   "type": "code_cloze",
+   "facts": [
+    "q41-f17"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в примере специализированных аннотаций.",
+   "code": "{0}(\"/{id}\")\npublic UserDto get(@PathVariable Long id) { ... }\n\n@PostMapping\npublic ResponseEntity<UserDto> create(@RequestBody @Valid UserDto dto) { ... }\n\n{1}(\"/{id}\")\npublic UserDto update(@PathVariable Long id, @RequestBody UserDto dto) { ... }\n\n@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    service.delete(id);\n    return ResponseEntity.noContent().build();\n}",
+   "blanks": [
+    "@GetMapping",
+    "@PutMapping"
+   ],
+   "bank": [
+    "@GetMapping",
+    "@PutMapping",
+    "@PostMapping",
+    "@DeleteMapping",
+    "@PatchMapping",
+    "@RequestMapping"
+   ],
+   "explain": "Метод `get` использует `@GetMapping`, метод `update` — `@PutMapping`; остальные аннотации уже присутствуют в коде или не подходят к этим методам."
+  },
+  {
+   "id": "q41-c14",
+   "type": "code_build",
+   "facts": [
+    "q41-f18"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите пример составного пути контроллера из фрагментов.",
+   "answer": [
+    "@RestController\n",
+    "@RequestMapping(\"/api/v1/users\")\n",
+    "public class UserController {\n",
+    "    @GetMapping(\"/{id}/orders\") // итоговый URL: /api/v1/users/{id}/orders\n",
+    "    public List<OrderDto> orders(@PathVariable Long id) { ... }\n",
+    "}"
+   ],
+   "extra": [
+    "@RequestMapping(\"/api/v1/orders\")\n",
+    "    public List<OrderDto> orders() { ... }\n"
+   ],
+   "explain": "Префикс класса `/api/v1/users` складывается с путём метода `/{id}/orders`, итоговый URL — `/api/v1/users/{id}/orders`; фрагменты `/api/v1/orders` и метод без `@PathVariable Long id` не соответствуют примеру."
+  },
+  {
+   "id": "q41-c15",
+   "type": "code_build",
+   "facts": [
+    "q41-f19"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Соберите метод фильтрации с `@RequestParam` и `@RequestHeader` из фрагментов.",
+   "answer": [
+    "@GetMapping(\"/filter\")\n",
+    "public List<UserDto> filter(\n",
+    "        @RequestParam(required = false) String name,\n",
+    "        @RequestParam(defaultValue = \"0\") int page,\n",
+    "        @RequestParam(defaultValue = \"20\") int size,\n",
+    "        @RequestHeader(\"Authorization\") String token) { ... }"
+   ],
+   "extra": [
+    "        @RequestHeader(\"X-Api-Version\") String version) { ... }\n",
+    "        @RequestParam(required = true) String name,\n"
+   ],
+   "explain": "`name` необязателен (`required = false`), `page` и `size` имеют значения по умолчанию `0` и `20`, а заголовок `Authorization` передаётся через `@RequestHeader`; `required = true` и `X-Api-Version` в примере отсутствуют."
+  },
+  {
+   "id": "q41-c16",
+   "type": "code_cloze",
+   "facts": [
+    "q41-f19"
+   ],
+   "level": 2,
+   "language": "java",
+   "prompt": "Заполните пропуски в методе фильтрации.",
+   "code": "@GetMapping(\"/filter\")\npublic List<UserDto> filter(\n        @RequestParam(required = {0}) String name,\n        @RequestParam(defaultValue = \"0\") int page,\n        @RequestParam(defaultValue = \"20\") int size,\n        @RequestHeader(\"{1}\") String token) { ... }",
+   "blanks": [
+    "false",
+    "Authorization"
+   ],
+   "bank": [
+    "false",
+    "true",
+    "Authorization",
+    "X-Api-Version",
+    "Bearer",
+    "token"
+   ],
+   "explain": "Параметр `name` необязателен (`required = false`), а заголовок в примере — `Authorization`; `true`, `X-Api-Version` и `Bearer` не используются."
+  },
+  {
+   "id": "q41-c17",
+   "type": "match",
+   "facts": [
+    "q41-f20",
+    "q41-f21",
+    "q41-f22",
+    "q41-f23",
+    "q41-f24"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте аннотации привязки параметров с источником значения.",
+   "pairs": [
+    [
+     "`@PathVariable`",
+     "сегмент URL"
+    ],
+    [
+     "`@RequestParam`",
+     "query/form"
+    ],
+    [
+     "`@RequestBody`",
+     "тело (JSON)"
+    ],
+    [
+     "`@RequestHeader`, `@CookieValue`",
+     "заголовок и cookie"
+    ],
+    [
+     "`@MatrixVariable`",
+     "матричные параметры (`/users;region=EU`)"
+    ]
+   ],
+   "extra": [
+    "имя view-шаблона",
+    "HTTP-метод (`GET`, `POST`, ...)"
+   ],
+   "explain": "`@PathVariable` берёт сегмент URL, `@RequestParam` — query/form, `@RequestBody` — тело JSON, `@RequestHeader`/`@CookieValue` — заголовок и cookie, `@MatrixVariable` — матричные параметры. Имя view и HTTP-метод задаются иначе."
+  },
+  {
+   "id": "q41-c18",
+   "type": "match",
+   "facts": [
+    "q41-f28",
+    "q41-f29",
+    "q41-f30",
+    "q41-f31",
+    "q41-f32"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте HTTP-методы с их семантикой в REST.",
+   "pairs": [
+    [
+     "GET",
+     "чтение"
+    ],
+    [
+     "POST",
+     "создание"
+    ],
+    [
+     "PUT",
+     "полная замена"
+    ],
+    [
+     "PATCH",
+     "частичное"
+    ],
+    [
+     "DELETE",
+     "удаление"
+    ]
+   ],
+   "explain": "В REST GET выполняет чтение, POST — создание, PUT — полную замену, PATCH — частичное изменение, DELETE — удаление."
+  },
+  {
+   "id": "q41-c19",
+   "type": "multi",
+   "facts": [
+    "q41-f25",
+    "q41-f26",
+    "q41-f27",
+    "q41-f33"
+   ],
+   "level": 2,
+   "prompt": "Отметьте верные утверждения о маршрутизации Spring MVC.",
+   "options": [
+    "Специфичный mapping приоритетнее; конфликтующие → ошибка старта.",
+    "`@RequestMapping` на классе задаёт префикс, на методе — остаток.",
+    "`produces`/`consumes` позволяют версионировать API и выбирать формат.",
+    "CORS настраивается через `@CrossOrigin` или глобальную конфигурацию.",
+    "Конфликтующие mapping разрешаются случайным выбором при старте.",
+    "`@RequestMapping` на методе задаёт префикс всего класса.",
+    "`consumes` задаёт только тип ответа и не влияет на выбор формата."
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "explain": "Специфичный mapping приоритетнее, конфликт приводит к ошибке старта; аннотация на классе задаёт префикс, на методе — остаток; `produces`/`consumes` помогают версионировать API (`consumes` — тип тела запроса, `produces` — тип ответа), а CORS настраивается `@CrossOrigin` или глобально."
+  },
+  {
+   "id": "q41-c20",
+   "type": "cloze",
+   "facts": [
+    "q41-f34"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуск о валидации в Spring MVC.",
+   "text": "Валидация — `@Valid` + `{0}`/`@ExceptionHandler`.",
+   "blanks": [
+    "BindingResult"
+   ],
+   "bank": [
+    "BindingResult",
+    "ModelAndView",
+    "ResponseEntity",
+    "@CrossOrigin",
+    "DispatcherServlet"
+   ],
+   "explain": "Валидация выполняется через `@Valid` вместе с `BindingResult` или `@ExceptionHandler`; остальные варианты относятся к типам возврата, компонентам MVC или CORS, а не к валидации."
+  },
+  {
+   "id": "q41-c21",
+   "type": "truefalse",
+   "facts": [
+    "q41-f16"
+   ],
+   "level": 1,
+   "prompt": "`@RequestMapping` без атрибута `method` может сопоставляться с любым HTTP-методом.",
+   "answer": true,
+   "explain": "В таблице специализированных аннотаций указано, что `@RequestMapping` соответствует любому/указанному HTTP-методу, в отличие от `@GetMapping` и его аналогов."
+  }
+ ]
+}

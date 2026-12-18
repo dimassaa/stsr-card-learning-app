@@ -1,0 +1,344 @@
+{
+ "q": 7,
+ "cards": [
+  {
+   "id": "q07-c01",
+   "type": "choice4",
+   "facts": [
+    "q07-f01"
+   ],
+   "level": 1,
+   "prompt": "Какой формат в источнике характеризуется как компактный, человекочитаемый и нативный для JavaScript?",
+   "explain": "JSON назван компактным, человекочитаемым и нативным для JavaScript, поэтому стал основным форматом REST-API. XML в таблице описан как более объёмный и строгий схемный формат.",
+   "options": [
+    "XML",
+    "JSON",
+    "YAML",
+    "CSV"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q07-c02",
+   "type": "truefalse",
+   "facts": [
+    "q07-f01"
+   ],
+   "level": 1,
+   "prompt": "XML описан как расширяемый, строгий, схемный формат, а JSON — как основной формат REST-API.",
+   "explain": "Именно такое сравнение дано в начале источника: строгий схемный XML и компактный нативный для JavaScript JSON.",
+   "answer": true
+  },
+  {
+   "id": "q07-c13",
+   "type": "cloze",
+   "facts": [
+    "q07-f01"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в сравнении XML и JSON.",
+   "explain": "XML — расширяемый, строгий, схемный формат; JSON — компактный, человекочитаемый и нативный для JavaScript, поэтому стал основным форматом REST-API. «Документный», «избыточный», «серверный» и SOAP не входят в описание из источника.",
+   "text": "XML — расширяемый, строгий, {0} формат; JSON — {1}, человекочитаемый и {2} для JavaScript, поэтому стал основным форматом {3}.",
+   "blanks": [
+    "схемный",
+    "компактный",
+    "нативный",
+    "REST-API"
+   ],
+   "bank": [
+    "схемный",
+    "компактный",
+    "нативный",
+    "REST-API",
+    "документный",
+    "избыточный",
+    "серверный",
+    "SOAP"
+   ]
+  },
+  {
+   "id": "q07-c03",
+   "type": "input",
+   "facts": [
+    "q07-f02"
+   ],
+   "level": 2,
+   "prompt": "Как называется процесс преобразования XML/JSON обратно в объектную модель?",
+   "explain": "В источнике обратный процесс назван unmarshalling (демаршаллинг). Маршаллинг — прямое преобразование объектной модели в XML/JSON.",
+   "accept": [
+    "unmarshalling",
+    "демаршаллинг",
+    "unmarshalling (демаршаллинг)"
+   ]
+  },
+  {
+   "id": "q07-c14",
+   "type": "choice4",
+   "facts": [
+    "q07-f02"
+   ],
+   "level": 1,
+   "prompt": "Что называется маршаллингом?",
+   "explain": "Маршаллинг — преобразование объектной модели в формат XML/JSON с учётом правил отображения полей, типов и вложенности. Проверка XML по XSD — это валидация, а не маршаллинг.",
+   "options": [
+    "преобразование объектной модели в формат XML/JSON с учётом правил отображения полей, типов и вложенности",
+    "преобразование XML/JSON в плоскую реляционную таблицу с потерей структуры, типов и вложенности объекта",
+    "проверка корректности XML-документа по XSD-схеме перед передачей по сети и сохранением файла",
+    "перевод байтового кода Java-объекта в машинные инструкции конкретной аппаратной платформы"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q07-c04",
+   "type": "code_cloze",
+   "facts": [
+    "q07-f17"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере сериализации и десериализации Gson.",
+   "explain": "`gson.toJson(user)` сериализует объект в JSON, а `gson.fromJson(json, User.class)` восстанавливает объект. Остальные имена не входят в API Gson из примера.",
+   "language": "java",
+   "code": "class User {\n    private String firstName;\n    private String lastName;\n    private int age;\n    // конструкторы, геттеры/сеттеры\n}\n\nUser user = new User(\"Peter\", \"Flemming\", 30);\nGson gson = new Gson();\nString json = gson.{0}(user);\n// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\",\"age\":30}\n\nUser restored = gson.{1}(json, User.class);",
+   "blanks": [
+    "toJson",
+    "fromJson"
+   ],
+   "bank": [
+    "toJson",
+    "fromJson",
+    "fromGson",
+    "toXML",
+    "parse",
+    "serialize"
+   ]
+  },
+  {
+   "id": "q07-c05",
+   "type": "code_build",
+   "facts": [
+    "q07-f17"
+   ],
+   "level": 2,
+   "prompt": "Соберите фрагмент примера Gson: создание `User`, сериализация через `Gson` и обратная десериализация.",
+   "explain": "Код создаёт объект `User` и `Gson`, затем `gson.toJson(user)` печатает JSON-строку, а `gson.fromJson(json, User.class)` восстанавливает объект. Лишние фрагменты подменяют создание `Gson` или передают в `fromJson` объект `user` вместо JSON-строки `json`.",
+   "language": "java",
+   "answer": [
+    "User user = new User(\"Peter\", \"Flemming\", 30);\n",
+    "Gson gson = new Gson();\n",
+    "String json = gson.toJson(user);\n",
+    "// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\",\"age\":30}\n\n",
+    "User restored = gson.fromJson(json, User.class);"
+   ],
+   "alt": [
+    [
+     "Gson gson = new Gson();\n",
+     "User user = new User(\"Peter\", \"Flemming\", 30);\n",
+     "String json = gson.toJson(user);\n",
+     "// {\"firstName\":\"Peter\",\"lastName\":\"Flemming\",\"age\":30}\n\n",
+     "User restored = gson.fromJson(json, User.class);"
+    ]
+   ],
+   "extra": [
+    "Gson gson = new GsonBuilder().create();\n",
+    "User restored = gson.fromJson(user, User.class);\n"
+   ]
+  },
+  {
+   "id": "q07-c06",
+   "type": "code_cloze",
+   "facts": [
+    "q07-f18"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере маршаллинга JAXB.",
+   "explain": "`JAXBContext.newInstance(User.class)` создаёт контекст, а `ctx.createMarshaller()` — объект `Marshaller` для записи XML. `createUnmarshaller` и `getContext` в примере не используются, а `marshal` и `setProperty` вызываются у `Marshaller`, а не у контекста.",
+   "language": "java",
+   "code": "@XmlRootElement(name = \"user\")\n@XmlAccessorType(XmlAccessType.FIELD)\nclass User {\n    @XmlAttribute private int id;\n    private String firstName;\n    private String lastName;\n    // конструктор по умолчанию, геттеры/сеттеры\n}\n\nJAXBContext ctx = JAXBContext.{0}(User.class);\nMarshaller marshaller = ctx.{1}();\nmarshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);\nmarshaller.marshal(user, new File(\"user.xml\"));",
+   "blanks": [
+    "newInstance",
+    "createMarshaller"
+   ],
+   "bank": [
+    "newInstance",
+    "createMarshaller",
+    "createUnmarshaller",
+    "getContext",
+    "marshal",
+    "setProperty"
+   ]
+  },
+  {
+   "id": "q07-c07",
+   "type": "code_build",
+   "facts": [
+    "q07-f19"
+   ],
+   "level": 2,
+   "prompt": "Соберите XML-результат маршаллинга объекта `User` из примера JAXB.",
+   "explain": "Корневой элемент `user` содержит атрибут `id=\"1\"` и вложенные элементы `firstName` и `lastName`. Лишние фрагменты подставляют имена, которых нет в этом примере.",
+   "language": "xml",
+   "answer": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n",
+    "<user id=\"1\">\n",
+    "    <firstName>Peter</firstName>\n",
+    "    <lastName>Flemming</lastName>\n",
+    "</user>"
+   ],
+   "extra": [
+    "    <firstName>Ivan</firstName>\n",
+    "    <lastName>Broody</lastName>\n"
+   ]
+  },
+  {
+   "id": "q07-c08",
+   "type": "order",
+   "facts": [
+    "q07-f12",
+    "q07-f13",
+    "q07-f14",
+    "q07-f15",
+    "q07-f16"
+   ],
+   "level": 2,
+   "prompt": "Расставьте этапы маршаллинга по порядку, как в источнике.",
+   "explain": "Сначала выбирают формат и библиотеку, затем настраивают отображение, сериализуют объект, при необходимости валидируют и передают, а на принимающей стороне десериализуют.",
+   "items": [
+    "Выбрать формат и библиотеку.",
+    "Настроить отображение (аннотации/конфигурация).",
+    "Сериализовать объект.",
+    "При необходимости — валидировать и передать.",
+    "На принимающей стороне — десериализовать в объект."
+   ]
+  },
+  {
+   "id": "q07-c09",
+   "type": "sort",
+   "facts": [
+    "q07-f05",
+    "q07-f08",
+    "q07-f10"
+   ],
+   "level": 2,
+   "prompt": "Разложите признаки XML и JSON по форматам.",
+   "explain": "XML использует теги, атрибуты и пространства имён, хранит всё текстом и применяется в SOAP и legacy; JSON оперирует объектами и массивами, имеет числовые/логические типы и применяется в REST, AJAX и NoSQL.",
+   "groups": [
+    "XML",
+    "JSON"
+   ],
+   "items": [
+    [
+     "теги, атрибуты, пространства имён",
+     0
+    ],
+    [
+     "объекты `{}`, массивы `[]`, пары ключ-значение",
+     1
+    ],
+    [
+     "всё текст, нужна схема",
+     0
+    ],
+    [
+     "числа, строки, boolean, null, массивы, объекты",
+     1
+    ],
+    [
+     "SOAP, конфиги, документы, legacy",
+     0
+    ],
+    [
+     "REST, AJAX, NoSQL, конфиги, обмен",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "q07-c10",
+   "type": "cloze",
+   "facts": [
+    "q07-f06",
+    "q07-f07",
+    "q07-f09",
+    "q07-f11"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в сравнении объёма, читаемости, схем и валидации XML и JSON.",
+   "explain": "XML больше по объёму и менее читаем, его схема задаётся XSD/DTD и валидация строгая. JSON компактнее и читаемее, его схема (JSON Schema, OpenAPI) не встроена, а валидация зависит от схемы/кода.",
+   "text": "XML по объёму {0}, JSON {1}; читаемость XML {2}, JSON {3}; XML-схема — XSD, DTD; JSON-схема (JSON Schema, OpenAPI) {4} встроена, а валидация JSON зависит от схемы/кода.",
+   "blanks": [
+    "больше",
+    "компактнее",
+    "ниже",
+    "выше",
+    "не"
+   ],
+   "bank": [
+    "больше",
+    "компактнее",
+    "ниже",
+    "выше",
+    "не",
+    "встроена",
+    "отсутствует",
+    "недоступна"
+   ]
+  },
+  {
+   "id": "q07-c11",
+   "type": "multi",
+   "facts": [
+    "q07-f03"
+   ],
+   "level": 2,
+   "prompt": "Какие причины перехода от XML к JSON названы в источнике?",
+   "explain": "JSON легче парсится в JavaScript, меньше по размеру и проще в отладке; переход связывают с REST и SPA. XSD-схема относится к XML, компактнее именно JSON (а не XML), и нативен для JavaScript тоже JSON.",
+   "options": [
+    "JSON легче парсится в JavaScript",
+    "JSON меньше по размеру",
+    "JSON проще в отладке",
+    "JSON требует XSD-схему для валидации",
+    "XML компактнее JSON",
+    "XML нативен для JavaScript"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q07-c12",
+   "type": "multi",
+   "facts": [
+    "q07-f04"
+   ],
+   "level": 2,
+   "prompt": "Для каких задач XML остаётся предпочтительным по источнику?",
+   "explain": "XML остаётся для схем, пространств имён, подписи/шифрования и сложных документов вроде SOAP, BPMN, XHTML и конфигураций. Компактный обмен, более высокая читаемость и нативность для JavaScript — сильные стороны JSON.",
+   "options": [
+    "Нужны схемы и пространства имён",
+    "Нужна подпись/шифрование",
+    "Сложные документы: SOAP, BPMN, XHTML, конфигурации",
+    "Нужен компактный обмен для REST и AJAX",
+    "Нужна нативность для JavaScript",
+    "Нужна более высокая читаемость, чем даёт XML"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q07-c15",
+   "type": "truefalse",
+   "facts": [
+    "q07-f03"
+   ],
+   "level": 1,
+   "prompt": "Переход XML → JSON связывают с распространением REST и SPA; JSON легче парсится в JavaScript, меньше по размеру и проще в отладке.",
+   "explain": "Все три причины и связь с REST/SPA прямо перечислены в источнике.",
+   "answer": true
+  }
+ ]
+}

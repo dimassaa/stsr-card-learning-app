@@ -1,0 +1,388 @@
+{
+ "q": 36,
+ "cards": [
+  {
+   "id": "q36-c01",
+   "type": "choice4",
+   "facts": [
+    "q36-f01"
+   ],
+   "level": 1,
+   "prompt": "Что делает IoC-контейнер по описанию источника?",
+   "explain": "Контейнер читает конфигурацию, создаёт бины, внедряет зависимости, вызывает init-методы, хранит singleton-бины и уничтожает их при остановке. Остальные варианты не входят в эту роль.",
+   "options": [
+    "читает конфигурацию, создаёт бины, внедряет зависимости и уничтожает их",
+    "компилирует Java-классы в байт-код при запуске приложения на JVM",
+    "публикует события через ApplicationEventPublisher, не создавая и не внедряя бины",
+    "заменяет сервер приложений и обслуживает HTTP-запросы клиентов"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q36-c02",
+   "type": "multi",
+   "facts": [
+    "q36-f01"
+   ],
+   "level": 2,
+   "prompt": "Что входит в работу IoC-контейнера по источнику?",
+   "explain": "Контейнер читает конфигурацию, создаёт бины и внедряет зависимости, вызывает init-методы, хранит singleton-бины и уничтожает их при остановке. Генерация JSP и управление HTTP-сессиями не входят в описание работы IoC-контейнера из источника.",
+   "options": [
+    "чтение конфигурации",
+    "создание бинов и внедрение зависимостей",
+    "вызов init-методов",
+    "хранение singleton-бинов и уничтожение при остановке",
+    "генерация JSP-страниц по шаблонам",
+    "управление HTTP-сессиями пользователей"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q36-c03",
+   "type": "order",
+   "facts": [
+    "q36-f02",
+    "q36-f03",
+    "q36-f04",
+    "q36-f05",
+    "q36-f06",
+    "q36-f07",
+    "q36-f08",
+    "q36-f09",
+    "q36-f10",
+    "q36-f11"
+   ],
+   "level": 2,
+   "prompt": "Расставьте этапы жизненного цикла бина Spring по порядку.",
+   "explain": "Порядок из источника: загрузка определений, instantiation, внедрение свойств, aware-интерфейсы, BeanPostProcessor.before, инициализация, BeanPostProcessor.after (AOP-прокси), использование, уничтожение, GC.",
+   "items": [
+    "Загрузка определений (`BeanDefinition`)",
+    "Instantiation — вызов конструктора",
+    "Populate properties — внедрение зависимостей",
+    "Aware-интерфейсы, затем `BeanPostProcessor.postProcessBeforeInitialization`",
+    "Инициализация: `@PostConstruct`, `afterPropertiesSet()`, `init-method`",
+    "`BeanPostProcessor.postProcessAfterInitialization` (AOP-прокси), затем использование",
+    "Уничтожение: `@PreDestroy`, `destroy()`, `destroy-method`, затем GC"
+   ]
+  },
+  {
+   "id": "q36-c04",
+   "type": "code_build",
+   "facts": [
+    "q36-f12"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример класса `ConnectionPool` с методами жизненного цикла из источника.",
+   "explain": "Сначала идут `@Component` и объявление класса, затем метод `init()` с `@PostConstruct` и после пустой строки — `close()` с `@PreDestroy`. Лишние фрагменты перепутывают аннотации `@PostConstruct` и `@PreDestroy` между методами.",
+   "language": "java",
+   "answer": [
+    "@Component\npublic class ConnectionPool {\n",
+    "    @PostConstruct\n    public void init() {\n        // открыть пул\n    }\n",
+    "\n    @PreDestroy\n    public void close() {\n        // закрыть пул\n    }\n}"
+   ],
+   "extra": [
+    "    @PreDestroy\n    public void init() {\n        // открыть пул\n    }\n",
+    "    @PostConstruct\n    public void close() {\n        // закрыть пул\n    }\n"
+   ]
+  },
+  {
+   "id": "q36-c05",
+   "type": "code_cloze",
+   "facts": [
+    "q36-f12",
+    "q36-f07"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере бина с методами жизненного цикла.",
+   "explain": "`@PostConstruct` помечает `init()`, а `@PreDestroy` — `close()`. Это соответствует шагам инициализации и уничтожения в жизненном цикле бина.",
+   "language": "java",
+   "code": "@Component\npublic class ConnectionPool {\n    {0}\n    public void init() {\n        // открыть пул\n    }\n\n    {1}\n    public void close() {\n        // закрыть пул\n    }\n}",
+   "blanks": [
+    "@PostConstruct",
+    "@PreDestroy"
+   ],
+   "bank": [
+    "@PostConstruct",
+    "@PreDestroy",
+    "@Autowired",
+    "@Scope",
+    "@Bean",
+    "@Lazy"
+   ]
+  },
+  {
+   "id": "q36-c06",
+   "type": "match",
+   "facts": [
+    "q36-f13",
+    "q36-f14",
+    "q36-f15",
+    "q36-f16",
+    "q36-f17",
+    "q36-f18"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте scope бина с его описанием из таблицы источника.",
+   "explain": "singleton — один на контейнер, prototype — новый на каждый getBean/инъекцию и destroy не вызывается, request — на HTTP-запрос, session — на HTTP-сессию, application — на ServletContext. Лишняя правая часть описывает websocket.",
+   "pairs": [
+    [
+     "singleton",
+     "один на контейнер (по умолчанию), всё приложение"
+    ],
+    [
+     "prototype",
+     "новый на каждый getBean/инъекцию, destroy не вызывается"
+    ],
+    [
+     "request",
+     "один на HTTP-запрос, web"
+    ],
+    [
+     "session",
+     "один на HTTP-сессию, web"
+    ],
+    [
+     "application",
+     "один на ServletContext, web"
+    ]
+   ],
+   "extra": [
+    "один на WebSocket-сессию, web"
+   ]
+  },
+  {
+   "id": "q36-c07",
+   "type": "cloze",
+   "facts": [
+    "q36-f14",
+    "q36-f15",
+    "q36-f19"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о scope `singleton`, `prototype` и `websocket`.",
+   "explain": "Singleton — один экземпляр на контейнер, prototype после создания не управляется (destroy не вызывается), websocket — один на WebSocket-сессию. Остальные слова в банке не соответствуют этим scope.",
+   "text": "`singleton` — один экземпляр на контейнер (по умолчанию); `prototype` — новый на каждый `getBean`/инъекцию и {0} после создания; `websocket` — один на {1}.",
+   "blanks": [
+    "не управляется",
+    "WebSocket-сессию"
+   ],
+   "bank": [
+    "не управляется",
+    "WebSocket-сессию",
+    "кэшируется",
+    "HTTP-запрос",
+    "ServletContext"
+   ]
+  },
+  {
+   "id": "q36-c08",
+   "type": "code_cloze",
+   "facts": [
+    "q36-f20"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуск в аннотации `@Scope` для бина, создающего новый экземпляр на каждый `getBean`/инъекцию.",
+   "explain": "В источнике `ReportBuilder` помечен `@Scope(\"prototype\")`, что задаёт создание нового экземпляра на каждый `getBean`/инъекцию. `singleton`, `request` и `session` — другие scope.",
+   "language": "java",
+   "code": "@Component\n@Scope(\"{0}\")\npublic class ReportBuilder { }",
+   "blanks": [
+    "prototype"
+   ],
+   "bank": [
+    "prototype",
+    "singleton",
+    "request",
+    "session"
+   ]
+  },
+  {
+   "id": "q36-c09",
+   "type": "truefalse",
+   "facts": [
+    "q36-f21",
+    "q36-f22"
+   ],
+   "level": 1,
+   "prompt": "По умолчанию singleton-бин создаётся лениво при первом обращении, а `@Lazy` включает eager-создание.",
+   "explain": "Неверно: по источнику singleton по умолчанию создаётся при старте (eager), а `@Lazy` откладывает создание до первого обращения.",
+   "answer": false
+  },
+  {
+   "id": "q36-c10",
+   "type": "cloze",
+   "facts": [
+    "q36-f21",
+    "q36-f22",
+    "q36-f23"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о создании бинов по умолчанию и с `@Lazy`.",
+   "explain": "Singleton по умолчанию создаётся при старте (eager); `@Lazy` откладывает создание до первого обращения и помогает разорвать циклическую зависимость (но лучше рефакторить).",
+   "text": "Singleton по умолчанию создаётся при старте ({0}); `@Lazy` откладывает создание до {1} и помогает разорвать {2} (но лучше рефакторить).",
+   "blanks": [
+    "eager",
+    "первого обращения",
+    "циклическую зависимость"
+   ],
+   "bank": [
+    "eager",
+    "первого обращения",
+    "циклическую зависимость",
+    "lazy",
+    "остановки контейнера",
+    "цепочку наследования"
+   ]
+  },
+  {
+   "id": "q36-c11",
+   "type": "choice4",
+   "facts": [
+    "q36-f24"
+   ],
+   "level": 1,
+   "prompt": "Что такое BeanPostProcessor?",
+   "explain": "BeanPostProcessor — точка расширения, позволяющая изменить бин до и после инициализации. Остальные варианты описывают другие понятия Spring.",
+   "options": [
+    "точка расширения для изменения бина до и после инициализации",
+    "интерфейс Spring для внедрения зависимостей в бин через сеттер",
+    "scope, создающий новый экземпляр бина на каждый HTTP-запрос",
+    "дочерний контекст контроллеров DispatcherServlet в Spring MVC"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q36-c12",
+   "type": "input",
+   "facts": [
+    "q36-f24"
+   ],
+   "level": 2,
+   "prompt": "Как называется точка расширения Spring, позволяющая изменить бин до и после инициализации?",
+   "explain": "По источнику это `BeanPostProcessor`; на этом механизме работают AOP-прокси, `@Transactional`, `@Async`, `@Cacheable` и внедрение `@Autowired`.",
+   "accept": [
+    "BeanPostProcessor"
+   ]
+  },
+  {
+   "id": "q36-c13",
+   "type": "match",
+   "facts": [
+    "q36-f25",
+    "q36-f26",
+    "q36-f27",
+    "q36-f28",
+    "q36-f29"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте функции, работающие на механизме BeanPostProcessor, с их описанием.",
+   "explain": "`@Transactional` даёт прокси с begin/commit/rollback, `@Async` — прокси с пулом потоков, `@Cacheable` — прокси с кэшем, `@Secured`/`@PreAuthorize` — прокси с проверкой прав, а внедрение `@Autowired` выполняет `AutowiredAnnotationBeanPostProcessor`.",
+   "pairs": [
+    [
+     "@Transactional",
+     "прокси с begin/commit/rollback"
+    ],
+    [
+     "@Async",
+     "прокси с пулом потоков"
+    ],
+    [
+     "@Cacheable",
+     "прокси с кэшем"
+    ],
+    [
+     "@Secured/@PreAuthorize",
+     "прокси с проверкой прав"
+    ],
+    [
+     "@Autowired",
+     "AutowiredAnnotationBeanPostProcessor"
+    ]
+   ]
+  },
+  {
+   "id": "q36-c14",
+   "type": "truefalse",
+   "facts": [
+    "q36-f30",
+    "q36-f31"
+   ],
+   "level": 1,
+   "prompt": "Для JDK-прокси интерфейс не требуется, а CGLIB может проксировать final-класс.",
+   "explain": "Неверно: по источнику для JDK-прокси нужен интерфейс, а CGLIB проксирует класс (не final); вызовы через `this` также не проходят через прокси.",
+   "answer": false
+  },
+  {
+   "id": "q36-c15",
+   "type": "cloze",
+   "facts": [
+    "q36-f30",
+    "q36-f31"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о прокси и вызовах внутри класса.",
+   "explain": "Прокси создаётся вокруг бина; вызовы через `this` не проходят через прокси. Для JDK-прокси нужен интерфейс, CGLIB проксирует класс (не final).",
+   "text": "Прокси создаётся вокруг бина; вызовы через `{0}` не проходят через прокси. Для JDK-прокси нужен {1}; CGLIB проксирует класс (не {2}).",
+   "blanks": [
+    "this",
+    "интерфейс",
+    "final"
+   ],
+   "bank": [
+    "this",
+    "интерфейс",
+    "final",
+    "new",
+    "абстрактный класс",
+    "static"
+   ]
+  },
+  {
+   "id": "q36-c16",
+   "type": "choice4",
+   "facts": [
+    "q36-f32",
+    "q36-f33"
+   ],
+   "level": 1,
+   "prompt": "Как соотносятся root context и child context DispatcherServlet в Spring MVC?",
+   "explain": "Источник указывает, что дочерний контекст видит бины родителя, но не наоборот; root context содержит сервисы и репозитории, а child context DispatcherServlet — контроллеры и view resolver. Остальные варианты меняют направление видимости или путают содержимое контекстов.",
+   "options": [
+    "дочерний контекст видит бины родителя, но не наоборот",
+    "родительский видит все бины дочернего, а дочерний — нет",
+    "контексты не связаны между собой и не видят бинов друг друга",
+    "root context — контроллеры, child context — сервисы и репозитории"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q36-c17",
+   "type": "match",
+   "facts": [
+    "q36-f32",
+    "q36-f33"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте элементы иерархии контекстов Spring MVC с их описанием.",
+   "explain": "root context содержит сервисы и репозитории, child context DispatcherServlet — контроллеры и view resolver; дочерний контекст видит бины родителя, но не наоборот.",
+   "pairs": [
+    [
+     "root context",
+     "сервисы, репозитории"
+    ],
+    [
+     "child context DispatcherServlet",
+     "контроллеры, view resolver"
+    ],
+    [
+     "Направление видимости контекстов",
+     "видит бины родителя, но не наоборот"
+    ]
+   ]
+  }
+ ]
+}

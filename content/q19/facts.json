@@ -1,0 +1,167 @@
+{
+  "q": 19,
+  "facts": [
+    {
+      "id": "q19-f01",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: аннотация `@Entity` (или `<entity>` в XML)."
+    },
+    {
+      "id": "q19-f02",
+      "type": "list",
+      "key": true,
+      "text": "Обязательное требование к Entity: конструктор без аргументов (public/protected) — Hibernate создаёт прокси/экземпляры."
+    },
+    {
+      "id": "q19-f03",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: класс не `final`, методы не `final` (для прокси)."
+    },
+    {
+      "id": "q19-f04",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: поля `private`, не `final`; доступ через геттеры/сеттеры (или field access)."
+    },
+    {
+      "id": "q19-f05",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: первичный ключ `@Id`."
+    },
+    {
+      "id": "q19-f06",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: `equals()`/`hashCode()` стабильные, по бизнес-ключу или ID; не включать изменяемые поля."
+    },
+    {
+      "id": "q19-f07",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: не хранить тяжёлую бизнес-логику; entity — модель данных."
+    },
+    {
+      "id": "q19-f08",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: `Serializable` — желательно для detached/сетевой передачи."
+    },
+    {
+      "id": "q19-f09",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: явно указывать `@Table`/`@Column`, если имена отличаются от соглашений."
+    },
+    {
+      "id": "q19-f10",
+      "type": "list",
+      "key": false,
+      "text": "Обязательное требование к Entity: для связей — владелец связи и `mappedBy` (см. вопрос 20)."
+    },
+    {
+      "id": "q19-f11",
+      "type": "definition",
+      "key": true,
+      "text": "Суррогатный PK — генерируемое число/UUID, не имеет бизнес-смысла (предпочтительно)."
+    },
+    {
+      "id": "q19-f12",
+      "type": "definition",
+      "key": false,
+      "text": "Естественный PK — реальное уникальное поле (email, ISBN, ИНН); риск изменения."
+    },
+    {
+      "id": "q19-f13",
+      "type": "definition",
+      "key": false,
+      "text": "Составной PK — `@IdClass` или `@EmbeddedId`."
+    },
+    {
+      "id": "q19-f14",
+      "type": "code",
+      "key": false,
+      "text": "Пример маппинга первичного ключа со стратегией IDENTITY:\n```java\n@Id\n@GeneratedValue(strategy = GenerationType.IDENTITY)\nprivate Long id;\n```"
+    },
+    {
+      "id": "q19-f15",
+      "type": "comparison",
+      "key": false,
+      "text": "Стратегия `AUTO`: провайдер выбирает по диалекту; переносимость; минус — непредсказуемость, «явное лучше неявного»."
+    },
+    {
+      "id": "q19-f16",
+      "type": "comparison",
+      "key": false,
+      "text": "Стратегия `IDENTITY`: `AUTO_INCREMENT`/`IDENTITY` колонка; простота, часто в MySQL; минус — вставка требует round-trip, плохо для batch."
+    },
+    {
+      "id": "q19-f17",
+      "type": "comparison",
+      "key": false,
+      "text": "Стратегия `SEQUENCE`: значение из sequence; эффективно, кэширование, batch; минус — нужна поддержка sequence (Oracle/PostgreSQL)."
+    },
+    {
+      "id": "q19-f18",
+      "type": "comparison",
+      "key": false,
+      "text": "Стратегия `TABLE`: отдельная таблица-счётчик; переносимость; минус — медленно, транзакция + lock."
+    },
+    {
+      "id": "q19-f19",
+      "type": "comparison",
+      "key": false,
+      "text": "Стратегия `UUID`: генерируется приложением/БД; глобальная уникальность, распределённость; минус — размер, неупорядоченность (индексы)."
+    },
+    {
+      "id": "q19-f20",
+      "type": "list",
+      "key": false,
+      "text": "Оптимизаторы sequence: `none`, `pooled`, `pooled-lo`, `hilo`."
+    },
+    {
+      "id": "q19-f21",
+      "type": "other",
+      "key": false,
+      "text": "`pooled`/`hilo` уменьшают число обращений к БД, выделяя диапазон ID заранее (`allocationSize`)."
+    },
+    {
+      "id": "q19-f22",
+      "type": "other",
+      "key": false,
+      "text": "`hilo` считается устаревшим."
+    },
+    {
+      "id": "q19-f23",
+      "type": "code",
+      "key": false,
+      "text": "Пример маппинга первичного ключа со стратегией SEQUENCE:\n```java\n@Id\n@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = \"dev_seq\")\n@SequenceGenerator(name = \"dev_seq\", sequenceName = \"developer_seq\", allocationSize = 50)\nprivate Long id;\n```"
+    },
+    {
+      "id": "q19-f24",
+      "type": "code",
+      "key": false,
+      "text": "Пример составного ключа:\n```java\n@Embeddable\nclass DeveloperId implements Serializable {\n    private Long companyId;\n    private Long employeeId;\n    // equals/hashCode\n}\n\n@Entity\nclass Developer {\n    @EmbeddedId\n    private DeveloperId id;\n}\n```"
+    },
+    {
+      "id": "q19-f25",
+      "type": "other",
+      "key": false,
+      "text": "Зачем стратегии: PK должен быть уникальным, стабильным и генерироваться без гонок."
+    },
+    {
+      "id": "q19-f26",
+      "type": "other",
+      "key": false,
+      "text": "Стратегия генерации PK влияет на batch-вставки, переносимость между СУБД и распределённые системы."
+    },
+    {
+      "id": "q19-f27",
+      "type": "list",
+      "key": true,
+      "text": "Стратегии генерации первичного ключа в JPA: `AUTO`, `IDENTITY`, `SEQUENCE`, `TABLE`, `UUID`."
+    }
+  ]
+}

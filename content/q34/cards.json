@@ -1,0 +1,375 @@
+{
+ "q": 34,
+ "cards": [
+  {
+   "id": "q34-c01",
+   "type": "choice4",
+   "facts": [
+    "q34-f01"
+   ],
+   "level": 1,
+   "prompt": "Что такое Spring Core по источнику?",
+   "explain": "Spring Core — ядро фреймворка с IoC-контейнером, DI, жизненным циклом и scope, конфигурацией, событиями, ресурсами, SpEL, AOP и транзакциями. Остальные варианты описывают другие части экосистемы.",
+   "options": [
+    "ядро фреймворка: IoC-контейнер, DI, AOP и транзакции",
+    "отдельный сервер приложений для запуска WAR-архивов на Java",
+    "стартер для автоконфигурации приложений Spring Boot",
+    "библиотека для работы с HTTP-запросами и шаблонами"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q34-c02",
+   "type": "input",
+   "facts": [
+    "q34-f01"
+   ],
+   "level": 2,
+   "prompt": "Как называется ядро фреймворка Spring, включающее IoC-контейнер, DI, AOP и транзакции (два слова)?",
+   "explain": "По источнику это Spring Core; Spring Boot — отдельная часть экосистемы с автоконфигурацией и стартерами.",
+   "accept": [
+    "Spring Core"
+   ]
+  },
+  {
+   "id": "q34-c03",
+   "type": "truefalse",
+   "facts": [
+    "q34-f02"
+   ],
+   "level": 1,
+   "prompt": "Модули Spring Core — `spring-core`, `spring-beans`, `spring-context`, `spring-expression`, `spring-aop`, `spring-tx`.",
+   "explain": "Верно: именно этот перечень модулей указан в источнике. `spring-jdbc` и `spring-orm` находятся рядом, но не относятся к ядру.",
+   "answer": true
+  },
+  {
+   "id": "q34-c04",
+   "type": "multi",
+   "facts": [
+    "q34-f02"
+   ],
+   "level": 2,
+   "prompt": "Какие модули из перечисленных входят в Spring Core?",
+   "explain": "В ядро входят `spring-core`, `spring-beans`, `spring-context` и `spring-expression` (также `spring-aop`, `spring-tx`). `spring-jdbc`/`spring-orm` — интеграция с БД, не ядро.",
+   "options": [
+    "spring-core",
+    "spring-beans",
+    "spring-context",
+    "spring-expression",
+    "spring-jdbc",
+    "spring-orm"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q34-c05",
+   "type": "match",
+   "facts": [
+    "q34-f03",
+    "q34-f04",
+    "q34-f05",
+    "q34-f06",
+    "q34-f07"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте модули Spring Core с их назначением по таблице источника.",
+   "explain": "`spring-core` отвечает за утилиты и `Resource`, `spring-beans` — за `BeanFactory` и создание бинов, `spring-context` — за `ApplicationContext`, события, i18n и аннотации, `spring-expression` — за SpEL, `spring-aop` — за АОП и прокси. Интеграция с БД — лишняя правая часть.",
+   "pairs": [
+    [
+     "spring-core",
+     "утилиты, Resource, базовая инфраструктура"
+    ],
+    [
+     "spring-beans",
+     "BeanFactory, описание и создание бинов"
+    ],
+    [
+     "spring-context",
+     "ApplicationContext, события, i18n, аннотации"
+    ],
+    [
+     "spring-expression",
+     "SpEL — язык выражений"
+    ],
+    [
+     "spring-aop",
+     "аспектно-ориентированное программирование, прокси"
+    ]
+   ],
+   "extra": [
+    "интеграция с БД"
+   ]
+  },
+  {
+   "id": "q34-c06",
+   "type": "match",
+   "facts": [
+    "q34-f08",
+    "q34-f09",
+    "q34-f10"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте модули и их место относительно Spring Core.",
+   "explain": "`spring-tx` даёт абстракцию транзакций, `spring-jdbc`/`spring-orm` — интеграцию с БД (не ядро, но рядом), а MVC, Data и Security строятся поверх Spring Core.",
+   "pairs": [
+    [
+     "spring-tx",
+     "абстракция транзакций"
+    ],
+    [
+     "spring-jdbc/spring-orm",
+     "интеграция с БД (не ядро, но рядом)"
+    ],
+    [
+     "Остальные модули (MVC, Data, Security)",
+     "строятся поверх Spring Core"
+    ]
+   ]
+  },
+  {
+   "id": "q34-c07",
+   "type": "match",
+   "facts": [
+    "q34-f11",
+    "q34-f12",
+    "q34-f13",
+    "q34-f14",
+    "q34-f15"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте базовые механизмы Spring Core с их описанием.",
+   "explain": "IoC-контейнер создаёт и связывает объекты, DI внедряет через конструктор/сеттер/поле и `@Autowired`, component scanning ищет `@Component` и стереотипы, Java-конфигурация использует `@Configuration` + `@Bean`, а жизненный цикл — перечисленные аннотации и интерфейсы.",
+   "pairs": [
+    [
+     "IoC-контейнер",
+     "создаёт и связывает объекты"
+    ],
+    [
+     "DI",
+     "конструктор/сеттер/поле, @Autowired"
+    ],
+    [
+     "Component scanning",
+     "поиск @Component и стереотипов в пакете"
+    ],
+    [
+     "Java-конфигурация",
+     "@Configuration + @Bean"
+    ],
+    [
+     "Жизненный цикл",
+     "@PostConstruct, @PreDestroy, InitializingBean, DisposableBean, BeanPostProcessor"
+    ]
+   ]
+  },
+  {
+   "id": "q34-c08",
+   "type": "match",
+   "facts": [
+    "q34-f16",
+    "q34-f17",
+    "q34-f18",
+    "q34-f19",
+    "q34-f20"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте механизмы Spring Core с их элементами из источника.",
+   "explain": "Scope перечисляет singleton, prototype, request, session, application, websocket; события — `ApplicationEventPublisher` и `@EventListener`; AOP — `@Aspect`, `@Around`, прокси; транзакции — `@Transactional`, `PlatformTransactionManager`; Resource/Environment — файлы, classpath, properties, profiles.",
+   "pairs": [
+    [
+     "Scope",
+     "singleton, prototype, request, session, application, websocket"
+    ],
+    [
+     "События",
+     "ApplicationEventPublisher, @EventListener"
+    ],
+    [
+     "AOP",
+     "аспекты, @Aspect, @Around, прокси (JDK dynamic/CGLIB)"
+    ],
+    [
+     "Транзакции",
+     "@Transactional, PlatformTransactionManager"
+    ],
+    [
+     "Resource/Environment",
+     "файлы, classpath, properties, profiles"
+    ]
+   ]
+  },
+  {
+   "id": "q34-c09",
+   "type": "cloze",
+   "facts": [
+    "q34-f21",
+    "q34-f22"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски о SpEL и валидации в Spring Core.",
+   "explain": "SpEL используется в `@Value(\"#{...}\")` для динамических выражений, а валидация и data binding опираются на `Validator` и `@Valid`. Остальные аннотации относятся к другим механизмам.",
+   "text": "SpEL используется в `{0}` для динамических выражений, а валидация и data binding опираются на `Validator` и `{1}`.",
+   "blanks": [
+    "@Value(\"#{...}\")",
+    "@Valid"
+   ],
+   "bank": [
+    "@Value(\"#{...}\")",
+    "@Valid",
+    "@Autowired",
+    "@Scope",
+    "@EventListener",
+    "@Bean"
+   ]
+  },
+  {
+   "id": "q34-c10",
+   "type": "code_build",
+   "facts": [
+    "q34-f23"
+   ],
+   "level": 2,
+   "prompt": "Соберите пример Java-конфигурации Spring Core из источника.",
+   "explain": "Сначала идут `@Configuration`, `@ComponentScan(\"by.bsuir\")`, `@EnableTransactionManagement` и объявление класса, затем бины `dataSource` и `txManager`. Лишние фрагменты теряют аннотацию транзакций или аргумент конструктора.",
+   "language": "java",
+   "answer": [
+    "@Configuration\n@ComponentScan(\"by.bsuir\")\n@EnableTransactionManagement\npublic class AppConfig {\n",
+    "    @Bean\n    public DataSource dataSource() {\n        return DataSourceBuilder.create()\n            .url(\"jdbc:postgresql://localhost:5432/demo\")\n            .username(\"postgres\")\n            .password(\"postgres\")\n            .build();\n    }\n",
+    "\n    @Bean\n    public PlatformTransactionManager txManager(DataSource ds) {\n        return new DataSourceTransactionManager(ds);\n    }\n",
+    "}"
+   ],
+   "extra": [
+    "@Configuration\n@ComponentScan(\"by.bsuir\")\npublic class AppConfig {\n",
+    "    @Bean\n    public PlatformTransactionManager txManager(DataSource ds) {\n        return new DataSourceTransactionManager();\n    }\n"
+   ]
+  },
+  {
+   "id": "q34-c11",
+   "type": "code_cloze",
+   "facts": [
+    "q34-f23"
+   ],
+   "level": 2,
+   "prompt": "Заполните пропуски в примере Java-конфигурации Spring Core из источника.",
+   "explain": "Класс помечен `@EnableTransactionManagement`, менеджер транзакций имеет тип `PlatformTransactionManager` и создаётся как `DataSourceTransactionManager(ds)`. Остальные варианты не соответствуют ролям в этом коде.",
+   "language": "java",
+   "code": "@Configuration\n@ComponentScan(\"by.bsuir\")\n{0}\npublic class AppConfig {\n    @Bean\n    public DataSource dataSource() {\n        return DataSourceBuilder.create()\n            .url(\"jdbc:postgresql://localhost:5432/demo\")\n            .username(\"postgres\")\n            .password(\"postgres\")\n            .build();\n    }\n\n    @Bean\n    public {1} txManager(DataSource ds) {\n        return new {2}(ds);\n    }\n}",
+   "blanks": [
+    "@EnableTransactionManagement",
+    "PlatformTransactionManager",
+    "DataSourceTransactionManager"
+   ],
+   "bank": [
+    "@EnableTransactionManagement",
+    "PlatformTransactionManager",
+    "DataSourceTransactionManager",
+    "@Transactional",
+    "@Component",
+    "JdbcTemplate",
+    "DataSourceBuilder"
+   ]
+  },
+  {
+   "id": "q34-c12",
+   "type": "choice4",
+   "facts": [
+    "q34-f24"
+   ],
+   "level": 1,
+   "prompt": "С какой целью Spring создаёт прокси вокруг бина?",
+   "explain": "Прокси нужен, чтобы добавить сквозную логику: транзакции, безопасность, логирование и кэш. Остальные варианты описывают scope singleton, фабричный метод `@Bean` и внедрение зависимостей, а не назначение прокси из источника.",
+   "options": [
+    "для сквозной логики: транзакции, безопасность, логирование, кэш",
+    "для хранения единственного экземпляра бина на весь контейнер приложения",
+    "для замены конструктора бина фабричным методом @Bean в конфигурации",
+    "для внедрения зависимостей в бин через сеттер вместо конструктора"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q34-c13",
+   "type": "multi",
+   "facts": [
+    "q34-f24",
+    "q34-f25",
+    "q34-f26",
+    "q34-f27",
+    "q34-f28"
+   ],
+   "level": 2,
+   "prompt": "Что верно о работе Spring-прокси и сквозной логики по источнику?",
+   "explain": "Прокси создаётся вокруг бина для сквозной логики; `@Transactional` работает на public-методах; вызов изнутри того же класса или через `this` не проходит через прокси, и `@Async` ведёт себя так же; для self-invocation метод выносят в другой бин или используют `AopContext.currentProxy()` (не рекомендуется). Private-методы и вызов через `this` не дают такого проксирования по источнику.",
+   "options": [
+    "Spring создаёт прокси вокруг бина для сквозной логики",
+    "@Transactional работает на public-методах",
+    "вызов изнутри того же класса или через this не проходит через прокси; @Async — так же",
+    "self-invocation: вынести метод в другой бин или AopContext.currentProxy() (не рекомендуется)",
+    "@Transactional работает на private-методах напрямую, даже при вызове через this внутри класса",
+    "вызов через this проходит через прокси, поэтому self-invocation безопасен"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "q34-c14",
+   "type": "code_input",
+   "facts": [
+    "q34-f19"
+   ],
+   "level": 2,
+   "prompt": "Укажите аннотацию, относящуюся к транзакциям в списке механизмов Spring Core.",
+   "explain": "В источнике транзакции представлены аннотацией `@Transactional` и `PlatformTransactionManager`. Другие аннотации относятся к внедрению зависимостей или конфигурации.",
+   "language": "java",
+   "accept": [
+    "@Transactional"
+   ]
+  },
+  {
+   "id": "q34-c15",
+   "type": "truefalse",
+   "facts": [
+    "q34-f29",
+    "q34-f30"
+   ],
+   "level": 1,
+   "prompt": "Spring Core — библиотека и контейнер, а Spring Boot добавляет автоконфигурацию, стартеры, embedded-сервер и запуск «из коробки».",
+   "explain": "Верно: источник противопоставляет Core как библиотеку/контейнер и Boot как автоконфигурацию, стартеры, embedded-сервер и запуск «из коробки».",
+   "answer": true
+  },
+  {
+   "id": "q34-c16",
+   "type": "match",
+   "facts": [
+    "q34-f29",
+    "q34-f30",
+    "q34-f10"
+   ],
+   "level": 2,
+   "prompt": "Сопоставьте части Spring с их ролью по источнику.",
+   "explain": "Spring Core — библиотека и контейнер; Spring Boot добавляет автоконфигурацию, стартеры, embedded-сервер и запуск «из коробки»; MVC, Data и Security строятся поверх Core.",
+   "pairs": [
+    [
+     "Spring Core",
+     "библиотека и контейнер"
+    ],
+    [
+     "Spring Boot",
+     "автоконфигурация, стартеры, embedded-сервер, запуск «из коробки»"
+    ],
+    [
+     "MVC, Data, Security",
+     "строятся поверх Spring Core"
+    ]
+   ]
+  }
+ ]
+}

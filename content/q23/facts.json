@@ -1,0 +1,197 @@
+{
+  "q": 23,
+  "facts": [
+    {
+      "id": "q23-f01",
+      "type": "classification",
+      "text": "Модель OSI включает 7 уровней (от 7 к 1): прикладной, представления, сеансовый, транспортный, сетевой, канальный, физический.",
+      "key": true
+    },
+    {
+      "id": "q23-f02",
+      "type": "other",
+      "text": "7 — Прикладной уровень OSI: интерфейс к приложениям; примеры протоколов: HTTP, HTTPS, FTP, SMTP, DNS, SSH."
+    },
+    {
+      "id": "q23-f03",
+      "type": "other",
+      "text": "6 — Уровень представления OSI: кодирование, шифрование, сжатие; примеры: TLS/SSL, JPEG, UTF-8."
+    },
+    {
+      "id": "q23-f04",
+      "type": "other",
+      "text": "5 — Сеансовый уровень OSI: управление сессиями; примеры: RPC, NetBIOS."
+    },
+    {
+      "id": "q23-f05",
+      "type": "other",
+      "text": "4 — Транспортный уровень OSI: доставка, порты, надёжность; примеры: TCP, UDP, QUIC."
+    },
+    {
+      "id": "q23-f06",
+      "type": "other",
+      "text": "3 — Сетевой уровень OSI: маршрутизация, IP-адреса; примеры: IP, ICMP, ARP."
+    },
+    {
+      "id": "q23-f07",
+      "type": "other",
+      "text": "2 — Канальный уровень OSI: кадры, MAC, ошибки; примеры: Ethernet, Wi-Fi, PPP."
+    },
+    {
+      "id": "q23-f08",
+      "type": "other",
+      "text": "1 — Физический уровень OSI: биты, среда; примеры: кабель, оптика, радио."
+    },
+    {
+      "id": "q23-f09",
+      "type": "sequence",
+      "text": "Инкапсуляция: данные приложения → сегменты TCP → пакеты IP → кадры Ethernet → биты."
+    },
+    {
+      "id": "q23-f10",
+      "type": "definition",
+      "text": "HTTP — текстовый протокол прикладного уровня с моделью «запрос-ответ», без состояния (stateless).",
+      "key": true
+    },
+    {
+      "id": "q23-f11",
+      "type": "list",
+      "text": "Каждое HTTP-сообщение состоит из стартовой строки, заголовков, пустой строки и тела."
+    },
+    {
+      "id": "q23-f12",
+      "type": "code",
+      "text": "Пример HTTP-запроса:\n```http\nGET /api/users/1 HTTP/1.1\nHost: example.com\nAccept: application/json\nAuthorization: Bearer <token>\n```"
+    },
+    {
+      "id": "q23-f13",
+      "type": "code",
+      "text": "Пример HTTP-ответа:\n```http\nHTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: max-age=60\n\n{\"id\":1,\"name\":\"Ivan\"}\n```"
+    },
+    {
+      "id": "q23-f14",
+      "type": "other",
+      "text": "Метод HTTP `GET`: получить ресурс; тело — нет; идемпотентность — да."
+    },
+    {
+      "id": "q23-f15",
+      "type": "other",
+      "text": "Метод HTTP `POST`: создать/обработать; тело — да; идемпотентность — нет."
+    },
+    {
+      "id": "q23-f16",
+      "type": "other",
+      "text": "Метод HTTP `PUT`: заменить ресурс целиком; тело — да; идемпотентность — да."
+    },
+    {
+      "id": "q23-f17",
+      "type": "other",
+      "text": "Метод HTTP `PATCH`: частично изменить; тело — да; идемпотентность — обычно нет."
+    },
+    {
+      "id": "q23-f18",
+      "type": "other",
+      "text": "Метод HTTP `DELETE`: удалить; тело — нет; идемпотентность — да."
+    },
+    {
+      "id": "q23-f19",
+      "type": "other",
+      "text": "Метод HTTP `HEAD`: заголовки без тела; тело — нет; идемпотентность — да."
+    },
+    {
+      "id": "q23-f20",
+      "type": "other",
+      "text": "Метод HTTP `OPTIONS`: поддерживаемые методы/CORS; тело — нет; идемпотентность — да."
+    },
+    {
+      "id": "q23-f21",
+      "type": "other",
+      "text": "Метод HTTP `TRACE`: диагностика; тело — нет; идемпотентность — да."
+    },
+    {
+      "id": "q23-f22",
+      "type": "other",
+      "text": "Метод HTTP `CONNECT`: туннель (proxy/TLS); тело — нет; идемпотентность — нет."
+    },
+    {
+      "id": "q23-f23",
+      "type": "other",
+      "text": "Код класса `1xx` — информация."
+    },
+    {
+      "id": "q23-f24",
+      "type": "other",
+      "text": "Код класса `2xx` — успех (200 OK, 201 Created, 204 No Content)."
+    },
+    {
+      "id": "q23-f25",
+      "type": "other",
+      "text": "Код класса `3xx` — перенаправление (301, 302, 304)."
+    },
+    {
+      "id": "q23-f26",
+      "type": "other",
+      "text": "Код класса `4xx` — ошибка клиента (400, 401, 403, 404, 409)."
+    },
+    {
+      "id": "q23-f27",
+      "type": "other",
+      "text": "Код класса `5xx` — ошибка сервера (500, 502, 503)."
+    },
+    {
+      "id": "q23-f28",
+      "type": "list",
+      "text": "Версии HTTP: HTTP/1.0, HTTP/1.1 (keep-alive, pipelining), HTTP/2 (мультиплексирование, бинарный), HTTP/3 (QUIC/UDP)."
+    },
+    {
+      "id": "q23-f29",
+      "type": "other",
+      "text": "Java EE — набор стандартов для enterprise-разработки: сервлеты, JSP, JPA, JDBC, JMS, JTA, EJB, CDI, JAX-RS, JAX-WS, Security, Bean Validation; реализуется сервером приложений."
+    },
+    {
+      "id": "q23-f30",
+      "type": "other",
+      "text": "Tomcat — контейнер сервлетов/JSP, не полный Java EE."
+    },
+    {
+      "id": "q23-f31",
+      "type": "other",
+      "text": "Jetty — лёгкий контейнер сервлетов."
+    },
+    {
+      "id": "q23-f32",
+      "type": "other",
+      "text": "WildFly (JBoss) — полный Jakarta EE."
+    },
+    {
+      "id": "q23-f33",
+      "type": "other",
+      "text": "GlassFish — эталонная реализация Jakarta EE."
+    },
+    {
+      "id": "q23-f34",
+      "type": "other",
+      "text": "WebLogic (Oracle) — коммерческий, enterprise."
+    },
+    {
+      "id": "q23-f35",
+      "type": "other",
+      "text": "WebSphere (IBM) — коммерческий, enterprise."
+    },
+    {
+      "id": "q23-f36",
+      "type": "other",
+      "text": "Spring Boot (embedded Tomcat/Jetty/Undertow) — не Java EE, но даёт web-стек."
+    },
+    {
+      "id": "q23-f37",
+      "type": "list",
+      "text": "Сервер приложений даёт: управление жизненным циклом компонентов, пулы соединений, транзакции, безопасность, JNDI, кластеризацию, hot-deploy, мониторинг."
+    },
+    {
+      "id": "q23-f38",
+      "type": "other",
+      "text": "Современный тренд — лёгкие embedded-серверы и микросервисы вместо тяжёлых Java EE-серверов."
+    }
+  ]
+}
