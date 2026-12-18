@@ -363,12 +363,15 @@ test('home exposes bookmarks and statistics actions, chapter/card expose bookmar
     stats: { total: 1, learned: 0, consolidated: 0 },
     canContinue: false,
     questions: [
-      { number: 1, title: 'Вопрос 1', cards: 2, disabled: false },
-      { number: 2, title: 'Вопрос 2', cards: 1, disabled: false }
+      { number: 1, title: 'Вопрос 1', cards: 2, disabled: false, bookmarked: false },
+      { number: 2, title: 'Вопрос 2', cards: 1, disabled: false, bookmarked: true }
     ]
   });
+  assert.ok(chapter.includes('data-action="toggle-question-bookmark"'));
+  assert.ok(chapter.includes('data-value="1" data-key="question-bookmark-1" aria-pressed="false" aria-label="Добавить вопрос в закладки" title="Добавить вопрос в закладки"'));
+  assert.ok(chapter.includes('data-value="2" data-key="question-bookmark-2" aria-pressed="true" aria-label="Убрать вопрос из закладок" title="Убрать вопрос из закладок"'));
   assert.equal(chapter.includes('data-action="toggle-bookmark"'), false);
-  assert.equal(chapter.includes('bookmark-button'), false);
+  assert.ok(chapter.includes('class="icon-button settings-button bookmark-button"'));
   assert.ok(chapter.includes('data-action="open-card-settings"'));
 
   const card = sampleCard();
@@ -572,7 +575,7 @@ test('every icon-only control has matching non-empty title and aria-label across
     musicPlaying: false, musicStatusText: 'Выкл', status: '', cancelLabel: 'Закрыть'
   });
   const cardSettingsDialog = app.Screens.dialog({
-    title: 'Карточки вопроса 1', text: 'Вопрос 1', cancelLabel: 'Закрыть',
+    kind: 'picker', title: 'Карточки вопроса 1', text: 'Вопрос 1', cancelLabel: 'Закрыть',
     items: [{
       key: 'card-toggle-0', prompt: card.prompt, disabled: false,
       action: 'toggle-card', value: 'c01', onLabel: 'Включена', offLabel: 'Отключена'
@@ -610,4 +613,72 @@ test('every icon-only control has matching non-empty title and aria-label across
   assert.ok(totalChecked >= 8, 'checked icon controls: ' + totalChecked);
   assert.ok(settingsDialog.includes('class="icon-button settings-close"'));
   assert.ok(settingsDialog.includes('title="Закрыть"'));
+});
+
+
+test('picker dialogs have a wide scrollable layout with a header close button', () => {
+  const app = loadScreens();
+  const html = app.Screens.dialog({
+    kind: 'picker',
+    title: 'Карточки вопроса 7',
+    text: 'Название вопроса',
+    note: 'Вопрос отключён: его карточки сейчас не используются.',
+    items: [
+      {
+        key: 'card-toggle-0',
+        prompt: 'Первая ```java\nint x = 1;\n```',
+        ariaLabel: 'Карточка вопроса 7: Первая — Включена',
+        disabled: false,
+        action: 'toggle-card', value: 'c01', onLabel: 'Включена', offLabel: 'Отключена'
+      },
+      {
+        key: 'card-toggle-1',
+        prompt: 'Вторая карточка',
+        ariaLabel: 'Карточка вопроса 7: Вторая карточка — Отключена',
+        disabled: true,
+        action: 'toggle-card', value: 'c02', onLabel: 'Включена', offLabel: 'Отключена'
+      }
+    ],
+    cancelLabel: 'Закрыть'
+  });
+  assert.ok(html.includes('class="dialog dialog-picker"'));
+  assert.ok(html.includes('class="dialog-picker-header"'));
+  assert.ok(html.includes('<div class="dialog-scroll">'));
+  assert.ok(html.includes('role="dialog"'));
+  assert.ok(html.includes('aria-modal="true"'));
+  assert.ok(html.includes('aria-labelledby="dialog-title"'));
+  assert.ok(html.includes('<h2 class="dialog-title" id="dialog-title">Карточки вопроса 7</h2>'));
+  assert.ok(html.includes('icon-button settings-close picker-close'));
+  assert.ok(html.includes('data-action="dialog-cancel" data-key="dialog-cancel" aria-label="Закрыть" title="Закрыть"'));
+  assert.equal((html.match(/data-key="dialog-cancel"/g) || []).length, 1);
+  assert.equal((html.match(/data-action="dialog-cancel"/g) || []).length, 1);
+  assert.equal(html.includes('class="dialog-actions"'), false);
+  assert.ok(html.includes('code-block'));
+  assert.ok(html.includes('data-action="toggle-card"'));
+  assert.ok(html.includes('data-key="card-toggle-0"'));
+  assert.ok(html.includes('data-key="card-toggle-1"'));
+  assert.ok(html.indexOf('dialog-picker-header') < html.indexOf('dialog-scroll'));
+  assert.ok(html.indexOf('dialog-scroll') < html.indexOf('settings-list'));
+});
+
+test('chapter question bookmark button uses active bookmark icon and tooltip', () => {
+  const app = loadScreens();
+  const html = app.Screens.chapter({
+    chapter: { id: 'ch01', title: 'Раздел 1' },
+    stats: { total: 1, learned: 0, consolidated: 0 },
+    canContinue: false,
+    questions: [
+      { number: 1, title: 'Вопрос 1', cards: 2, disabled: false, bookmarked: false },
+      { number: 2, title: 'Вопрос 2', cards: 1, disabled: false, bookmarked: true }
+    ]
+  });
+  const offMatch = html.match(/<button[^>]*data-key="question-bookmark-1"[^>]*>([\s\S]*?)<\/button>/);
+  const onMatch = html.match(/<button[^>]*data-key="question-bookmark-2"[^>]*>([\s\S]*?)<\/button>/);
+  assert.ok(offMatch && onMatch);
+  assert.ok(offMatch[0].includes('aria-label="Добавить вопрос в закладки"'));
+  assert.ok(offMatch[0].includes('title="Добавить вопрос в закладки"'));
+  assert.ok(offMatch[1].includes('fill="none"'));
+  assert.ok(onMatch[0].includes('aria-label="Убрать вопрос из закладок"'));
+  assert.ok(onMatch[0].includes('title="Убрать вопрос из закладок"'));
+  assert.ok(onMatch[1].includes('fill="currentColor"'));
 });

@@ -71,6 +71,19 @@
     return result;
   }
 
+  function normalizeBookmarkedQuestions(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var result = [];
+    list.forEach(function (item) {
+      if (typeof item !== 'number' || !Number.isInteger(item) || item <= 0 || seen[item]) return;
+      seen[item] = true;
+      result.push(item);
+    });
+    result.sort(function (a, b) { return a - b; });
+    return result;
+  }
+
   function newState() {
     return {
       version: VERSION,
@@ -79,6 +92,7 @@
       disabledQuestions: [],
       disabledCards: [],
       bookmarks: [],
+      bookmarkedQuestions: [],
       settings: { theme: 'light', volume: 0.5 }
     };
   }
@@ -91,6 +105,7 @@
     if (!Array.isArray(state.disabledQuestions)) state.disabledQuestions = [];
     if (!Array.isArray(state.disabledCards)) state.disabledCards = [];
     state.bookmarks = normalizeBookmarks(state.bookmarks);
+    state.bookmarkedQuestions = normalizeBookmarkedQuestions(state.bookmarkedQuestions);
     state.settings = normalizeSettings(state.settings);
     return state;
   }
@@ -137,6 +152,25 @@
     });
     if (enabled) state.bookmarks.push(cardId);
     state.bookmarks = normalizeBookmarks(state.bookmarks);
+    return !!enabled;
+  }
+
+  function isQuestionBookmarked(state, q) {
+    if (!state || !Array.isArray(state.bookmarkedQuestions)) return false;
+    var num = Number(q);
+    if (!Number.isInteger(num) || num <= 0) return false;
+    return state.bookmarkedQuestions.indexOf(num) !== -1;
+  }
+
+  function setQuestionBookmark(state, q, enabled) {
+    ensureCollections(state);
+    var num = Number(q);
+    if (!Number.isInteger(num) || num <= 0) return false;
+    state.bookmarkedQuestions = state.bookmarkedQuestions.filter(function (item) {
+      return item !== num;
+    });
+    if (enabled) state.bookmarkedQuestions.push(num);
+    state.bookmarkedQuestions = normalizeBookmarkedQuestions(state.bookmarkedQuestions);
     return !!enabled;
   }
 
@@ -238,7 +272,9 @@
         var s = state.cards[card.id];
         if (s && (s.lapses >= 2 || s.relearn)) ids.push(card.id);
       } else if (mode === 'bookmarks') {
-        if (isCardBookmarked(state, card.id)) ids.push(card.id);
+        if (isCardBookmarked(state, card.id) || isQuestionBookmarked(state, card.q)) {
+          ids.push(card.id);
+        }
       }
     });
     return uniqueIds(ids);
@@ -828,8 +864,11 @@
     isCardDisabled: isCardDisabled,
     isCardBookmarked: isCardBookmarked,
     setCardBookmark: setCardBookmark,
+    isQuestionBookmarked: isQuestionBookmarked,
+    setQuestionBookmark: setQuestionBookmark,
     normalizeSettings: normalizeSettings,
     normalizeBookmarks: normalizeBookmarks,
+    normalizeBookmarkedQuestions: normalizeBookmarkedQuestions,
     setDisabledQuestion: setDisabledQuestion,
     setDisabledCard: setDisabledCard,
     isCardActive: isCardActive,

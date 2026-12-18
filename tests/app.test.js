@@ -1035,19 +1035,45 @@ test('global hotkeys focus search, select visible options, toggle theme/music an
   assert.equal(tfApp.rootEl.innerHTML, beforeFeedback);
 });
 
-test('bookmarks toggle individual cards, persist and start the bookmarks lesson', () => {
+test('question and card bookmarks stay independent, persist and union in the bookmarks lesson', () => {
   const app = loadApp();
   assert.ok(/data-action="start-bookmarks"[^>]*disabled/.test(app.rootEl.innerHTML));
   assert.ok(app.rootEl.innerHTML.includes('Закладки (0)'));
   app.click('open-chapter', 'ch01');
-  assert.equal(app.rootEl.innerHTML.includes('data-action="toggle-bookmark"'), false);
-  assert.equal(app.rootEl.innerHTML.includes('bookmark-button'), false);
+  assert.ok(app.rootEl.innerHTML.includes('data-action="toggle-question-bookmark"'));
+  assert.ok(app.rootEl.innerHTML.includes('aria-label="Добавить вопрос в закладки"'));
+  assert.ok(app.rootEl.innerHTML.includes('title="Добавить вопрос в закладки"'));
+  const focus = captureFocus(app);
+  app.click('toggle-question-bookmark', '1');
+  assert.deepEqual(app.saved().bookmarkedQuestions, [1]);
+  assert.deepEqual(app.saved().bookmarks, []);
+  assert.ok(app.rootEl.innerHTML.includes('class="screen chapter"'));
+  assert.ok(/data-key="question-bookmark-1"[^>]*aria-pressed="true"/.test(app.rootEl.innerHTML));
+  assert.ok(app.rootEl.innerHTML.includes('aria-label="Убрать вопрос из закладок"'));
+  assert.ok(app.rootEl.innerHTML.includes('title="Убрать вопрос из закладок"'));
+  assert.equal(focus[focus.length - 1], 'question-bookmark-1');
+
+  app.click('home');
+  assert.ok(app.rootEl.innerHTML.includes('Закладки (2)'));
+  assert.equal(/data-action="start-bookmarks"[^>]*disabled/.test(app.rootEl.innerHTML), false);
+  app.click('start-bookmarks');
+  assert.equal(app.saved().session.mode, 'bookmarks');
+  assert.equal(app.saved().session.total, 2);
+  assert.deepEqual(app.saved().session.scope.slice().sort(), ['c01', 'c02']);
+  assert.ok(/data-key="toggle-bookmark"[^>]*aria-pressed="false"/.test(app.rootEl.innerHTML));
+  assert.ok(app.rootEl.innerHTML.includes('aria-label="Добавить карточку в закладки"'));
+
+  app.click('exit-session');
+  app.click('dialog-confirm');
+  assert.ok(app.rootEl.innerHTML.includes('class="screen home"'));
+  app.click('open-chapter', 'ch01');
   app.click('start-question', '1');
   assert.ok(/data-key="toggle-bookmark"[^>]*aria-pressed="false"/.test(app.rootEl.innerHTML));
   assert.ok(app.rootEl.innerHTML.includes('aria-label="Добавить карточку в закладки"'));
   assert.ok(app.rootEl.innerHTML.includes('title="Добавить карточку в закладки"'));
   app.click('toggle-bookmark');
   assert.deepEqual(app.saved().bookmarks, ['c01']);
+  assert.deepEqual(app.saved().bookmarkedQuestions, [1]);
   assert.ok(/data-key="toggle-bookmark"[^>]*aria-pressed="true"/.test(app.rootEl.innerHTML));
   assert.ok(app.rootEl.innerHTML.includes('aria-label="Убрать из закладок"'));
   assert.ok(app.rootEl.innerHTML.includes('title="Убрать из закладок"'));
@@ -1058,7 +1084,6 @@ test('bookmarks toggle individual cards, persist and start the bookmarks lesson'
   assert.deepEqual(app.saved().bookmarks, []);
   assert.ok(app.rootEl.innerHTML.includes('data-action="override-correct"'));
   assert.ok(/data-key="toggle-bookmark"[^>]*aria-pressed="false"/.test(app.rootEl.innerHTML));
-  assert.ok(app.rootEl.innerHTML.includes('aria-label="Добавить карточку в закладки"'));
   app.click('toggle-bookmark');
   assert.deepEqual(app.saved().bookmarks, ['c01']);
   assert.ok(app.rootEl.innerHTML.includes('data-action="override-correct"'));
@@ -1066,6 +1091,13 @@ test('bookmarks toggle individual cards, persist and start the bookmarks lesson'
   app.click('exit-session');
   app.click('dialog-confirm');
   assert.ok(app.rootEl.innerHTML.includes('class="screen chapter"'));
+  assert.ok(/data-key="question-bookmark-1"[^>]*aria-pressed="true"/.test(app.rootEl.innerHTML));
+  app.click('toggle-question-bookmark', '1');
+  assert.deepEqual(app.saved().bookmarkedQuestions, []);
+  assert.deepEqual(app.saved().bookmarks, ['c01']);
+  assert.ok(/data-key="question-bookmark-1"[^>]*aria-pressed="false"/.test(app.rootEl.innerHTML));
+  assert.ok(app.rootEl.innerHTML.includes('aria-label="Добавить вопрос в закладки"'));
+
   app.click('home');
   assert.ok(app.rootEl.innerHTML.includes('Закладки (1)'));
   assert.equal(/data-action="start-bookmarks"[^>]*disabled/.test(app.rootEl.innerHTML), false);
@@ -1097,6 +1129,7 @@ test('statistics screen opens from home, shows tables and starts a question less
 test('export progress downloads the full JSON payload with bookmarks and settings', () => {
   const app = loadApp();
   app.click('open-chapter', 'ch01');
+  app.click('toggle-question-bookmark', '1');
   app.click('start-question', '1');
   app.click('toggle-bookmark');
   app.click('exit-session');
@@ -1122,6 +1155,7 @@ test('export progress downloads the full JSON payload with bookmarks and setting
   const payload = JSON.parse(mocks.getBlobParts()[0]);
   assert.equal(payload.version, 1);
   assert.deepEqual(payload.bookmarks, ['c01']);
+  assert.deepEqual(payload.bookmarkedQuestions, [1]);
   assert.deepEqual(payload.settings, { theme: 'dark', volume: 0.6 });
   assert.equal(typeof payload.cards, 'object');
   assert.ok(Array.isArray(payload.disabledQuestions));
@@ -1139,6 +1173,7 @@ test('export progress downloads the full JSON payload with bookmarks and setting
 test('import validates files, confirms replacement and restores state, bookmarks and settings', async () => {
   const app = loadApp();
   app.click('open-chapter', 'ch01');
+  app.click('toggle-question-bookmark', '1');
   app.click('start-question', '1');
   app.click('toggle-bookmark');
   app.click('exit-session');
@@ -1147,6 +1182,7 @@ test('import validates files, confirms replacement and restores state, bookmarks
   app.click('open-settings');
   app.click('toggle-theme');
   assert.deepEqual(app.saved().bookmarks, ['c01']);
+  assert.deepEqual(app.saved().bookmarkedQuestions, [1]);
   assert.equal(app.saved().settings.theme, 'dark');
 
   let fileClicks = 0;
@@ -1195,6 +1231,7 @@ test('import validates files, confirms replacement and restores state, bookmarks
     disabledQuestions: [2],
     disabledCards: [],
     bookmarks: ['c02'],
+    bookmarkedQuestions: [2],
     settings: { theme: 'light', volume: 0.25 }
   };
   changeFile({ text: function () { return Promise.resolve(JSON.stringify(imported)); } });
@@ -1204,6 +1241,7 @@ test('import validates files, confirms replacement and restores state, bookmarks
   assert.ok(app.rootEl.innerHTML.includes('Импортировать'));
   app.click('dialog-cancel');
   assert.deepEqual(app.saved().bookmarks, ['c01']);
+  assert.deepEqual(app.saved().bookmarkedQuestions, [1]);
   assert.equal(app.saved().settings.theme, 'dark');
   assert.equal(app.saved().session, null);
 
@@ -1215,6 +1253,7 @@ test('import validates files, confirms replacement and restores state, bookmarks
   const saved = app.saved();
   assert.equal(saved.cards.c01.box, 4);
   assert.deepEqual(saved.bookmarks, ['c02']);
+  assert.deepEqual(saved.bookmarkedQuestions, [2]);
   assert.deepEqual(saved.settings, { theme: 'light', volume: 0.25 });
   assert.deepEqual(saved.disabledQuestions, [2]);
   assert.equal(saved.session, null);
@@ -1359,6 +1398,7 @@ test('import rejects malformed sessions, opens valid unfinished sessions and app
     disabledQuestions: [],
     disabledCards: [],
     bookmarks: ['c02'],
+    bookmarkedQuestions: [2],
     settings: { theme: 'dark', volume: 0.2 }
   }));
   await Promise.resolve();
@@ -1526,4 +1566,51 @@ test('cancelling import confirmation returns to Settings and stale async reads a
   await Promise.resolve();
   assert.equal(app.rootEl.innerHTML.includes('role="dialog"'), false);
   assert.equal(app.rootEl.innerHTML.includes('Не удалось импортировать'), false);
+});
+
+
+test('list picker dialogs open wide with a header close and preserve internal scroll', () => {
+  const app = loadApp();
+  app.click('open-question-settings', 'ch01');
+  let html = app.rootEl.innerHTML;
+  assert.ok(html.includes('class="dialog dialog-picker"'));
+  assert.ok(html.includes('class="dialog-picker-header"'));
+  assert.ok(html.includes('class="dialog-scroll"'));
+  assert.ok(html.includes('icon-button settings-close picker-close'));
+  assert.ok(html.includes('aria-label="Закрыть" title="Закрыть"'));
+  assert.equal((html.match(/data-key="dialog-cancel"/g) || []).length, 1);
+  assert.equal((html.match(/data-action="dialog-cancel"/g) || []).length, 1);
+  assert.equal(html.includes('class="dialog-actions"'), false);
+
+  let dialogEl = { scrollTop: 20 };
+  let listEl = { scrollTop: 140 };
+  const insert = app.rootEl.insertAdjacentHTML.bind(app.rootEl);
+  app.rootEl.querySelector = function (selector) {
+    if (selector === '.dialog') return dialogEl;
+    if (selector === '.dialog .dialog-scroll' || selector === '.dialog-scroll') return listEl;
+    return null;
+  };
+  app.rootEl.insertAdjacentHTML = function (position, markup) {
+    insert(position, markup);
+    dialogEl = { scrollTop: 0 };
+    listEl = { scrollTop: 0 };
+  };
+  app.click('toggle-question', '2');
+  assert.equal(listEl.scrollTop, 140);
+  assert.equal(dialogEl.scrollTop, 20);
+
+  app.rootEl.querySelector = function () { return null; };
+  app.click('dialog-cancel');
+  assert.equal(app.rootEl.innerHTML.includes('role="dialog"'), false);
+
+  const cardApp = loadApp();
+  cardApp.click('open-card-settings', '1');
+  html = cardApp.rootEl.innerHTML;
+  assert.ok(html.includes('class="dialog dialog-picker"'));
+  assert.ok(html.includes('class="dialog-picker-header"'));
+  assert.ok(html.includes('Карточки вопроса 1'));
+  assert.ok(html.includes('data-key="card-toggle-0"'));
+  assert.equal((html.match(/data-key="dialog-cancel"/g) || []).length, 1);
+  cardApp.click('dialog-cancel');
+  assert.equal(cardApp.rootEl.innerHTML.includes('role="dialog"'), false);
 });

@@ -285,6 +285,8 @@
       disabledQuestions: Array.isArray(source.disabledQuestions) ? source.disabledQuestions : [],
       disabledCards: Array.isArray(source.disabledCards) ? source.disabledCards : [],
       bookmarks: S.normalizeBookmarks ? S.normalizeBookmarks(source.bookmarks) : [],
+      bookmarkedQuestions: S.normalizeBookmarkedQuestions
+        ? S.normalizeBookmarkedQuestions(source.bookmarkedQuestions) : [],
       settings: S.normalizeSettings ? S.normalizeSettings(source.settings) : { theme: 'light', volume: 0.5 }
     };
   }
@@ -365,7 +367,7 @@
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
     if (parsed.version !== 1) return null;
     if (!parsed.cards || typeof parsed.cards !== 'object' || Array.isArray(parsed.cards)) return null;
-    var arrayFields = ['disabledQuestions', 'disabledCards', 'bookmarks'];
+    var arrayFields = ['disabledQuestions', 'disabledCards', 'bookmarks', 'bookmarkedQuestions'];
     for (var i = 0; i < arrayFields.length; i++) {
       var field = arrayFields[i];
       if (parsed[field] !== undefined && parsed[field] !== null && !Array.isArray(parsed[field])) {
@@ -540,7 +542,8 @@
 
   function bookmarksCardCount() {
     return (data.cards || []).filter(function (card) {
-      return S.isCardBookmarked(state, card.id) && S.isCardActive(state, card);
+      return (S.isCardBookmarked(state, card.id) || S.isQuestionBookmarked(state, card.q)) &&
+        S.isCardActive(state, card);
     }).length;
   }
 
@@ -551,6 +554,16 @@
     S.setCardBookmark(state, card.id, enabled);
     saveState();
     if (view.screen === 'card') focusKey = 'toggle-bookmark';
+    render({ keepScroll: true });
+  }
+
+  function toggleQuestionBookmark(value) {
+    var number = Number(value);
+    if (!Number.isInteger(number) || number <= 0) return;
+    var enabled = !S.isQuestionBookmarked(state, number);
+    S.setQuestionBookmark(state, number, enabled);
+    saveState();
+    focusKey = 'question-bookmark-' + number;
     render({ keepScroll: true });
   }
 
@@ -766,7 +779,8 @@
         number: number,
         title: (data.questions && data.questions[String(number)]) || 'Вопрос ' + number,
         disabled: disabled,
-        cards: activeCards
+        cards: activeCards,
+        bookmarked: S.isQuestionBookmarked(state, number)
       };
     });
   }
@@ -843,6 +857,7 @@
       var entries = questionEntries(dialog.chapterId);
       var disabledCount = entries.filter(function (entry) { return entry.disabled; }).length;
       return {
+        kind: 'picker',
         title: 'Вопросы раздела',
         text: (chapter ? chapter.title + '. ' : '') +
           'Отключено вопросов: ' + disabledCount + ' из ' + entries.length + '.',
@@ -868,6 +883,7 @@
       var title = (data.questions && data.questions[String(number)]) || 'Вопрос ' + number;
       var questionDisabled = S.isQuestionDisabled(state, number);
       return {
+        kind: 'picker',
         title: 'Карточки вопроса ' + number,
         text: title,
         note: questionDisabled
@@ -986,15 +1002,22 @@
     // Rebuilding the screen replaces the dialog node, so preserve its scroll
     // offset across setting toggles in long lists.
     var dialogScrollTop = 0;
+    var listScrollTop = 0;
     if (dialog) {
       var oldDialog = rootEl.querySelector('.dialog');
       if (oldDialog) dialogScrollTop = oldDialog.scrollTop || 0;
+      var oldList = rootEl.querySelector('.dialog .dialog-scroll') ||
+        rootEl.querySelector('.dialog-scroll');
+      if (oldList) listScrollTop = oldList.scrollTop || 0;
     }
     rootEl.innerHTML = html;
     if (dialog) {
       rootEl.insertAdjacentHTML('beforeend', Screens.dialog(dialogView()));
       var newDialog = rootEl.querySelector('.dialog');
       if (newDialog) newDialog.scrollTop = dialogScrollTop;
+      var newList = rootEl.querySelector('.dialog .dialog-scroll') ||
+        rootEl.querySelector('.dialog-scroll');
+      if (newList) newList.scrollTop = listScrollTop;
     }
     if (dialog && dialog.type === 'settings') {
       var musicStatusEl = rootEl.querySelector('.dialog [data-role="music-status"]') ||
@@ -1202,6 +1225,8 @@
     restored.disabledCards = Array.isArray(current.disabledCards)
       ? current.disabledCards.slice() : [];
     restored.bookmarks = Array.isArray(current.bookmarks) ? current.bookmarks.slice() : [];
+    restored.bookmarkedQuestions = Array.isArray(current.bookmarkedQuestions)
+      ? current.bookmarkedQuestions.slice() : [];
     restored.settings = current.settings
       ? { theme: current.settings.theme, volume: current.settings.volume }
       : { theme: 'light', volume: 0.5 };
@@ -1483,11 +1508,14 @@
     var disabledQuestions = Array.isArray(state.disabledQuestions) ? state.disabledQuestions.slice() : [];
     var disabledCards = Array.isArray(state.disabledCards) ? state.disabledCards.slice() : [];
     var bookmarks = Array.isArray(state.bookmarks) ? state.bookmarks.slice() : [];
+    var bookmarkedQuestions = Array.isArray(state.bookmarkedQuestions)
+      ? state.bookmarkedQuestions.slice() : [];
     var settings = state.settings ? { theme: state.settings.theme, volume: state.settings.volume } : { theme: 'light', volume: 0.5 };
     state = S.newState();
     state.disabledQuestions = disabledQuestions;
     state.disabledCards = disabledCards;
     state.bookmarks = bookmarks;
+    state.bookmarkedQuestions = bookmarkedQuestions;
     state.settings = settings;
     store.clear();
     saveState();
@@ -1684,6 +1712,9 @@
         break;
       case 'toggle-bookmark':
         toggleBookmark();
+        break;
+      case 'toggle-question-bookmark':
+        toggleQuestionBookmark(value);
         break;
       case 'open-stats':
         openStats();

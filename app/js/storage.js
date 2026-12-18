@@ -75,6 +75,19 @@
     };
   }
 
+  function normalizeBookmarkedQuestions(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var result = [];
+    list.forEach(function (item) {
+      if (typeof item !== 'number' || !Number.isInteger(item) || item <= 0 || seen[item]) return;
+      seen[item] = true;
+      result.push(item);
+    });
+    result.sort(function (a, b) { return a - b; });
+    return result;
+  }
+
   function normalizeSettings(settings) {
     var input = settings && typeof settings === 'object' && !Array.isArray(settings) ? settings : {};
     var rawVolume = input.volume === undefined ? 0.5 : input.volume;
@@ -114,6 +127,7 @@
       disabledQuestions: Array.isArray(data.disabledQuestions) ? data.disabledQuestions : [],
       disabledCards: Array.isArray(data.disabledCards) ? data.disabledCards : [],
       bookmarks: normalizeBookmarks(data.bookmarks),
+      bookmarkedQuestions: normalizeBookmarkedQuestions(data.bookmarkedQuestions),
       settings: normalizeSettings(data.settings)
     };
   }
@@ -127,6 +141,7 @@
       disabledQuestions: Array.isArray(source.disabledQuestions) ? source.disabledQuestions : [],
       disabledCards: Array.isArray(source.disabledCards) ? source.disabledCards : [],
       bookmarks: normalizeBookmarks(source.bookmarks),
+      bookmarkedQuestions: normalizeBookmarkedQuestions(source.bookmarkedQuestions),
       settings: normalizeSettings(source.settings)
     };
   }
@@ -181,7 +196,8 @@
       available: available,
       payload: payload,
       normalizePayload: normalizePayload,
-      normalizeSession: normalizeSession
+      normalizeSession: normalizeSession,
+      normalizeBookmarkedQuestions: normalizeBookmarkedQuestions
     };
   }
 
@@ -200,6 +216,7 @@
     make: make,
     normalizeSettings: normalizeSettings,
     normalizeBookmarks: normalizeBookmarks,
+    normalizeBookmarkedQuestions: normalizeBookmarkedQuestions,
     normalizeSession: normalizeSession,
     normalizePayload: normalizePayload,
     payload: payload,

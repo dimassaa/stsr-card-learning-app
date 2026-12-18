@@ -215,3 +215,32 @@ test('settings redesign CSS uses cards, switch, compact close and custom slider 
   assert.match(CSS, /\.volume-slider::-webkit-slider-thumb/);
   assert.match(CSS, /\.volume-slider::-moz-range-thumb/);
 });
+
+
+test('picker dialogs are wider than base/settings dialogs with sticky header and scrolling list', () => {
+  const baseDialog = ruleBody('.dialog');
+  const settingsDialog = ruleBody('.dialog.dialog-settings');
+  const picker = ruleBody('.dialog.dialog-picker');
+  assert.equal(pixelValue(baseDialog, 'max-width'), 360);
+  assert.equal(pixelValue(settingsDialog, 'max-width'), 560);
+  const pickerWidth = pixelValue(picker, 'max-width');
+  assert.ok(pickerWidth >= 760 && pickerWidth <= 800, 'picker width ' + pickerWidth);
+  assert.match(picker, /max-height\s*:\s*calc\(100vh - 32px\)/);
+  assert.match(picker, /display\s*:\s*flex/);
+  assert.match(picker, /flex-direction\s*:\s*column/);
+  assert.match(picker, /overflow\s*:\s*hidden/);
+  assert.match(picker, /padding\s*:\s*0/);
+
+  const header = ruleBody('.dialog-picker-header');
+  assert.match(header, /position\s*:\s*sticky/);
+  assert.match(header, /top\s*:\s*0/);
+  assert.match(header, /flex\s*:\s*0 0 auto/);
+  assert.match(header, /border-bottom\s*:\s*1px solid var\(--border\)/);
+
+  const scroll = ruleBody('.dialog-picker .dialog-scroll');
+  assert.match(scroll, /flex\s*:\s*1 1 auto/);
+  assert.match(scroll, /min-height\s*:\s*0/);
+  assert.match(scroll, /overflow-y\s*:\s*auto/);
+
+  assert.match(CSS, /\.dialog-picker \.settings-row\s*\{[^}]*padding\s*:\s*12px 14px/);
+});

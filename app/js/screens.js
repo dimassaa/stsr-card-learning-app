@@ -162,6 +162,10 @@
     view.questions.forEach(function (question) {
       var questionDisabled = !!question.disabled;
       var mainDisabled = questionDisabled || question.cards === 0;
+      var questionBookmarked = !!question.bookmarked;
+      var questionBookmarkLabel = questionBookmarked
+        ? 'Убрать вопрос из закладок'
+        : 'Добавить вопрос в закладки';
       html += '<div class="question-item">' +
         '<button type="button" class="question-row" data-action="start-question"' +
         ' data-value="' + question.number + '" data-key="question-' + question.number + '"' +
@@ -170,6 +174,11 @@
         '<span class="question-title">' + esc(question.title) + '</span>' +
         '<span class="question-cards">' + (questionDisabled ? 'Отключён' : cardsLabel(question.cards)) + '</span>' +
         '</button>' +
+        '<button type="button" class="icon-button settings-button bookmark-button" data-action="toggle-question-bookmark"' +
+        ' data-value="' + question.number + '" data-key="question-bookmark-' + question.number + '"' +
+        ' aria-pressed="' + (questionBookmarked ? 'true' : 'false') + '"' +
+        ' aria-label="' + questionBookmarkLabel + '" title="' + questionBookmarkLabel + '">' +
+        bookmarkIcon(questionBookmarked) + '</button>' +
         '<button type="button" class="icon-button settings-button" data-action="open-card-settings"' +
         ' data-value="' + question.number + '" data-key="card-settings-' + question.number + '" aria-label="Настроить карточки вопроса ' + question.number + '"' +
         ' title="Настроить карточки вопроса ' + question.number + '">' +
@@ -427,8 +436,53 @@
     return html;
   }
 
+  function dialogItemsHtml(items) {
+    var html = '<div class="settings-list" role="group">';
+    items.forEach(function (item) {
+      var pressed = !item.disabled;
+      html += '<div class="settings-row">' +
+        '<div class="settings-item-text">' +
+        (item.title ? '<span class="settings-item-title">' + esc(item.title) + '</span>' : '') +
+        (item.subtitle ? '<span class="settings-item-subtitle">' + esc(item.subtitle) + '</span>' : '') +
+        (item.prompt ? '<span class="settings-item-prompt">' + format(item.prompt) + '</span>' : '') +
+        '</div>' +
+        '<button type="button" class="toggle-button' + (item.disabled ? ' is-off' : ' is-on') + '"' +
+        ' data-action="' + esc(item.action) + '" data-value="' + esc(item.value) + '"' +
+        ' data-key="' + esc(item.key) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"' +
+        ' aria-label="' + esc(item.ariaLabel || item.title || item.subtitle || item.key || '') + '">' +
+        esc(item.disabled ? item.offLabel : item.onLabel) + '</button>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
   function dialog(view) {
     var isSettings = view.kind === 'settings';
+    var isPicker = view.kind === 'picker';
+    if (isPicker) {
+      var pickerHtml = '<div class="overlay">' +
+        '<div class="dialog dialog-picker" role="dialog" aria-modal="true" aria-labelledby="dialog-title">' +
+        '<div class="dialog-picker-header">' +
+        '<h2 class="dialog-title" id="dialog-title">' + esc(view.title) + '</h2>' +
+        '<button type="button" class="icon-button settings-close picker-close" data-action="dialog-cancel"' +
+        ' data-key="dialog-cancel" aria-label="Закрыть" title="Закрыть">' + closeIcon + '</button>' +
+        '</div>' +
+        '<div class="dialog-scroll">';
+      if (view.text) {
+        pickerHtml += '<p class="dialog-text">' + esc(view.text) + '</p>';
+      }
+      if (view.note) {
+        pickerHtml += '<p class="dialog-note">' + esc(view.note) + '</p>';
+      }
+      if (Array.isArray(view.items)) {
+        pickerHtml += dialogItemsHtml(view.items);
+      }
+      pickerHtml += '</div>';
+      pickerHtml += '<div class="sr-only" data-role="copy-status" aria-live="polite"></div>';
+      pickerHtml += '</div></div>';
+      return pickerHtml;
+    }
     var html = '<div class="overlay">' +
       '<div class="dialog' + (isSettings ? ' dialog-settings' : '') + '" role="dialog" aria-modal="true" aria-labelledby="dialog-title">';
     if (isSettings) {
@@ -445,23 +499,7 @@
       html += '<p class="dialog-note">' + esc(view.note) + '</p>';
     }
     if (Array.isArray(view.items)) {
-      html += '<div class="settings-list" role="group">';
-      view.items.forEach(function (item) {
-        var pressed = !item.disabled;
-        html += '<div class="settings-row">' +
-          '<div class="settings-item-text">' +
-          (item.title ? '<span class="settings-item-title">' + esc(item.title) + '</span>' : '') +
-          (item.subtitle ? '<span class="settings-item-subtitle">' + esc(item.subtitle) + '</span>' : '') +
-          (item.prompt ? '<span class="settings-item-prompt">' + format(item.prompt) + '</span>' : '') +
-          '</div>' +
-          '<button type="button" class="toggle-button' + (item.disabled ? ' is-off' : ' is-on') + '"' +
-          ' data-action="' + esc(item.action) + '" data-value="' + esc(item.value) + '"' +
-          ' data-key="' + esc(item.key) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"' +
-          ' aria-label="' + esc(item.ariaLabel || item.title || item.subtitle || item.key || '') + '">' +
-          esc(item.disabled ? item.offLabel : item.onLabel) + '</button>' +
-          '</div>';
-      });
-      html += '</div>';
+      html += dialogItemsHtml(view.items);
       html += '<div class="dialog-actions">' +
         '<button type="button" class="button button-secondary" data-action="dialog-cancel" data-key="dialog-cancel">' +
         esc(view.cancelLabel || 'Закрыть') + '</button>' +

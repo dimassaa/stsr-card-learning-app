@@ -391,6 +391,7 @@ test('session and progress survive a JSON round-trip; reset clears them', () => 
     disabledQuestions: [],
     disabledCards: [],
     bookmarks: [],
+    bookmarkedQuestions: [],
     settings: { theme: 'light', volume: 0.5 }
   });
 });
@@ -921,13 +922,27 @@ test('bookmarks and settings helpers normalize old state shapes and persist via 
   assert.deepEqual(old.bookmarks, ['c01']);
   assert.equal(S.isCardBookmarked(old, 'c03'), false);
 
+  assert.deepEqual(old.bookmarkedQuestions, []);
+  assert.equal(S.isQuestionBookmarked(old, 3), false);
+  S.setQuestionBookmark(old, 3, true);
+  S.setQuestionBookmark(old, 1, true);
+  S.setQuestionBookmark(old, 3, true);
+  assert.deepEqual(old.bookmarkedQuestions, [1, 3]);
+  assert.equal(S.isQuestionBookmarked(old, 3), true);
+  assert.equal(S.isQuestionBookmarked(old, '3'), true);
+  S.setQuestionBookmark(old, 3, false);
+  assert.deepEqual(old.bookmarkedQuestions, [1]);
+  assert.equal(S.isQuestionBookmarked(old, 3), false);
+
   const weird = {
     version: 1, cards: {}, session: null,
     bookmarks: [2, 'c02', 0, -1, 'c02', '', 'c04', 'c02'],
+    bookmarkedQuestions: [2, '2', 2, 0, -1, 1, 3.5, null, 1],
     settings: { theme: 'sepia', volume: 4 }
   };
   S.ensureCollections(weird);
   assert.deepEqual(weird.bookmarks, ['c02', 'c04']);
+  assert.deepEqual(weird.bookmarkedQuestions, [1, 2]);
   assert.deepEqual(weird.settings, { theme: 'light', volume: 1 });
 
   const backend = (() => {
@@ -941,17 +956,20 @@ test('bookmarks and settings helpers normalize old state shapes and persist via 
   const store = Storage.make(backend);
   const state = S.newState();
   state.bookmarks = ['c05', 'c02'];
+  state.bookmarkedQuestions = [4, 2, 2];
   state.settings = { theme: 'dark', volume: 0.25 };
   assert.equal(store.save(state), true);
   const loaded = store.load();
   assert.deepEqual(loaded.bookmarks, ['c02', 'c05']);
+  assert.deepEqual(loaded.bookmarkedQuestions, [2, 4]);
   assert.deepEqual(loaded.settings, { theme: 'dark', volume: 0.25 });
   const exported = store.payload(state);
   assert.deepEqual(Object.keys(exported).sort(), [
-    'bookmarks', 'cards', 'disabledCards', 'disabledQuestions',
-    'session', 'settings', 'version'
+    'bookmarkedQuestions', 'bookmarks', 'cards', 'disabledCards',
+    'disabledQuestions', 'session', 'settings', 'version'
   ]);
   assert.deepEqual(exported.bookmarks, ['c02', 'c05']);
+  assert.deepEqual(exported.bookmarkedQuestions, [2, 4]);
   assert.deepEqual(exported.settings, { theme: 'dark', volume: 0.25 });
 
   backend.setItem(Storage.KEY, JSON.stringify({
@@ -964,25 +982,33 @@ test('bookmarks and settings helpers normalize old state shapes and persist via 
 
   backend.setItem(Storage.KEY, JSON.stringify({
     version: 1, cards: {}, session: null,
-    bookmarks: [1, 2, 'c01', 0, 'c01', '', null]
+    bookmarks: [1, 2, 'c01', 0, 'c01', '', null],
+    bookmarkedQuestions: [2, '2', 0, 2, 1, 2.5, null]
   }));
   const mixed = store.load();
   assert.deepEqual(mixed.bookmarks, ['c01']);
+  assert.deepEqual(mixed.bookmarkedQuestions, [1, 2]);
+
+  const oldMissingQuestionBookmarks = store.normalizePayload({
+    version: 1, cards: {}, session: null
+  });
+  assert.deepEqual(oldMissingQuestionBookmarks.bookmarkedQuestions, []);
 });
 
-test('bookmarks session mode includes every active bookmarked card', () => {
+test('bookmarks session mode unions active card and question bookmarks without duplicates', () => {
   const data = makeData(8, { q: (i) => (i < 4 ? 1 : 2) });
   const state = S.newState();
   S.setCardBookmark(state, 'c01', true);
   S.setCardBookmark(state, 'c02', true);
   S.setCardBookmark(state, 'c05', true);
+  S.setQuestionBookmark(state, 1, true);
   S.setDisabledCard(state, 'c01', true);
   S.setDisabledQuestion(state, 2, true);
 
   const session = start(data, state, 'bookmarks');
   assert.equal(session.mode, 'bookmarks');
-  assert.deepEqual(session.scope.slice().sort(), ['c02']);
-  assert.equal(session.total, 1);
+  assert.deepEqual(session.scope.slice().sort(), ['c02', 'c03', 'c04']);
+  assert.equal(session.total, 3);
   assert.equal(session.finished, false);
   assert.ok(session.current);
 
